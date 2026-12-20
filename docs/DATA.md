@@ -20,8 +20,10 @@ Para el progreso, "canon completado" cuenta **canon + mixto**, porque ambos cont
 
 | Dato | Estado | Fuente |
 |---|---|---|
-| Clasificación por episodio 1–1168 (canon / mixto / relleno / anime canon) | **Importado** (`verification: imported`) | Anime Filler List, consultada el 2026-12-19 → `data/imports/one-piece.animefillerlist.2026-12-19.csv` |
-| Títulos y fechas de emisión 1–1168 | **Importado** | Ídem |
+| Clasificación por episodio 1–1168 (canon / mixto / relleno / anime canon) | **Importado** (`verification: imported`) | Anime Filler List → `data/imports/one-piece.animefillerlist.<fecha>.csv` (fecha de consulta en `source.json`) |
+| Títulos en inglés y fechas de emisión 1–1168 | **Importado** | Ídem |
+| Títulos en español 1–228 y 783–1168 (614) | **Importado** | Wikipedia en español (anexos de temporada) → `data/imports/one-piece.eswiki.csv` |
+| Títulos en español 229–782 | **No disponibles**: la Wikipedia en español los tiene sin traducir. Se muestra el inglés con la etiqueta "EN" | — |
 | Límites de Egghead (1086–1155) y Elbaph (1156–) | **Verificado** | Tabla de temporadas de Wikipedia (T21 termina el 2025-12-28; T22 empieza el 2026-04-05) + títulos |
 | Resto de límites de arco y sagas | **Pendiente**: puede variar ±1–4 episodios | Conocimiento del modelo |
 | Motivos detallados (crossover Toriko, enlace con Film Z/Red, especial Romance Dawn, minihistorias de portada) | Coherentes con la clasificación importada y los títulos | Seed + títulos |
@@ -38,7 +40,11 @@ Para el progreso, "canon completado" cuenta **canon + mixto**, porque ambos cont
 
 El primer seed (de memoria, sin red) tenía errores que la importación detectó y corrigió: 50-51 y 213-216 figuraban como relleno (son anime canon), 61/226/628 como relleno (son mixtos) y 787/790 como relleno (son canon y mixto). Además, faltaban los 43 mixtos y los episodios 1123–1168. Por eso conviene que el importador sea siempre la fuente de verdad.
 
+Los títulos en español de Wikipedia son traducciones de los títulos japoneses y pueden no coincidir con los del doblaje (España o Latinoamérica).
+
 ## Cómo actualizar
+
+El proceso completo está en [`ACTUALIZAR.md`](ACTUALIZAR.md). Resumen técnico:
 
 1. Vuelca la tabla de la guía a CSV con `number,title,airDate,canonStatus` (los valores de la guía se aceptan tal cual).
 2. Guárdalo en `data/imports/` y añádelo a `"imports"` en `source.json` (se aplica en cada `npm run import`). Para una prueba puntual, usa `npm run import -- one-piece --csv archivo.csv --source animefillerlist --accessed AAAA-MM-DD --extend`.

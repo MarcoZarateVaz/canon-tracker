@@ -1,4 +1,4 @@
-import type { Arc, Episode, ProgressMap, WatchStatus } from "../../domain/schema";
+import { displayTitle, type Arc, type Episode, type ProgressMap, type WatchStatus } from "../../domain/schema";
 import { statusOf } from "../../logic/filters";
 import { CANON_STYLE, CanonBadge, WatchToggle } from "./Badges";
 
@@ -105,9 +105,20 @@ export function ArcSection({
                 <span className={`h-8 w-1 shrink-0 rounded-full ${CANON_STYLE[e.canonStatus].bar}`} />
                 <WatchToggle status={st} onChange={(s) => onEpisodeStatus(e, s)} />
                 <span className="w-12 shrink-0 font-mono text-sm text-slate-300">{e.number}</span>
-                <span className={`min-w-0 flex-1 truncate text-sm ${e.title ? "" : "italic text-slate-500"}`}>
-                  {e.title ?? "Título pendiente"}
+                <span
+                  title={e.title && e.titleEn ? e.titleEn : undefined}
+                  className={`min-w-0 flex-1 truncate text-sm ${displayTitle(e) ? "" : "italic text-slate-500"}`}
+                >
+                  {displayTitle(e) ?? "Título pendiente"}
                 </span>
+                {!e.title && e.titleEn && (
+                  <span
+                    title="Título en inglés: no hay traducción al español en las fuentes"
+                    className="shrink-0 rounded px-1 text-[10px] font-medium text-slate-500 ring-1 ring-inset ring-slate-700"
+                  >
+                    EN
+                  </span>
+                )}
                 {e.confidence === "low" && (
                   <span title="Clasificación de baja confianza: verificar" className="text-xs text-amber-400">
                     ?

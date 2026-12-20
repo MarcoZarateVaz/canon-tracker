@@ -43,16 +43,19 @@ npm run build && npm run preview   # build de producción con PWA (http://localh
 npm run export:sqlite       # opcional: data/canon-tracker.sqlite
 ```
 
-### Actualizar datos desde una fuente fiable
+### Actualizar episodios nuevos
 
 ```bash
-# CSV con columnas: number,title,airDate,canonStatus,canonReasonCode,canonReason,mangaChapters,summary
-npm run import -- one-piece --csv ruta/episodios.csv --source animefillerlist --accessed 2026-12-19 --extend
+npm run update && npm test && git add -A && git commit -m "Actualizar episodios" && git push
 ```
 
-- Las filas con `canonStatus` pasan a `verification: "imported"` con la fuente indicada. Admite los valores de las guías de relleno (`Manga Canon`, `Mixed Canon/Filler`, `Filler`, `Anime Canon`).
-- `--extend` amplía el corte si el CSV trae episodios nuevos. Los episodios nuevos tienen que caer en un arco de `source.json`: amplía el rango del último arco o añade uno nuevo.
-- El importador sale con error si hay episodios sin arco, arcos solapados o fuentes inexistentes.
+Guía completa (arcos nuevos, opciones, errores): [`docs/ACTUALIZAR.md`](docs/ACTUALIZAR.md).
+
+Importación manual de un CSV propio (columnas `number,title,titleEn,airDate,canonStatus,canonReasonCode,canonReason,mangaChapters,summary`):
+
+```bash
+npm run import -- one-piece --csv ruta/episodios.csv --source <id-de-fuente> --accessed AAAA-MM-DD --extend
+```
 
 ### Añadir una serie
 
@@ -85,6 +88,6 @@ El repo incluye `.github/workflows/deploy.yml`. En cada push a `main` pasa el ty
 ## Integridad de los datos
 
 Ver [`docs/DATA.md`](docs/DATA.md). En resumen:
-- La clasificación, los títulos y las fechas de One Piece (episodios 1–1168, corte 2026-06-28) se importan de Anime Filler List (consultada el 2026-12-19). El CSV está versionado en `data/imports/`.
+- La clasificación, los títulos en inglés y las fechas de One Piece vienen de Anime Filler List; los títulos en español, de la Wikipedia en español. Los CSV están versionados en `data/imports/` y se actualizan con `npm run update`.
+- Donde la Wikipedia en español no tiene traducción (episodios 229–782), se muestra el título en inglés con la etiqueta "EN". No se inventan traducciones.
 - Los límites de la mayoría de arcos siguen pendientes de verificar, y así se indica en la app.
-- Cada episodio muestra su `canonStatus`, su `canonReason`, su estado de verificación y las fuentes con fecha de consulta.

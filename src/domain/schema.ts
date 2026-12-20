@@ -94,7 +94,8 @@ export const Episode = z.object({
   kind: EpisodeKind,
   number: z.number().int().positive().nullable(), // null para películas/especiales
   code: z.string().optional(), // código para especiales (M1, SP3...)
-  title: z.string().nullable(), // null = título pendiente de importar
+  title: z.string().nullable(), // título en español; null = pendiente de importar
+  titleEn: z.string().nullable().default(null), // título en inglés (respaldo y búsqueda)
   airDate: z.string().nullable(),
   canonStatus: CanonStatus,
   canonReasonCode: CanonReasonCode,
@@ -115,6 +116,9 @@ export const ShowDataset = z.object({
   canonSources: z.array(CanonSource),
 });
 export type ShowDataset = z.infer<typeof ShowDataset>;
+
+/** Título a mostrar: español si existe; si no, inglés. */
+export const displayTitle = (e: Pick<Episode, "title" | "titleEn">): string | null => e.title ?? e.titleEn;
 
 /** user_progress */
 export const WatchStatus = z.enum(["pending", "in_progress", "watched"]);

@@ -1,4 +1,4 @@
-import type { Arc, Episode } from "../../domain/schema";
+import { displayTitle, type Arc, type Episode } from "../../domain/schema";
 import type { ProgressStats, Recommendation } from "../../logic/progress";
 import { CanonBadge } from "./Badges";
 
@@ -63,7 +63,7 @@ export function Dashboard({
               <span className="text-2xl font-semibold">{r.number ?? r.code}</span>
               <CanonBadge status={r.canonStatus} />
             </div>
-            <div className="truncate text-xs text-slate-400">{r.title ?? arcTitle(r) ?? ""}</div>
+            <div className="truncate text-xs text-slate-400">{displayTitle(r) ?? arcTitle(r) ?? ""}</div>
           </button>
         ) : (
           <div className="mt-1 text-sm text-slate-400">¡Todo visto hasta el corte del dataset!</div>

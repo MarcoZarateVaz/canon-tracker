@@ -21,6 +21,7 @@ export interface BuildIssue {
 export interface CsvOverrideRow {
   number: number;
   title?: string;
+  titleEn?: string;
   airDate?: string;
   canonStatus?: CanonStatus;
   canonReason?: string;
@@ -72,7 +73,8 @@ export function normalizeCsvRow(r: Record<string, string>): CsvOverrideRow | nul
   const code = r.canonReasonCode?.trim() || alias?.[1];
   return {
     number: num,
-    title: r.title || undefined,
+    title: r.title || r.titleEs || undefined,
+    titleEn: r.titleEn || undefined,
     airDate: r.airDate || r.airdate || undefined,
     canonStatus: status,
     canonReason: r.canonReason || undefined,
@@ -158,10 +160,23 @@ export function buildDataset(
       });
   }
 
+  // Arcos en emisión (openEnded): se extienden hasta el corte.
+  const arcEpisodes = src.arcs.map((def, i) => {
+    const nums = expandRanges(def.episodes);
+    if (def.openEnded) {
+      const arc = arcs[i]!;
+      for (let n = arc.endEpisode + 1; n <= cutoff; n++) nums.push(n);
+      arc.endEpisode = Math.max(arc.endEpisode, cutoff);
+    }
+    return nums;
+  });
+  if (src.arcs.filter((a) => a.openEnded).length > 1)
+    issues.push({ level: "error", message: "Solo puede haber un arco openEnded (el último en emisión)" });
+
   // Cobertura: cada episodio 1..cutoff debe pertenecer a exactamente un arco.
   const arcOf = new Map<number, { arc: Arc; def: (typeof src.arcs)[number] }>();
   src.arcs.forEach((def, i) => {
-    for (const n of expandRanges(def.episodes)) {
+    for (const n of arcEpisodes[i]!) {
       const prev = arcOf.get(n);
       if (prev) issues.push({ level: "error", message: `Episodio ${n} en dos arcos: ${prev.def.id} y ${def.id}` });
       arcOf.set(n, { arc: arcs[i]!, def });
@@ -185,6 +200,7 @@ export function buildDataset(
       kind: "episode",
       number: n,
       title: null,
+      titleEn: null,
       airDate: null,
       canonStatus: status,
       canonReasonCode: hit?.def.type === "side_story" ? "cover_story" : DEFAULT_REASON[status],
@@ -229,6 +245,7 @@ export function buildDataset(
       const ep = byNumber.get(r.number);
       if (!ep) continue;
       if (r.title) ep.title = r.title;
+      if (r.titleEn) ep.titleEn = r.titleEn;
       if (r.airDate) ep.airDate = r.airDate;
       if (r.mangaChapters) ep.mangaChapters = r.mangaChapters;
       if (r.summary) ep.summary = r.summary;
@@ -264,6 +281,7 @@ export function buildDataset(
       number: null,
       code: x.code,
       title: x.title,
+      titleEn: null,
       airDate: x.airDate,
       canonStatus: x.canonStatus,
       canonReasonCode: x.canonReasonCode,
@@ -306,6 +324,7 @@ export function summarize(ds: ShowDataset) {
     verified: count((e) => e.verification === "verified" || e.verification === "imported"),
     pending: count((e) => e.verification === "pending"),
     withTitle: count((e) => e.title !== null),
+    withTitleEn: count((e) => e.titleEn !== null),
     extras: ds.episodes.length - eps.length,
     verificationValues: Verification.options,
   };

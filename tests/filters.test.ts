@@ -41,6 +41,10 @@ describe("buscador", () => {
     const withTitle = eps.map((e) => (e.number === 2 ? { ...e, title: "La Batalla del Océano" } : e));
     expect(nums(searchEpisodes(withTitle, sample.arcs, "oceano"))).toEqual([2]);
   });
+  it("por título en inglés", () => {
+    const withTitle = eps.map((e) => (e.number === 4 ? { ...e, title: "Hola", titleEn: "Pirate King" } : e));
+    expect(nums(searchEpisodes(withTitle, sample.arcs, "pirate"))).toEqual([4]);
+  });
   it("query vacía devuelve todo", () => {
     expect(searchEpisodes(eps, sample.arcs, "  ")).toHaveLength(12);
   });

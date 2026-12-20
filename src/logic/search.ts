@@ -26,6 +26,7 @@ export function searchEpisodes(eps: Episode[], arcs: Arc[], query: string): Epis
   return eps.filter((e) => {
     if (num && e.number === Number(num[1])) return true;
     if (e.title && normalize(e.title).includes(q)) return true;
+    if (e.titleEn && normalize(e.titleEn).includes(q)) return true;
     if (e.code && normalize(e.code) === q) return true;
     if (e.arcId && arcTitle.get(e.arcId)?.includes(q)) return true;
     return false;

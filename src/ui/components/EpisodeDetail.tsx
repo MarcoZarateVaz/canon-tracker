@@ -54,9 +54,13 @@ export function EpisodeDetail({
               {arc?.title ?? (ep.kind === "movie" ? "Película" : "Especial")}
             </div>
             <h2 className="mt-1 text-2xl font-semibold">{epLabel(ep)}</h2>
-            <p className={`mt-1 ${ep.title ? "text-slate-200" : "italic text-slate-500"}`}>
-              {ep.title ?? "Título pendiente de importar"}
+            <p className={`mt-1 ${ep.title || ep.titleEn ? "text-slate-200" : "italic text-slate-500"}`}>
+              {ep.title ?? ep.titleEn ?? "Título pendiente de importar"}
             </p>
+            {ep.title && ep.titleEn && <p className="mt-0.5 text-sm text-slate-500">{ep.titleEn}</p>}
+            {!ep.title && ep.titleEn && (
+              <p className="mt-0.5 text-xs text-slate-500">Título en inglés (no hay título en español en el dataset)</p>
+            )}
           </div>
           <button onClick={onClose} className="rounded-md px-2 py-1 text-slate-400 hover:bg-slate-800" aria-label="Cerrar">
             ✕

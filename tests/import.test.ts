@@ -84,6 +84,30 @@ describe("buildDataset", () => {
     expect(dataset.episodes.find((e) => e.number === 1)).toMatchObject({ title: "Nuevo", canonStatus: "filler" });
   });
 
+  it("titleEn y title (español) conviven; la capa en español no pisa el inglés", () => {
+    const { dataset } = buildDataset(sampleSource, {
+      csvLayers: [
+        { rows: parseCsv("number,titleEn\n1,Hello\n2,World\n") },
+        { rows: parseCsv("number,title\n1,Hola\n") },
+      ],
+    });
+    expect(dataset.episodes.find((e) => e.number === 1)).toMatchObject({ title: "Hola", titleEn: "Hello" });
+    expect(dataset.episodes.find((e) => e.number === 2)).toMatchObject({ title: null, titleEn: "World" });
+  });
+
+  it("un arco openEnded absorbe los episodios nuevos del CSV", () => {
+    const src = { ...sampleSource, arcs: sampleSource.arcs.map((a) => (a.id === "a3" ? { ...a, openEnded: true } : a)) };
+    const { dataset, issues } = buildDataset(src, { csvRows: parseCsv("number,type\n15,Manga Canon\n"), extendCutoff: true });
+    expect(issues.filter((i) => i.level === "error")).toEqual([]);
+    expect(dataset.arcs.find((a) => a.id === "test-show:a3")!.endEpisode).toBe(15);
+    expect(dataset.episodes.find((e) => e.number === 14)!.arcId).toBe("test-show:a3");
+  });
+
+  it("sin openEnded, episodios nuevos sin arco son un error", () => {
+    const { issues } = buildDataset(sampleSource, { csvRows: parseCsv("number,type\n13,Manga Canon\n"), extendCutoff: true });
+    expect(issues.some((i) => i.message.includes("Episodio 13 no pertenece"))).toBe(true);
+  });
+
   it("sin --extend avisa y no amplía el corte", () => {
     const csv = parseCsv("number,title\n20,X\n");
     const { dataset, issues } = buildDataset(sampleSource, { csvRows: csv });

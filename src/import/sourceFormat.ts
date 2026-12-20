@@ -36,6 +36,8 @@ export const SourceFile = z.object({
       sagaId: z.string().nullable(),
       title: z.string(),
       episodes: RangeSpec, // un solo rango "a-b"
+      /** Arco en emisión: se extiende automáticamente hasta el último episodio importado. */
+      openEnded: z.boolean().default(false),
       type: ArcType,
       synopsis: z.string().nullable().default(null),
       verification: Verification,

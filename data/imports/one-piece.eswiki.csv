@@ -1,0 +1,615 @@
+number,title
+1,¡Yo soy Luffy! ¡El hombre que se convertirá en el Rey de los Piratas!
+2,"¡Aparece el gran espadachín! El Cazador de Piratas, Roronoa Zoro"
+3,¡Morgan contra Luffy! ¿Quién es esa belleza misteriosa?
+4,"¡El pasado de Luffy! Aparece Shanks, el Pelirrojo"
+5,"¡Un poder misterioso y temible! ¡El capitán pirata, Buggy, el Payaso!"
+6,"¡Situación desesperada! ¡Mohji, el domador de bestias, contra Luffy!"
+7,¡Gran duelo! ¡El espadachín Zoro contra el acróbata Cabaji!
+8,¿Quién vencerá? ¡Lucha entre usuarios de las Frutas del Diablo!
+9,¿El mentiroso justiciero? El capitán Usopp
+10,"¡El tipo más raro de la historia! Jango, el hipnotista"
+11,"¡Revela la conspiración! El mayordomo pirata, capitán Kuro"
+12,¡Enfrentamiento! La tripulación de Kuroneko. ¡Gran batalla en la cuesta!
+13,¡El temible dúo! Los hermanos Nyaban contra Zoro
+14,¡Luffy se recupera! La desesperada resistencia de la señorita Kaya
+15,¡Derrotad a Kuro! ¡La decisión entre lágrimas del hombre Usopp!
+16,¡Protejed a Kaya! ¡La gran hazaña de la tripulación pirata de Usopp!
+17,¡Explosión de ira! ¡Kuro contra Luffy! ¡Hora de saldar cuentas!
+18,¡Tú eres la criatura extraña! Gaimon y sus particulares compañeros!
+19,¡El pasado del Santouryuu! ¡El juramento de Zoro y Kuina!
+20,¡El cocinero famoso! Sanji del Restaurante Flotante
+21,¡Un cliente no deseado! La comida de Sanji y la deuda de Gin
+22,¡La flota pirata más poderosa! El almirante Don Krieg
+23,"¡Protejan el Baratie! ¡El gran pirata, Zeff Pies Rojos!"
+24,¡Mihawk Ojos de Halcón Mihawk! Zoro el gran espadachín cae al mar
+25,¡Explota la técnica mortal de piernas! Sanji contra Pearl Muro de Hierro
+26,El sueño de Zeff y Sanji. El legendario Azul Infinito.
+27,"Un demonio frío y despiadado. El comandante de la flota pirata, Gin."
+28,¡No voy a morir! ¡Una batalla feroz! ¡Luffy contra Krieg!
+29,¡El final de la pelea a muerte! ¡La lanza que uno tiene en su interior!
+30,¡Hora de emprender el viaje! El cocinero se va con Luffy
+31,¡El hombre más malvado del mar del este! ¡El pirata gyojin Arlong!
+32,¡La bruja de la aldea Cocoyashi! La oficial de alto rango de Arlong
+33,¡¿Usopp va a morir?! ¿Luffy aún no llega a tierra firme?
+34,¡Todos reunidos! Usopp cuenta la verdad sobre Nami
+35,"¡El pasado oculto! ¡La mujer guerrera, Bell-mère!"
+36,¡Sobrevive! ¡El vínculo entre Bell-mère y Nami!
+37,¡Luffy planta cara! ¡El resultado de la promesa rota!
+38,¡Luffy está en aprietos! Los gyojin contra la tripulación pirata de Luffy
+39,¡Luffy hundido! Zoro contra el pulpo Hatchan
+40,¡Guerreros orgullosos! Las duras batallas de Sanji y Usopp
+41,¡Luffy a toda marcha! La determinación de Nami y el sombrero de paja
+42,¡Explosión! ¡El violento ataque desde el mar de Arlong!
+43,¡El fin del Imperio de Gyojin! ¡Nami es mi compañera de tripulación!
+44,¡Saliendo de viaje con una sonrisa! Adiós mi pueblo natal Cocoyashi
+45,¡Recompensa! Luffy Sombrero de Paja se hace conocido en todo el mundo
+46,¡Persigue a Sombrero de Paja! Las aventuras del pequeño Buggy
+47,¡La espera ha terminado! ¡El capitán Buggy regresa!
+48,La ciudad del inicio y del fin - Desembarque en Loguetown
+49,¡Kitetsu III y Yubashiri! Las nuevas espadas de Zoro y la sargento mayor
+50,Usopp contra Daddy el Padre. Duelo en pleno día
+51,¿Ardiente batalla culinaria? Sanji contra la hermosa chef
+52,¡La venganza de Buggy! ¡El hombre que sonríe en la plataforma de ejecución!
+53,¡La leyenda ha empezado! Vamos rumbo a la Gran Ruta Marítima
+54,¡La premonición de una nueva aventura! La misteriosa niña Apis
+55,¡La criatura milagrosa! El secreto de Apis y la isla legendaria
+56,¡El ataque de Eric! ¡Gran escape de la Isla Barco de Guerra!
+57,¡La solitaria isla en el lejano mar! La legendaria Isla Perdida
+58,¡Enfrentamiento en las ruinas! ¡Un tenso Zoro contra Eric!
+59,¡Luffy está completamente rodeado! La estrategia secreta del comodoro Nelson
+60,¡Aquellos que vuelan por el cielo! ¡La leyenda milenaria revive!
+61,¡Furiosa batalla final! ¡Atravesemos la Línea Roja!
+62,"¿La primera fortaleza? Aparece Laboon, la ballena gigante"
+63,¡Una promesa entre hombres! Luffy y la ballena prometen verse de nuevo
+64,¿Una ciudad que recibe a los piratas? Llegada a Whisky Peak
+65,¡El Santouryuu explota! ¡Zoro contra Baroque Works!
+66,¡Batalla en serio! Luffy contra Zoro. ¡Un misterioso duelo!
+67,¡Lleven a la princesa Vivi! ¡La tripulación pirata de Luffy zarpa!
+68,"¡Ánimo, Koby! El diario de los esfuerzos de Koby-Meppo en la Marina"
+69,¡La determinación de Koby-Meppo! El cariño paterno del vicealmirante Garp
+70,¡Una antigua isla! ¡Una sombra que acecha en Little Garden!
+71,¡Un duelo gigante! Los gigantes Dorry y Broggy
+72,¡Luffy se enfada! ¡Una sucia trampa arruina el duelo sagrado!
+73,¡Las amargas lágrimas de la victoria de Broggy! La conclusión de Elbaf
+74,¡La vela diabólica! Lágrimas de remordimiento y lágrimas de ira
+75,¡Cae un maleficio sobre Luffy! Colors Trap
+76,¡Hora de contraatacar! ¡La rápida idea de Usopp y su Kaen Boshi!
+77,"¡Adiós, isla de los gigantes! Rumbo a Alabasta"
+78,¿Nami está enferma? ¡Más allá de la nieve que cae sobre el mar!
+79,¡Asedio! El Bliking y Wapol el Blik
+80,¿Una isla sin médicos? ¡Una aventura en un lugar sin nombre!
+81,"¿Eres feliz? ¡La médica a la que llaman ""bruja""!"
+82,¡La determinación de Dalton! El equipo de Wapol llega a tierra firme
+83,¡La isla donde vive la nieve! ¡Escala las Drum Rockies!
+84,¡El reno de la nariz azul! El secreto de Chopper
+85,¡El sueño de un marginado! ¡Hiruluk el Matasanos!
+86,¡Los cerezos de Hiruluk y la voluntad que se transmite!
+87,¡Contra el ejército de Wapol! ¡El poder de la fruta Baku Baku!
+88,¡La Fruta del Diablo de tipo Zoan! Las siete transformaciones de Chopper.
+89,¡Cuando termina el control del reino! La bandera de la fe vuela eternamente.
+90,¡Los cerezos de Hiruluk! Milagro en Drum Rockies
+91,"¡Adiós, isla de Drum! ¡Me voy a hacer a la mar!"
+92,El héroe de Arabasta y la bailarina del barco
+93,¡Hacia el reino desértico! El polvo que provoca la lluvia y el ejército rebelde
+94,¡La reunión de los héroes! Su nombre es Puño de Fuego Ace
+95,¡Ace y Luffy! Ardientes emociones y vínculos fraternales
+96,"¡La ciudad verde, Erumalu, y los Kung Fu Dugongs!"
+97,¡Aventura en el país de la arena! Los monstruos que viven en la tierra abrasadora
+98,¡Llegan los Piratas del Desierto! Los hombres que viven libremente
+99,"¡Una fortaleza falsa! ¡Camu, el soldado rebelde de corazón!"
+100,"¡Koza, el guerrero rebelde! ¡El sueño que le prometió a Vivi!"
+101,"¡Enfrentamiento en una neblina de calor! Ace contra Scorpion, el valiente"
+102,"¡Ruinas y gente perdida! Vivi, sus amigos y la forma del país"
+103,En el Spiders Café a las ocho en punto. Se reúnen los líderes del enemigo
+104,¡Luffy contra Vivi! Los compañeros prometen que arriesgarán sus vidas
+105,"¡El frente de Arabasta! Rainbase, la ciudad de los sueños"
+106,¡La trampa de la derrota segura! Asalto a Raindinners
+107,¡Comienza la Operación Utopía! El desconcierto se aviva
+108,El temible bananadrilo y Mr. Prince
+109,¡La llave del gran escape! ¡La Doru Doru Ball!
+110,¡Un despiadado combate a muerte! Luffy contra Crocodile
+111,¡Una carrera para lograr el milagro! El reino animal de Arabasta
+112,¡El ejército rebelde contra el ejército real! ¡Enfrentamiento en Alubarna!
+113,¡Alubarna se lamenta! ¡El fiero capitán Karoo!
+114,"¡El juramento del sueño de un compañero! La batalla de la madriguera, cuarta manzana"
+115,¡Hoy es el día del estreno! ¡El montaje Mane Mane!
+116,¡Transformado en Nami! El Ballet Kenpo de Bon Clay
+117,¡El Aviso de Ciclones de Nami! Explota el Clima Tact
+118,"¡El secreto de la familia real! Pluton, el arma de la antigüedad"
+119,¡El secreto de la poderosa esgrima! La capacidad de cortar el acero y el ritmo de las cosas
+120,¡Terminó la batalla! Koza levanta la bandera blanca
+121,¡El destino de la voz de Vivi! ¡El héroe desciende!
+122,¡El cocodrilo de arena contra el Luffy de agua! El segundo asalto del duelo
+123,"¡Es cocodrilesco! ¡Luffy, corre hacia la tumba real!"
+124,¡La pesadilla se acerca! Esta es la base del Clan Suna Suna
+125,"¡Unas maravillosas alas! Soy Pell, el dios guardián del país"
+126,¡Te superaré! ¡Cae la lluvia en Arabasta!
+127,¡Adiós a las armas! Los piratas y las diferentes ideas de justicia
+128,¡El banquete de los piratas y la operación de huida de Arabasta!
+129,¡Comenzó aquel día! ¡Vivi cuenta la historia de su aventura!
+130,¡El aroma del peligro! ¡El séptimo miembro es Nico Robin!
+131,¡El primer paciente! La historia no revelada de la Rumble Ball
+132,¡El levantamiento de la navegadora! ¡Por el sueño firme!
+133,"¡Una receta heredada! Sanji, el hombre de hierro del curry"
+134,¡Haré que florezca! Usopp el Hombre y el cohete de dos metros
+135,"¡El afamado cazador de piratas! Zoro, el espadachín errante"
+136,¡Zenny de la Isla de las Cabras y el barco pirata dentro de la montaña!
+137,¿Cómo haces el dinero? ¡La ambición del prestamista Zenny!
+138,¡La ubicación del tesoro de la isla! ¡Los piratas de Zenny salen al ataque!
+139,¡La leyenda de la Niebla Arcoíris! El viejo Henzo de la Isla Luluka
+140,¡Los habitantes de la tierra eterna! ¡Los piratas Pumpkin!
+141,¡Los recuerdos del hogar! ¡El cementerio de piratas sin escapatoria!
+142,¡Una trifulca inevitable! Los planes de Wetton y la Torre Arcoíris
+143,"¡Y así, empieza la leyenda! Vamos hacia el otro lado del arcoíris"
+144,"¡El Log robado! ¡El rey de los salvamentos, Masira!"
+145,¡Aparecen los monstruos! No le hagan nada a la tripulación de Barbablanca
+146,"¡No sueñes! ¡Mock Town, la ciudad del ridículo!"
+147,¡Piratas de primera! El hombre que habla de sueños y el rey de la búsqueda submarina
+148,¡La familia legendaria! Noland el Mentiroso
+149,¡Rumbo a las nubes! ¡Capturen el South Bird!
+150,¡¿Los sueños no se vuelven realidad?! Bellamy contra la Alianza Saruyama
+151,¡El hombre de los 100 millones! El mayor poder del mundo y el pirata Barbanegra
+152,¡El barco transita el cielo! Súbanse a la Knock-Up Stream
+153,¡Este es el océano del cielo! El caballero del cielo y la puerta de los cielos
+154,"¡El país de Dios, Skypiea! Ángeles en una playa de nubes"
+155,¡La tierra prohibida! ¡La isla en la que vive Dios y el Juicio del Cielo!
+156,¡¿Ya somos criminales?! Los defensores de la ley de Skypiea
+157,¡¿Es posible escapar?! ¡La Prueba de Dios se pone en marcha!
+158,¡Una trampa en la calle Lovely! El todopoderoso Enel
+159,"¡Avanza, Cuervo! Hacia el altar de sacrificios"
+160,"¡10 % de probabilidad de supervivencia! ¡Satori, el sacerdote usuario del mantra!"
+161,¡La amenaza de la Prueba de las Esferas! Batalla a muerte en el Bosque de las Ilusiones
+162,¡Chopper está en peligro! El antiguo Dios contra el sacerdote Shura
+163,¡Un gran misterio! ¡¿La Prueba de la Cuerda y la Prueba del Amor?!
+164,¡Enciendan el fuego de Shandora! Wyper el Guerrero
+165,"¡Jaya, la ciudad de oro en el cielo! ¡Hacia el Templo de Dios!"
+166,¡Festival la noche antes de buscar el oro! ¡Sentimientos por Vearth!
+167,¡Aparece el dios Enel! Alborada a los supervivientes
+168,¡Una serpiente gigante muestra sus colmillos! Empieza el juego de supervivencia
+169,¡El Reject mortal! La determinación del Demonio Guerrero Wyper
+170,¡Pelea intensa en el aire! El pirata Zoro contra el guerrero Braham
+171,¡La bazuca ardiente que ruge! Luffy contra el Demonio Guerrero Wyper
+172,La Prueba del Pantano! ¡Chopper contra el sacerdote Gedatsu!
+173,¡La habilidad invencible! Se revela la verdadera forma de Enel
+174,¡La capital legendaria! ¡Las grandiosas ruinas de Shandora!
+175,¡Probabilidad de supervivencia: 0%! Chopper contra el sacerdote Ohm
+176,¡Escala la Giant Jack! Combate a muerte en las ruinas superiores
+177,¡La verdadera Prueba de Hierro! ¡Duelo a muerte entre las púas blancas!
+178,¡Un corte lleno de energía! ¡Zoro contra el sacerdote Ohm!
+179,¡Las ruinas superiores se derrumban! ¡El quinteto para el final!
+180,¡Enfrentamiento en las ruinas antiguas! ¡El objetivo del dios Enel!
+181,El anhelo de Fairy Vearth ¡El Arca Maxim!
+182,¡Al fin se enfrentan! ¡El pirata Luffy contra el dios Enel!
+183,¡Maxim se asoma! ¡Se activa Deathpiea!
+184,¡Luffy se cae! ¡El juicio de Dios y el deseo de Nami!
+185,¡Los dos que despertaron! ¡Un ardiente rescate del amor!
+186,Capriccio para la desesperación ¡La inminente destrucción de las islas del cielo!
+187,¡Guiado por una campanada! La historia del Gran Guerrero y el explorador
+188,¡Liberados del hechizo! ¡Las lágrimas del Gran Guerrero!
+189,¡Amigos para siempre! ¡La campana del juramento resuena a través del poderoso mar!
+190,¡Isla Ángel arrasada! ¡El horror del advenimiento de Raigo!
+191,¡Derriben la Giant Jack! La última esperanza de huida
+192,¡Un milagro en la tierra de Dios! La canción de amor que llegó a los ángeles
+193,¡El final de la batalla! La orgullosa fantasía resuena a lo lejos
+194,¡Llegué hasta aquí! La historia que cuenta el Poneglyph
+195,¡Hacia el Mar Azul! Un final lleno de sentimientos
+196,¡Se anuncia una situación de emergencia! ¡Se infiltró un infame barco pirata!
+197,¡Sanji el Cocinero! ¡Demostrando su valor en el comedor de la Marina!
+198,¡Zoro capturado y las cirugías de emergencia de Chopper!
+199,¡Se acerca la redada de la Marina! ¡Capturan al segundo miembro!
+200,¡Luffy y Sanji están decididos! ¡El gran plan de rescate!
+201,¡Aparecen las impulsivas fuerzas especiales! ¡Batalla en el puente!
+202,¡Atraviesen el asedio! Recuperen el Going Merry
+203,¡El barco pirata desaparecido! Segundo asalto de la batalla en la fortaleza
+204,¡Los planes para recuperar el oro y el Waver!
+205,¡El plan para capturar a todos juntos! La táctica secreta en la que confía Jonathan
+206,"¡Adiós, fortaleza de la Marina! La última batalla por la huida"
+207,¡Gran aventura en Long Ring Long Land!
+208,¡Un Davy Back contra los piratas Foxy!
+209,¡Primer asalto! Una vuelta de la Donut Race
+210,¡Zorro Plateado Foxy! La Obstrucción Despiadada
+211,¡Segunda ronda! Irrumpan en el Groggy Ring
+212,¡Un aluvión de tarjetas rojas en el Groggy Ring!
+213,¡Tercera ronda! ¡El Roller Race giratorio!
+214,¡Una carrera apasionante! ¡Vamos a la ronda final!
+215,¡Un apasionante bombardeo! ¡El balón prisionero pirata!
+216,¡Enfrentamiento en la colina! ¡El Escondite Inglés!
+217,¡Se enfrentan los capitanes! ¡El combate de la última ronda!
+218,Un violento ataque masivo ralentizado contra Luffy el invencible
+219,¡Un combate épico y apasionante! La fatídica conclusión
+220,¿Perdido? ¿Robado? ¿Quién eres?
+221,¡Un chico misterioso con un cuerno y la deducción de Robin!
+222,¡Recuperemos nuestros recuerdos! La tripulación pirata desembarca
+223,¡La amenaza de Zoro! ¡Un animal salvaje se interpone en el camino!
+224,¡El contraataque del ladrón de recuerdos que mostró su verdadera naturaleza!
+225,¡Un hombre orgulloso! Zorro Plateado Foxy
+226,¿El hombre más próximo a la invencibilidad? ¡Y el hombre más peligroso!
+227,"¡El almirante de la Marina, Aokiji! La ferocidad de un puntal definitivo"
+228,¡Un duelo entre la goma y el hielo! Luffy contra Aokiji
+783,El regreso a casa de Sanji. ¡Al territorio de Big Mom!
+784,0 y 4. Encuentro con el Germa 66
+785,Una crisis de veneno mortal. ¡Luffy y Reiju!
+786,¡Totto Land! Aparece la Emperatriz Big Mom
+787,"La hija de la Emperatriz. La prometida de Sanji, Pudding"
+788,¡Un gran ataque! Las punzadas de hambre de mamá
+789,¡¿La capital cae?! Big Mom y Jinbe
+790,El castillo de la Emperatriz. Llegando a la isla Whole Cake
+791,Un bosque de dulces. ¡¿Luffy contra Luffy?!
+792,El asesino de mamá.¡Luffy y el bosque seductor!
+793,"Un reino marinero. El rey de Germa, Judge"
+794,Una batalla entre padre e hijo. ¡Judge contra Sanji!
+795,Una gran ambición Big Mom y Caesar
+796,La tierra de las almas. ¡La habilidad mortal de mamá!
+797,¡Un oficial! Cracker de los Tres Generales Dulces aparece
+798,Un enemigo de 800 millones. Luffy contra Mil Brazos Cracker
+799,Duelo con toda su fuerza. Gear Fourth contra la habilidad Bisu Bisu
+800,El primero y el segundo. ¡Se reúne la familia Vinsmoke!
+801,La vida del benefactor. Sanji y el jefe Zeff
+802,Sanji furioso. El secreto del Germa 66
+803,El pasado que abandonó Vinsmoke Sanji
+804,Al East Blue. La determinada partida de Sanji
+805,Una batalla de límites. Luffy y las galletas infinitas
+806,El poder de la saciedad. La nueva forma del Gear Fourth: ¡Tank Man!
+807,Un duelo desgarrador. Luffy contra Sanji (primera parte)
+808,Un duelo desgarrador. Luffy contra Sanji (segunda parte)
+809,Una tormenta de venganza. ¡Un furioso ejército ataca!
+810,El fin de la aventura. La decidida proposición de Sanji
+811,Esperaré aquí. Luffy contra el Ejército Furioso
+812,Invadiendo el castillo. Encuentren el Road Poneglyph
+813,Un enfrentamiento fatídico. ¡Luffy y Big Mom!
+814,Grito del alma. La operación relámpago de Brook y Pedro
+815,Adiós. La dramática determinación de Pudding
+816,La historia del ojo izquierdo. Pedro contra el Barón Tamago
+817,Cigarrillos húmedos. La noche antes de la boda
+818,El alma temeraria. Brook contra Big Mom
+819,"El deseo de Sora. Sanji, el fracaso del Germa"
+820,Para alcanzar a Sanji. ¡El ataque de venganza de Luffy!
+821,Caos en el castillo. Luffy buscando el reencuentro
+822,Decidiendo despedirse. Sanji y el almuerzo del Sombrero de Paja
+823,La Emperatriz se da vuelta. ¡Misión Rescatar a Brook!
+824,El encuentro. Luffy peleando hasta el límite
+825,Mentiroso. Luffy y Sanji
+826,Sanji regresa. ¡Destrocen la fiesta de té del infierno!
+827,¡Una reunión secreta! Luffy contra los Piratas Fire Tank
+828,El pacto mortal. ¡Las fuerzas aliadas de Luffy y Bege!
+829,Luffy inicia una maniobra secreta. Empieza la boda de las conspiraciones
+830,La familia se reúne. Empieza la fiesta de té del infierno
+831,La pareja enmascarada. ¡Llegan Sanji y Pudding!
+832,Un beso mortal. ¡Empieza la misión para matar a la Emperatriz!
+833,¡Regresando la taza de sake!. El valiente Jinbe paga su deuda
+834,¡¿La misión falló?! Los Piratas de Big Mom contraatacan
+835,"Corre, Sanji. ¡SOS! ¡Germa 66!"
+836,El secreto de mamá. Elbaf y el pequeño monstruo
+837,Nace mamá. El día que Carmel desapareció
+838,¡El arma dispara! Hora de asesinar a Big Mom
+839,"El ejército del mal. ¡Transfórmense, Germa 66!"
+840,Fin de la relación paterna. Sanji y Judge
+841,¡Huida de la fiesta de té! Luffy contra Big Mom
+842,Empieza la ejecución. ¡¿Las fuerzas aliadas son aniquiladas?!
+843,El castillo se hunde. La gran huida de los Sombrero de Paja
+844,La Lanza de Elbaf. ¡La embestida voladora de Big Mom!
+845,La determinación de Pudding ¡El Bosque Seductor arde!
+846,"Contraataque de rayo. ¡Nami y Zeus, la nube de tormenta!"
+847,Una reunión casual. Sanji y la malvada Pudding enamorada
+848,"Salven el Sunny. ¡Peleen con valentía, Chopper y Brook!"
+849,"Antes del amanecer. Pedro, el capitán de los guardianes"
+850,Regresaré. ¡La salida mortal de Luffy!
+851,"El hombre de los mil millones. El General Dulce más fuerte, Katakuri"
+852,Empieza una dura batalla. Luffy contra Katakuri
+853,"El Green Room. El timonel invencible, Jinbe"
+854,La amenaza del topo ¡La pelea silenciosa de Luffy!
+855,¡¿El fin de la batalla?! El despertar de ira de Katakuri
+856,El secreto prohibido. La merienda de Katakuri
+857,Luffy contraataca. ¡La debilidad del invencible Katakuri!
+858,¡Otra crisis! Gear Fourth contra Musou Donuts
+859,La rebelde Chiffon. El plan de Sanji para transportar el pastel
+860,El modo de vida de un hombre. La determinación de Bege y Luffy
+861,¡¿El pastel se hundió?! La batalla de huida de Sanji y Bege
+862,Sulong. La gran transformación de Carrot
+863,Ábranse paso. ¡La batalla marina de los Sombrero de Paja!
+864,Enfrentamiento. La Emperatriz contra los Sombrero de Paja
+865,Los preceptos del Rey Oscuro. La batalla contra Katakuri cambia
+866,"Por fin regresa Sanji, el hombre que detendrá a la Emperatriz"
+867,Rondando en la oscuridad. ¡Un asesino ataca a Luffy!
+868,La determinación de un hombre. La pelea mortal de Katakuri
+869,¡Despierta el Haki de Observación que supera al más fuerte!
+870,Un puño de velocidad divina. ¡Otra aplicación del Gear Fourth!
+871,Por fin termina. El clímax de la pelea contra Katakuri
+872,Una situación desesperada. ¡La trampa mortal de Luffy!
+873,"Escapando del abismo. ¡Los formidables refuerzos, Germa!"
+874,La última esperanza. Los Piratas Sol aparecen
+875,Un sabor cautivador. El pastel de la felicidad de Sanji
+876,El hombre de humanidad. Una desesperada corriente marina
+877,La hora de despedirse. El último deseo de Pudding
+878,El mundo se sorprende ¡Surge el quinto Emperador del Mar!
+879,Al Levely. Los aliados de los Sombrero de Paja se reúnen
+880,Sabo entra en acción. ¡Los capitanes del Ejército Revolucionario!
+881,El implacable almirante Sakazuki entra en acción
+882,La Guerra de los Mejores. La voluntad del Rey de Los Piratas
+883,Un paso hacia su sueño. ¡Shirahoshi sale en el sol!
+884,Lo extraño. Los sentimientos de Vivi y Rebecca
+885,Las sombras de la Tierra Santa. Un misterioso sombrero de paja
+886,Problema en la Tierra Santa. ¡Objetivo: Shirahoshi!
+887,Una situación explosiva. Dos Emperadores tras Luffy
+888,Sabo enfurece. La tragedia del oficial Kuma
+889,Sabo enfurece. La tragedia del oficial Kuma
+890,¡Marco! El guardián del recuerdo de Barbablanca
+891,¡Subiendo la cascada! ¡El viaje por el mar de Wano!
+892,¡La tierra de Wano! Al país donde florecen los cerezos
+893,Otama aparece. ¡Luffy contra el ejército de Kaido!
+894,Él vendrá. ¡La leyenda de Ace en la tierra de Wano!
+895,"¡Especial! Cidre, el mejor cazarrecompensas del mundo"
+896,¡Especial! ¡Enfrentamiento! Luffy contra el rey de la carbonatación
+897,Salven a Otama. ¡Uniéndose en el páramo!
+898,"¡El cabecilla, Hawkins el Mago aparece!"
+899,La derrota es inevitable. ¡El gran ataque del Strawman!
+900,El mejor día de mi vida. Otama y su sopa de frijoles rojos
+901,"En territorio enemigo. ¡Bakura, donde viven los oficiales!"
+902,Aparece el yokozuna. ¡El invencible Urashima va tras Okiku!
+903,Una pelea mortal. ¡Sombrero de Paja contra el mejor yokozuna!
+904,Luffy furioso. ¡Salven a Otama del peligro!
+905,Recuperen a Otama. ¡Dura batalla contra Holdem!
+906,El Mago y el Cirujano de la Muerte!
+907,Romance Dawn
+908,La llegada del barco de tesoros. ¡Luffytaro devuelve el favor!
+909,Misteriosas tumbas. ¡Reunión en las ruinas del castillo!
+910,Un samurái legendario. ¡El hombre que admiraba Roger!
+911,Acaben con el Emperador. Empieza un asalto secreto
+912,"El más fuerte. ¡Shutenmaru, de la Brigada de Ladrones!"
+913,Aniquilados. ¡El furioso aliento explosivo de Kaido!
+914,Por fin se enfrentan. El feroz Luffy contra Kaido
+915,¡Destructivo! ¡El imparable Raimei Hakke!
+916,"Infierno en vida. Luffy, humillado en la gran mina"
+917,La Tierra Santa en peligro. El Emperador Barbanegra se ríe
+918,¡La operación especial para vencer a Kaido!
+919,"¡Ataquen! ¡Los prisioneros, Luffy y Kid!"
+920,¡Qué gran sensación! ¡El soba especial de Sanji!
+921,"Lujosa y bella. La mujer más hermosa de Wano, Komurasaki"
+922,¡Caballerosidad! ¡El viaje de Zoro y Tonoyasu!
+923,Emergencia. ¡Big Mom se acerca!
+924,¡La capital en problemas! Otro asesino ataca a Sanji
+925,¡Corriendo! ¡El heroico Soba Mask!
+926,Situación desesperada. Los amenazantes Oniwabanshu de Orochi
+927,"¡Pandemónium! El shogun Orochi, el monstruo serpiente"
+928,¡La flor cae! El último momento de la más bella de Wano
+929,El lazo entre prisioneros. ¡Luffy y el viejo Hyo!
+930,¡Un Cabecilla Estrella! ¡Emerge Queen la Plaga!
+931,Sube. ¡La huida desesperada de Luffy!
+932,Vivo o muerto. El Sumo Inferno de Queen
+933,¡Gyukimaru! El duelo de Zoro en el puente
+934,¡Gran remontada! ¡El Santouryuu supera el peligro!
+935,Zoro asombrado. ¡La identidad de la mujer misteriosa!
+936,"¡Aprende el Haki de Wano, Ryuo!"
+937,¡Tonoyasu! ¡El más querido de Ebisu!
+938,Sacudiendo la nación. La identidad de Ushimitsu Kozo
+939,¡Los Sombrero de Paja corren! Salven al cautivo Tonoyasu
+940,"La ira de Zoro. SMILE, la verdad tras la sonrisa"
+941,¡Las lágrimas de Toko! ¡Las despiadadas balas de Orochi!
+942,¡Los Sombrero de Paja aparecen! Batalla en el patíbulo
+943,La determinación de Luffy. Gana el Sumo Inferno
+944,¡Llegó la tormenta! ¡Big Mom desbocada
+945,Pelea por la sopa. La situación desesperada de Luffy
+946,¡Paren a la Emperatriz! ¡El plan secreto de Queen!
+947,¡Munición brutal! ¡Las Balas Plaga van por Luffy!
+948,¡Empiecen la revuelta! ¡Luffy y los samuráis Akazaya!
+949,¡Vinimos a ganar! El grito desesperado de Luffy
+950,¡El sueño de los guerreros! ¡Luffy conquista Udon!
+951,¡La cacería de Orochi! ¡Los ninjas contra Zoro!
+952,¡Tensión en Onigashima! ¡Se ven dos Emperadores!
+953,La confesión de Hiyori. Reunión en el Puente de los Bandidos
+954,¡Se llama Enma! ¡La espada de Oden!
+955,¿Nueva alianza? ¡Se reúne el ejército de Kaido!
+956,Cuenta regresiva. Los Sombrero de Paja pasan al ataque
+957,Noticias. Un incidente que afecta a los Shichibukai
+958,¡Una batalla legendaria! ¡Garp y Roger!
+959,¡El puerto acordado! Comienza el tercer acto de Wano
+960,¡El mejor samurái de Wano! ¡Llega Kozuki Oden!
+961,¡Una alianza lacrimógena! ¡Oden y Kin'emon!
+962,Cambiando el destino. ¡Llegan los Piratas Barbablanca!
+963,¡La determinación de Oden! ¡La prueba de Barbablanca!
+964,¡El hermano de Barbablanca! ¡La gran aventura de Oden!
+965,¡Cruce de espadas! ¡Roger y Barbablanca!
+966,¡El deseo de Roger! Un nuevo viaje
+967,¡Dedicando su vida! La aventura de Roger
+968,¡Nace el Rey de los Piratas! ¡Llegada a la última isla!
+969,¡Rumbo a Wano! Los Piratas Roger se separan
+970,Noticias tristes. Comienza la Gran Era Pirata
+971,¡Asedio! Oden y los Nueve Akazaya
+972,¡El fin de la batalla! ¡Oden contra Kaido!
+973,Ejecutado en la olla. La lucha de una hora de Oden
+974,El oden no sería oden si no estuviera hirviendo
+975,¡El castillo en llamas! ¡El destino del Clan Kozuki!
+976,¡De vuelta al presente! 20 años después
+977,¡El mar es para los piratas! ¡Asedio! A Onigashima
+978,¡Llega la Peor Generación! La Batalla del Mar Tormentoso
+979,¿Buena suerte? ¡El plan del líder Kin'emon!
+980,¡Una promesa lacrimógena! Secuestran a Momonosuke
+981,¡Un nuevo miembro! ¡Primer Hijo del Mar Jimbei!
+982,¡La baza de Kaido! ¡Aparecen los Tobi Roppo!
+983,¡La seriedad de los samuráis! La tripulación llega a Onigashima
+984,¿Luffy se descontrola? ¡Colándose en el banquete de Kaido!
+985,Pensando en Tama. El golpe furioso de Luffy
+986,¡Música de pelea! ¡Una habilidad que hiere a Luffy!
+987,¡¿Un sueño roto?! ¡La trampa que atrae a Sanji!
+988,¡Refuerzos! ¡El comandante de los Piratas Barbablanca!
+989,¡Un pacto varonil! La fuerza del Brachio Tank
+990,¡Raimei Hakke! Llega el hijo de Kaido
+991,¿Enemigo o aliado? ¡Luffy y Yamato!
+992,Quiero ser Oden. El sueño de Yamato
+993,¿Explosivas? ¡Las esposas que le roban la libertad a Yamato!
+994,Duelo entre Akazaya. Kikunojo contra Kanjuro
+995,¡Asedio! Heredando la voluntad de Oden
+996,Tumulto en Onigashima. Comienza la batalla de Luffy
+997,"Batalla bajo la luna. El Berserker, Sulong el León Lunar"
+998,¿La traición de Zeus? ¡Arrinconan a Nami!
+999,Te protegeré. Yamato se encuentra con Momonosuke
+1000,¡Fuerza abrumadora! Se unen los Sombrero de Paja
+1001,¡Una invitación peligrosa! El plan para acabar con Queen
+1002,¡Una nueva rivalidad! ¡Nami y Ulti!
+1003,¡Una espada heroica! Los Akazaya contra Kaido otra vez
+1004,Una técnica heredada. La técnica secreta de Oden
+1005,¡El poder de un Ogro de Hielo! Otra versión de las Balas Plaga
+1006,¡No lo perdonaré! ¡La determinación de Chopper!
+1007,¡La persecución de Zoro! El juego del Ogro de Hielo
+1008,¿Nami se rinde? El duro cabezazo de Ulti
+1009,La matanza de Sasaki. La División Armada contra Yamato
+1010,Elimina al ogro de hielo. ¡El truco de fuego de Chopper!
+1011,¡No estoy bien! La araña atrae a Sanji
+1012,¡Cambia la situación! Las llamas de Marco el Fénix
+1013,El pasado de Yamato. El hombre que atacó a un Emperador
+1014,¡Las lágrimas de Marco! El vínculo de los Piratas de Barbablanca
+1015,Luffy Sombrero de Paja. El hombre que se convertirá en el futuro Rey de los Piratas
+1016,¡La batalla de los monstruos! ¡Los tres capitanes tercos!
+1017,¡Aluvión de técnicas poderosas! El feroz ataque de la Peor Generación
+1018,¡Kaido se ríe! Los Emperadores contra la Nueva Generación
+1019,¡El plan secreto de Tama! La Operación Kibi Dango
+1020,¡El grito de Sanji! Un SOS resuena por toda la isla
+1021,¡Spank! ¡El problema con las mujeres de Sanji!
+1022,"Sin lamentos. Luffy y el jefe, maestro y discípulo"
+1023,¡Todo listo! ¡Chopperphage Nebulizer!
+1024,¡Aparece Oden! ¡Los Akazaya están confundidos!
+1025,¿Aplastan a la Peor Generación? ¡El ataque letal de los Emperadores!
+1026,¡Vuelven los Supernovas! Plan para acabar con los Emperadores
+1027,¡Defiendan a Luffy! La técnica de Zoro y Law
+1028,Supera al Emperador. Luffy responde con un puño de hierro
+1029,"Un recuerdo fugaz. Luffy y Uta, la hija del Pelirrojo"
+1030,¡El juramento de una nueva era! Luffy y Uta
+1031,El grito de Nami. ¡Una carrera mortal desesperada!
+1032,El amanecer de Wano. ¡La guerra sin cuartel se recrudece!
+1033,¡Conclusión! El Puño Acelerado del Conquistador
+1034,¡Vencen a Luffy! ¿La tripulación corre peligro?
+1035,¡Los Piratas Bestia pisotean! ¡El fin del clan Kozuki!
+1036,Pelea contra la noche. El comandante de Wano ruge.
+1037,¡Crean en Luffy! ¡Empieza el contraataque de la alianza!
+1038,¡El ataque letal de Nami! ¡El desafío desesperado de Tama!
+1039,¡Un gran aumento de aliados! ¡Contraatacan los Sombrero de Paja!
+1040,El orgullo de un timonel. ¡Jimbei iracundo!
+1041,¡Peleas entre monstruos! Yamato y Franky
+1042,La trampa del depredador. La tentación de Black Maria.
+1043,Despedaza la pesadilla. ¡Brook desenvaina su espada congelada!
+1044,"¡Clutch! ¡Un demonio personificado, Robin!"
+1045,¡Un hechizo! ¡Kid y Zoro afrontan amenazas!
+1046,¡Una apuesta! ¡Los dos brazos combatirán!
+1047,¡Asciende con el alba! ¡Un dragón rosa está inquieto!
+1048,¡Por el futuro! El juramento de Yamato y los espadachines
+1049,¡Luffy vuela! Venganza contra el Rey de las Bestias
+1050,¡Duelo entre dragones! La determinación de Momonosuke
+1051,¡Otra leyenda más! El puño de Luffy ruge en el cielo
+1052,¡La situación se pone tensa! ¡El fin de Onigashima!
+1053,La mutación de Sanji. ¡Los dos brazos en crisis!
+1054,¡Que muera tu compañero! La apuesta de Killer
+1055,¡Se mueven los hilos en la sombra! Onigashima está en llamas
+1056,¡Contraataque! La combinación de Law y Kid
+1057,Por Luffy. El juramento de Sanji y Zoro
+1058,La masacre de Kazenbo. Se acercan las garras de Orochi
+1059,Zoro acorralado. ¡Un monstruo! King la Conflagración
+1060,¡El secreto de la Enma! La espada maldita de Zoro
+1061,¡El golpe de un demonio! Sanji contra Queen
+1062,¡El Santouryuu del Conquistador! Zoro contra King
+1063,¡Luffy está en marcha! Punto de inflexión para una nueva era
+1064,¡Shuron Hakke! El dragón anárquico ataca a Luffy
+1065,¿La destrucción de la alianza? ¡Arde el deseo de la Nueva Generación!
+1066,¡El acto principal! Las técnicas de choque y magnetismo
+1067,¡A la nueva era! La determinación de los mocosos
+1068,¡Resuena la Princesa de la Luna! ¡La fase final de Wano!
+1069,Solo habrá un vencedor. Luffy contra Kaido
+1070,¿Derrotan a Luffy? La determinación de los que quedan
+1071,Luffy alcanza su cima. ¡Quinta Marcha!
+1072,¡Un poder ridículo! La Quinta Marcha a plena potencia
+1073,¡Sin salida! Un paisaje infernal en Onigashima
+1074,Confío en Momo. ¡La última técnica más poderosa de Luffy!
+1075,¡20 años de plegarias! Recuperad Wano
+1076,¡El mundo que quiere Luffy!
+1077,¡Baja el telón! ¡Vencedor: Luffy Sombrero de Paja!
+1078,"¡Regresó! El shogun de Wano, Kozuki Momonosuke"
+1079,¡Llega la mañana! Luffy y el resto descansan
+1080,¡Banquete para celebrarlo! ¡Los nuevos Emperadores del Mar!
+1081,¡Arderá el mundo! ¡La masacre de un almirante!
+1082,¡La llegada de una nueva era! La ira imperial del Pelirrojo
+1083,"¡El mundo sigue adelante! Cross Guild, una nueva organización"
+1084,Hora de partir. Wano y los Sombrero de Paja
+1085,¡Baja el telón! El juramento de Luffy y Momonosuke
+1086,¡Un nuevo Emperador! ¡Buggy el Payaso Ingenioso!
+1087,¡Guerra en la Isla de las Mujeres! Un caso de Koby el héroe
+1088,El sueño de Luffy
+1089,¡Comienza un nuevo capítulo! ¡Los caminos de Luffy y Sabo!
+1090,"¡Una nueva isla! Egghead, la isla del futuro"
+1091,¡Repleto de futuro! ¡Aventura en la isla de la ciencia!
+1092,¡La tristeza de Bonney! La oscuridad de la isla del futuro
+1093,¡El ganador se queda todo! ¡Law contra Barbanegra!
+1094,¡El misterio crece! Egghead Labophase
+1095,El cerebro de un genio. ¡Seis Vegapunks!
+1096,¡La Historia Prohibida! Una Hipótesis Acerca de Cierto Reino
+1097,¡La voluntad de Ohara! La investigación heredada
+1098,¡El excéntrico sueño de un genio!
+1099,¡Preparando la intercepción! ¡Ataca Rob Lucci!
+1100,¡Poderes a diferente escala! ¡Luffy contra Lucci!
+1101,¡La mayor forma de la humanidad! El poder de los Seraphim
+1102,¡Planes siniestros! La operación para huir de Egghead
+1103,¡Regrésame a mi papá! ¡El inútil deseo de Bonney!
+1104,¡Situación desesperada! ¡El ataque total de los Seraphim!
+1105,"¡Un hermoso acto de traición! La espía, Stussy"
+1106,¡Ocurre un problema! ¡Encuentren al Dr. Vegapunk!
+1107,¡Un escalofrío! La mano del mal acecha el laboratorio
+1108,¡Es incomprensible! ¡La rebelión de los Seraphim!
+1109,¡Una dura decisión! ¡Un inusual frente unido!
+1110,¡Sobrevivan! Combate contra los seres más fuertes
+1111,¡Un segundo Ohara! La ambición del responsable
+1112,¡Combate! Shanks contra Eustass Kid
+1113,"¡Corre, Koby! ¡Una desesperada estrategia de fuga!"
+1114,Por mi querido pupilo. El puño del vicealmirante Garp
+1115,"¡Sorprenden a la Marina! El antiguo almirante, Kuzan"
+1116,¡Vamos por ello! La declaración de Buggy
+1117,Regresa Sabo. ¡La gran verdad!
+1118,Tumulto en la Tierra Sagrada. ¡El ataque de Sai y Leo!
+1119,¡El mensaje transmitido! La determinación del rey Cobra
+1120,¡Se agita el mundo! El juicio y los actos de los Cinco Ancianos
+1121,Garp y Kuzan. Chocan las creencias de maestro y pupilo
+1122,¡La última lección! El Impact heredado
+1123,El mundo está en shock: El incidente de Atrincheramiento de los Sombrero de Paja
+1124,¡Totalmente rodeados! La estrategia para escapar de Egghead
+1125,¡El Choque entre la determinación de dos hombres! Kizaru y Sentomaru
+1126,¡Se acerca la desesperación! La triste misión del Almirante Kizaru
+1127,¡Luffy vs. Kizaru! Una batalla cambiante y feroz
+1128,"La pesadilla al acecho - El Dios Guerrero de la Ciencia y Defensa, Saint. Saturn"
+1129,El pasado de Kuma - Un mundo donde es mejor estar muerto
+1130,¡La historia borrada! El God Valley de la desesperación
+1131,Felicidad efímera - Kumachi y Ginny
+1132,El juramento a Ginny - Kuma se convierte en padre
+1133,"Salva a Bonney - Kuma, el noble ""Pacifista"""
+1134,Un destino cruel - La decisión de Kuma como padre
+1135,¡Al mar donde se encuentra mi padre! El futuro elegido por Bonney
+1136,La vida de Kuma
+1137,"Lo siento, papá - Las lágrimas de Bonney y el puño de Kuma"
+1138,"Gracias, papá - El cálido abrazo de Bonney y Kuma"
+1139,Destruyan Egghead - Se invoca la Buster Call
+1140,El héroe admirado - El Guerrero de la Liberación rescata a Bonney
+1141,¡Refuerzos confiables! ¡Llegan Dorry y Brogy!
+1142,"Responde, mundo - El mensaje de Vegapunk"
+1143,El plan secreto de Vegapunk - Una tensa transmisión al mundo
+1144,La peor pesadilla - El Gorosei se reúne
+1145,¡Luchando en conjunto con amigos! Luffy y los guerreros de Elbaph
+1146,Se acerca una amenaza - La decisión de Stussy y Edison
+1147,Una conclusión impactante: La gran profecía de Vegapunk
+1148,"La historia fantasma: Joy Boy, el Primer Pirata"
+1149,El Siglo Vacío - La verdad acerca del hundimiento del mundo
+1150,¡Leven anclas! ¡El Gigante de Hierro comienza a moverse!
+1151,¡El sueño que comparto con mi padre! Un futuro donde Bonney es libre
+1152,¡El legado de su padre y su madre! El Golpe de Nika de Bonney
+1153,¡El flujo y reflujo de las eras! El Haki del Conquistador que guía a Luffy
+1154,La verdad detrás del plan secreto - La declaración de victoria de Vegapunk
+1155,El Horizonte prometido ¡Ahora vamos al tan esperado Elbaph!
+1156,¡El tan esperado Elbaph! ¡Un gran banquete de reencuentro!
+1157,¡Nami está en apuros! Una aventura en el País de los Bloques
+1158,¡Explorando una tierra misteriosa! El secreto del Dios Sol
+1159,Destruye el jardín en miniatura ¡Escape del País de los Bloques!
+1160,"Encuentro en el campo nevado: Loki, El Príncipe Maldito"
+1161,¡Un acuerdo peligroso! Loki del Inframundo y Luffy
+1162,Una ola de emoción gigantesca - El paisaje onírico de Elbaph
+1163,Quiero que me felicites - La reunión de Robin y Saul
+1164,La determinación de Saul - La Voluntad de Ohara heredada
+1165,"Una acogedora ""taza de amistad"" y un intruso en busca de Loki."
+1166,Encuentro con Loki - Gunko de Los Caballeros de Dios
+1167,"Aparece Shamrock, el Comandante de los Caballeros de Dios"
+1168,"Una historia antigua: Los textos sagrados ""Harley"" transmitidos en Elbaph"

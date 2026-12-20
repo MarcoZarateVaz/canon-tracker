@@ -11,8 +11,8 @@
     "cutoffEpisode": 1168,
     "status": "partial",
     "notes": [
-      "Clasificación por episodio (canon / mixto / relleno / anime canon), títulos y fechas de emisión de los episodios 1-1168 importados de Anime Filler List (consultada el 2026-12-19). El CSV está versionado en data/imports/.",
-      "Corte: episodio 1168 (emitido el 2026-06-28), el último que lista la fuente en la fecha de consulta. Desde abril de 2026 la serie se emite por temporadas (dos cours al año), así que puede haber episodios posteriores pendientes de importar.",
+      "Clasificación por episodio (canon / mixto / relleno / anime canon), títulos en inglés y fechas de emisión importados de Anime Filler List (ver fecha de consulta en las fuentes). Se actualiza con `npm run update`; el CSV está versionado en data/imports/.",
+      "El corte es el último episodio que listaba la fuente en la fecha de consulta. Desde abril de 2026 la serie se emite por temporadas (dos cours al año).",
       "Límites de arco: Egghead (hasta el 1155) y el inicio de Elbaph (1156) se han contrastado con las fechas de temporada de Wikipedia y los títulos de la fuente. El resto de límites de arco sigue la división habitual de las wikis y está PENDIENTE de verificar: puede diferir ±1-4 episodios en algunos tramos.",
       "'Anime canon' (según la guía: original del anime pero coherente con la historia) se clasifica como canon con el motivo anime_canon.",
       "La fuente marca el 907 (especial «Romance Dawn») como relleno; aquí figura como relleno con el motivo 'especial'.",
@@ -34,8 +34,8 @@
       "name": "Anime Filler List — One Piece",
       "url": "https://www.animefillerlist.com/shows/one-piece",
       "kind": "filler_guide",
-      "accessedAt": "2026-12-19",
-      "notes": "Clasificación, títulos y fechas por episodio (1-1168). Volcado en data/imports/one-piece.animefillerlist.2026-12-19.csv."
+      "accessedAt": "2026-12-20",
+      "notes": "Clasificación, títulos en inglés y fechas por episodio. Volcado en data/imports/ (un CSV por actualización)."
     },
     {
       "id": "onepiece-wiki-arcs",
@@ -52,6 +52,14 @@
       "kind": "wiki",
       "accessedAt": "2026-12-19",
       "notes": "Consultada la tabla de temporadas: la temporada 21 (Egghead) termina el 2025-12-28 y la 22 (Elbaph) empieza el 2026-04-05."
+    },
+    {
+      "id": "wikipedia-es",
+      "name": "Wikipedia en español — Anexo: Episodios de One Piece",
+      "url": "https://es.wikipedia.org/wiki/Anexo:Episodios_de_One_Piece",
+      "kind": "wiki",
+      "accessedAt": "2026-12-20",
+      "notes": "Títulos de episodio en español (traducción de los títulos japoneses que recoge Wikipedia; pueden no coincidir con los del doblaje). Volcado en data/imports/one-piece.eswiki.csv."
     }
   ],
   "sagas": [
@@ -669,13 +677,14 @@
       "title": "Elbaph",
       "episodes": "1156-1168",
       "type": "canon",
-      "synopsis": "La tan buscada tierra de los gigantes. (Arco en emisión en la fecha de corte: tramo parcial.)",
+      "synopsis": "La tan buscada tierra de los gigantes. (Arco en emisión: se amplía con cada actualización.)",
       "verification": "verified",
       "sourceIds": [
         "wikipedia-episodes",
         "animefillerlist"
       ],
-      "confidence": "medium"
+      "confidence": "medium",
+      "openEnded": true
     }
   ],
   "overrides": [
@@ -858,9 +867,14 @@
   ],
   "imports": [
     {
-      "file": "data/imports/one-piece.animefillerlist.2026-12-19.csv",
+      "file": "data/imports/one-piece.animefillerlist.2026-12-20.csv",
       "sourceId": "animefillerlist",
       "extendCutoff": true
+    },
+    {
+      "file": "data/imports/one-piece.eswiki.csv",
+      "sourceId": "wikipedia-es",
+      "extendCutoff": false
     }
   ],
   "extras": [
