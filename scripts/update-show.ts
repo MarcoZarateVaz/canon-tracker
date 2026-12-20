@@ -14,7 +14,7 @@
  *     y muestra episodios nuevos y cambios de clasificación.
  */
 import { execSync } from "node:child_process";
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseAnimeFillerList, toCsv, validateAflRows } from "../src/import/animefillerlist";
 import { isCopyOfEnglish, parseEsWikiEpisodesDetailed, parseSeasonLinks } from "../src/import/eswiki";
@@ -47,8 +47,15 @@ async function getText(url: string): Promise<string> {
   }
 }
 
-/** Descarga títulos en español y los fusiona con el CSV existente. Devuelve cuántos títulos hay. */
-async function updateSpanishTitles(src: any, maxEpisode: number, titleEnOf: Map<number, string>): Promise<number | null> {
+/**
+ * Descarga títulos en español y los fusiona con el CSV existente.
+ * No escribe nada: devuelve el contenido nuevo para que el llamador decida si hay cambios.
+ */
+async function fetchSpanishTitles(
+  src: any,
+  maxEpisode: number,
+  titleEnOf: Map<number, string>,
+): Promise<{ file: string; content: string; count: number } | null> {
   const es = src.canonSources.find((x: { id: string }) => x.id === ES_SOURCE_ID);
   if (!es?.url) return null;
   const file = `data/imports/${showId}.eswiki.csv`;
@@ -77,13 +84,12 @@ async function updateSpanishTitles(src: any, maxEpisode: number, titleEnOf: Map<
   }
   const sorted = [...titles.entries()].filter(([, t]) => t).sort((a, b) => a[0] - b[0]);
   const esc = (v: string) => (/[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-  writeFileSync(join(ROOT, file), ["number,title", ...sorted.map(([n, t]) => `${n},${esc(t)}`)].join("\n") + "\n");
   if (skipped) console.log(`  ${skipped} títulos descartados por estar en inglés: se mostrará el título en inglés.`);
-  es.accessedAt = new Date().toISOString().slice(0, 10);
-  if (!(src.imports ?? []).some((i: { file: string }) => i.file === file))
-    src.imports = [...(src.imports ?? []), { file, sourceId: ES_SOURCE_ID, extendCutoff: false }];
-  return sorted.length;
+  const content = ["number,title", ...sorted.map(([n, t]) => `${n},${esc(t)}`)].join("\n") + "\n";
+  return { file, content, count: sorted.length };
 }
+
+const readIfExists = (rel: string | undefined) => (rel && existsSync(join(ROOT, rel)) ? readFileSync(join(ROOT, rel), "utf8") : null);
 
 const sourcePath = join(ROOT, "data/sources", showId, "source.json");
 const genPath = join(ROOT, "src/data/generated", `${showId}.json`);
@@ -113,29 +119,44 @@ if (dryRun) {
   process.exit(0);
 }
 
-// 1. CSV versionado (sustituye al anterior de la misma fuente; el historial queda en git).
-writeFileSync(join(ROOT, csvRel), toCsv(rows));
-const imports: { file: string; sourceId: string }[] = source.imports ?? [];
-for (const old of imports.filter((i) => i.sourceId === SOURCE_ID && i.file !== csvRel)) {
-  rmSync(join(ROOT, old.file), { force: true });
-}
-// Se mantiene el orden: el CSV de animefillerlist va primero; otras capas (p. ej. títulos en español) encima.
-const others = imports.filter((i) => i.sourceId !== SOURCE_ID);
-source.imports = [{ file: csvRel, sourceId: SOURCE_ID, extendCutoff: true }, ...others];
+// 1. ¿Ha cambiado algo en las fuentes? Si no, no se toca ningún archivo (evita commits vacíos en CI).
+const imports: { file: string; sourceId: string; extendCutoff?: boolean }[] = source.imports ?? [];
+const aflCsv = toCsv(rows);
+const aflChanged = aflCsv !== readIfExists(imports.find((i) => i.sourceId === SOURCE_ID)?.file);
 
-// 2. Metadatos de corte y fuente.
-afl.accessedAt = today;
-source.dataset.cutoffEpisode = last.number;
-source.dataset.cutoffDate = last.airDate;
-
-// 2b. Títulos en español (opcional: si falla, se mantiene el inglés y la actualización sigue).
+let esResult: Awaited<ReturnType<typeof fetchSpanishTitles>> = null;
 if (!skipTitles) {
   try {
-    const n = await updateSpanishTitles(source, last.number, new Map(rows.map((r) => [r.number, r.titleEn])));
-    if (n !== null) console.log(`Títulos en español: ${n} de ${rows.length} episodios.`);
+    esResult = await fetchSpanishTitles(source, last.number, new Map(rows.map((r) => [r.number, r.titleEn])));
+    if (esResult) console.log(`Títulos en español: ${esResult.count} de ${rows.length} episodios.`);
   } catch (e) {
     console.warn(`No se pudieron actualizar los títulos en español (${(e as Error).message}). Se seguirá mostrando el inglés.`);
   }
+}
+const esChanged = !!esResult && esResult.content !== readIfExists(esResult.file);
+
+if (!aflChanged && !esChanged) {
+  console.log("\nSin cambios en las fuentes: no se ha modificado nada.");
+  if (process.env.UPDATE_SUMMARY_FILE) writeFileSync(process.env.UPDATE_SUMMARY_FILE, "Sin cambios.\n");
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Actualización de ${showId}\n\nSin cambios.\n`);
+  process.exit(0);
+}
+
+// 2. Escribir solo lo que ha cambiado. El CSV de animefillerlist va primero; los títulos en español encima.
+if (aflChanged) {
+  writeFileSync(join(ROOT, csvRel), aflCsv);
+  for (const old of imports.filter((i) => i.sourceId === SOURCE_ID && i.file !== csvRel)) rmSync(join(ROOT, old.file), { force: true });
+  source.imports = [{ file: csvRel, sourceId: SOURCE_ID, extendCutoff: true }, ...imports.filter((i) => i.sourceId !== SOURCE_ID)];
+  afl.accessedAt = today;
+  source.dataset.cutoffEpisode = last.number;
+  source.dataset.cutoffDate = last.airDate;
+}
+if (esChanged && esResult) {
+  writeFileSync(join(ROOT, esResult.file), esResult.content);
+  const es = source.canonSources.find((x: { id: string }) => x.id === ES_SOURCE_ID);
+  es.accessedAt = today;
+  if (!source.imports.some((i: { file: string }) => i.file === esResult!.file))
+    source.imports = [...source.imports, { file: esResult.file, sourceId: ES_SOURCE_ID, extendCutoff: false }];
 }
 writeFileSync(sourcePath, JSON.stringify(source, null, 2) + "\n");
 
@@ -169,4 +190,17 @@ for (const st of ["canon", "mixed", "filler"] as const) {
 const sinEs = added.filter((e) => !e.title).length;
 if (sinEs) console.log(`  ${sinEs} episodios nuevos sin título en español (se muestra el inglés hasta que se importe).`);
 console.log(changed.length ? `Reclasificados:\n${changed.join("\n")}` : "Sin cambios de clasificación en episodios existentes.");
+// Resumen en markdown para CI (UPDATE_SUMMARY_FILE: mensaje de commit; GITHUB_STEP_SUMMARY: panel de Actions).
+const md = [
+  added.length ? `Nuevos: ${compactRanges(added.map((e) => e.number!))} (último: ${last.number}, ${last.airDate})` : "Sin episodios nuevos.",
+  ...(["canon", "mixed", "filler"] as const).flatMap((st) => {
+    const n = added.filter((e) => e.canonStatus === st).map((e) => e.number!);
+    return n.length ? [`- ${st}: ${compactRanges(n)}`] : [];
+  }),
+  ...(sinEs ? [`- ${sinEs} sin título en español todavía`] : []),
+  changed.length ? `Reclasificados:\n${changed.map((c) => `- ${c.trim()}`).join("\n")}` : "Sin reclasificaciones.",
+].join("\n");
+if (process.env.UPDATE_SUMMARY_FILE) writeFileSync(process.env.UPDATE_SUMMARY_FILE, md + "\n");
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Actualización de ${showId}\n\n${md}\n`);
+
 console.log("\nSiguiente paso: npm test && git add -A && git commit -m \"Actualizar episodios\" && git push");

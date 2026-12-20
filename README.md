@@ -45,6 +45,8 @@ npm run export:sqlite       # opcional: data/canon-tracker.sqlite
 
 ### Actualizar episodios nuevos
 
+Se hace **solo cada lunes** con GitHub Actions (`update-episodes.yml`): si hay episodios nuevos, hace commit y publica; si falla, abre un issue. A mano:
+
 ```bash
 npm run update && npm test && git add -A && git commit -m "Actualizar episodios" && git push
 ```

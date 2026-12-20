@@ -1,8 +1,22 @@
 # Cómo actualizar los episodios
 
-Requisitos: Node 22 o superior y el repo clonado (`git clone https://github.com/MarcoZarateVaz/canon-tracker.git`, luego `npm install`).
+Para la actualización manual se necesita Node 22 o superior y el repo clonado (`git clone https://github.com/MarcoZarateVaz/canon-tracker.git`, luego `npm install`).
 
-## El proceso normal (cuando salen episodios nuevos)
+## Automático (no tienes que hacer nada)
+
+El workflow `.github/workflows/update-episodes.yml` se ejecuta **cada lunes a las 10:23 UTC**:
+
+1. Ejecuta `npm run update` y los tests.
+2. Si hay novedades, hace un commit *"Actualizar episodios (automático)"* con el resumen (episodios nuevos, reclasificados) y publica la web. Si no hay novedades, no hace nada.
+3. Si algo falla, **abre un issue** en el repo con el motivo y las últimas líneas del registro. Te llega por email/notificación de GitHub.
+
+Para lanzarlo cuando quieras: pestaña **Actions** → **Actualizar episodios** → **Run workflow**.
+
+Lo único que requiere intervención es **cuando empieza un arco nuevo** (ver más abajo): Elbaph seguirá absorbiendo episodios hasta que lo cierres, así que no fallará, pero los episodios del arco nuevo aparecerán dentro de Elbaph hasta que lo corrijas. Las guías tardan a veces unos días en clasificar episodios recién emitidos.
+
+> Como el robot hace commits en `main`, ejecuta `git pull` antes de cambiar nada en tu copia local.
+
+## A mano (cuando salen episodios nuevos)
 
 ```bash
 git pull                 # trae la última versión
