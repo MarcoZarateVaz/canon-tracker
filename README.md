@@ -65,6 +65,11 @@ npm run import -- one-piece --csv ruta/episodios.csv --source <id-de-fuente> --a
 2. Define sagas, arcos (`"episodes": "1-19"`, `type: canon|filler|side_story`), overrides y fuentes.
 3. `npm run import -- <id>` y aparece en el selector.
 
+## Pantallas
+
+- **Inicio** (`#/`): menú rápido de seguimiento con estética de reproductor. Muestra el episodio por el que vas (o el que dejaste "a medias") con su clasificación y el porqué, **✓ Marcar visto** (avanza solo al siguiente), **⏮ / ⏭** para moverte entre episodios, aviso de relleno con "Saltar al canon", la fila **A continuación** y el progreso resumido. Atajos: ← → y V.
+- **Episodios** (`#/episodios`): dashboard completo, buscador, filtros rápidos y la lista por arcos.
+
 ## PWA (instalable y sin conexión)
 
 - **Instalación:** el navegador ofrece instalarla como app. En Chrome, Edge y Android aparece además un botón **"Instalar app"** en la cabecera. En iOS: Compartir → "Añadir a pantalla de inicio".

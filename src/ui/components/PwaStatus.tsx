@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRegisterSW } from "virtual:pwa-register/react";
 
 /** Evento no estándar (Chromium) que permite mostrar un botón propio de "Instalar". */
@@ -72,7 +73,10 @@ export function PwaStatus() {
         )}
       </div>
 
-      {(needRefresh || offlineReady) && (
+      {/* Portal a <body>: dentro de la cabecera (backdrop-blur) un elemento "fixed" se posiciona
+          respecto a la cabecera y tapaba las pestañas. */}
+      {(needRefresh || offlineReady) &&
+        createPortal(
         <div
           role="status"
           className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center gap-3 rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm shadow-2xl sm:inset-x-auto sm:right-4"
@@ -99,8 +103,9 @@ export function PwaStatus() {
           >
             ✕
           </button>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </>
   );
 }

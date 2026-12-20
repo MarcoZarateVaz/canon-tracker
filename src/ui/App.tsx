@@ -10,8 +10,12 @@ import { ArcSection } from "./components/ArcSection";
 import { EpisodeDetail } from "./components/EpisodeDetail";
 import { CanonBadge } from "./components/Badges";
 import { PwaStatus } from "./components/PwaStatus";
+import { HomeScreen } from "./components/HomeScreen";
 
 const repo = new LocalStorageProgressRepository();
+
+type Route = "inicio" | "episodios";
+const readRoute = (): Route => (window.location.hash === "#/episodios" ? "episodios" : "inicio");
 
 export default function App() {
   // Siempre se abre One Piece; el usuario puede cambiar de serie desde el selector.
@@ -25,6 +29,19 @@ export default function App() {
   const [openArcs, setOpenArcs] = useState<Set<string>>(new Set());
   const [selected, setSelected] = useState<Episode | null>(null);
   const [showNotes, setShowNotes] = useState(false);
+  const [route, setRoute] = useState<Route>(readRoute);
+  /** Episodio que se explora en el inicio con ⏮/⏭ (null = seguir el recomendado). */
+  const [browseId, setBrowseId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onHash = () => setRoute(readRoute());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  const go = (r: Route) => {
+    window.location.hash = r === "episodios" ? "#/episodios" : "#/";
+    window.scrollTo(0, 0);
+  };
 
   useEffect(() => {
     let alive = true;
@@ -34,6 +51,7 @@ export default function App() {
       .then((ds) => {
         if (!alive) return;
         setData(ds);
+        setBrowseId(null);
         const p = repo.load(showId);
         setProgress(p);
         const rec = recommendNext(ds.episodes, p, { skipFiller: false });
@@ -91,6 +109,8 @@ export default function App() {
   };
 
   const sagaTitle = (id: string | null) => data?.sagas.find((s) => s.id === id)?.title;
+  const browsed = browseId ? episodes.find((e) => e.id === browseId) ?? null : null;
+  const current = browsed ?? rec.recommended;
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24">
@@ -113,6 +133,29 @@ export default function App() {
               ))}
             </select>
           </div>
+          <nav className="flex rounded-full bg-slate-900 p-1 ring-1 ring-inset ring-slate-800" aria-label="Pantallas">
+            {(
+              [
+                ["inicio", "Inicio"],
+                ["episodios", "Episodios"],
+              ] as const
+            ).map(([r, label]) => (
+              <button
+                key={r}
+                onClick={() => go(r)}
+                aria-current={route === r ? "page" : undefined}
+                className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+                  route === r ? "bg-slate-100 text-slate-900" : "text-slate-400 hover:text-slate-100"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+          <PwaStatus />
+        </div>
+        {route === "episodios" && (
+        <div className="mt-3 flex flex-wrap items-center gap-3">
           <input
             type="search"
             value={query}
@@ -120,28 +163,18 @@ export default function App() {
             placeholder="Buscar: 1015, 100-110, título o arco…"
             className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm placeholder:text-slate-500 focus:border-sky-500 focus:outline-none sm:w-80"
           />
-          <div className="flex items-center gap-4 text-sm text-slate-300">
-            <label className="flex cursor-pointer items-center gap-2">
-              <input
-                type="checkbox"
-                checked={settings.skipFiller}
-                onChange={(e) => updateSettings({ skipFiller: e.target.checked })}
-                className="accent-sky-500"
-              />
-              Saltar relleno
-            </label>
-            <label className="flex cursor-pointer items-center gap-2">
-              <input
-                type="checkbox"
-                checked={settings.spoilerFree}
-                onChange={(e) => updateSettings({ spoilerFree: e.target.checked })}
-                className="accent-sky-500"
-              />
-              Sin spoilers
-            </label>
-            <PwaStatus />
-          </div>
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-300">
+            <input
+              type="checkbox"
+              checked={settings.skipFiller}
+              onChange={(e) => updateSettings({ skipFiller: e.target.checked })}
+              className="accent-sky-500"
+            />
+            Saltar relleno
+          </label>
         </div>
+        )}
+        {route === "episodios" && (
         <nav className="mt-3 flex flex-wrap gap-2" aria-label="Filtros rápidos">
           {QUICK_FILTERS.map((f) => (
             <button
@@ -157,6 +190,7 @@ export default function App() {
           ))}
           {isFiltering && <span className="self-center text-xs text-slate-500">{visible.length} episodios</span>}
         </nav>
+        )}
       </header>
 
       {error && <p className="mt-6 rounded-lg bg-rose-500/10 p-4 text-rose-200">{error}</p>}
@@ -164,7 +198,25 @@ export default function App() {
 
       {data && (
         <main className="mt-6 space-y-6">
-          {data.show.dataset.status !== "complete" && (
+          {route === "inicio" && episodes.length > 0 && (
+            <HomeScreen
+              data={data}
+              episodes={episodes}
+              progress={progress}
+              stats={stats}
+              rec={rec}
+              current={current}
+              browsing={browsed !== null}
+              skipFiller={settings.skipFiller}
+              modalOpen={selected !== null}
+              onBrowse={(e) => setBrowseId(e ? e.id : null)}
+              onStatus={(e, st) => updateProgress((p) => setEpisodeStatus(p, e.id, st))}
+              onDetails={openEpisode}
+              onToggleSkipFiller={() => updateSettings({ skipFiller: !settings.skipFiller })}
+              onGoEpisodes={() => go("episodios")}
+            />
+          )}
+          {route === "episodios" && data.show.dataset.status !== "complete" && (
             <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm text-amber-100">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span>
@@ -195,7 +247,7 @@ export default function App() {
                 <code>npm run import -- {data.show.id} --csv episodios.csv --extend</code>.
               </p>
             </div>
-          ) : (
+          ) : route === "episodios" ? (
             <>
               <Dashboard stats={stats} rec={rec} arcs={data.arcs} skipFiller={settings.skipFiller} onOpen={openEpisode} />
 
@@ -266,7 +318,7 @@ export default function App() {
                 </section>
               )}
             </>
-          )}
+          ) : null}
         </main>
       )}
 
