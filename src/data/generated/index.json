@@ -1,0 +1,14 @@
+[
+  {
+    "id": "one-piece",
+    "title": "One Piece",
+    "status": "partial",
+    "episodes": 1168
+  },
+  {
+    "id": "naruto",
+    "title": "Naruto",
+    "status": "placeholder",
+    "episodes": 0
+  }
+]

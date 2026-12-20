@@ -1,0 +1,938 @@
+{
+  "show": {
+    "id": "one-piece",
+    "title": "One Piece",
+    "originalTitle": "ワンピース",
+    "studio": "Toei Animation",
+    "sourceMaterial": "manga de Eiichiro Oda"
+  },
+  "dataset": {
+    "cutoffDate": "2026-06-28",
+    "cutoffEpisode": 1168,
+    "status": "partial",
+    "notes": [
+      "Clasificación por episodio (canon / mixto / relleno / anime canon), títulos y fechas de emisión de los episodios 1-1168 importados de Anime Filler List (consultada el 2026-12-19). El CSV está versionado en data/imports/.",
+      "Corte: episodio 1168 (emitido el 2026-06-28), el último que lista la fuente en la fecha de consulta. Desde abril de 2026 la serie se emite por temporadas (dos cours al año), así que puede haber episodios posteriores pendientes de importar.",
+      "Límites de arco: Egghead (hasta el 1155) y el inicio de Elbaph (1156) se han contrastado con las fechas de temporada de Wikipedia y los títulos de la fuente. El resto de límites de arco sigue la división habitual de las wikis y está PENDIENTE de verificar: puede diferir ±1-4 episodios en algunos tramos.",
+      "'Anime canon' (según la guía: original del anime pero coherente con la historia) se clasifica como canon con el motivo anime_canon.",
+      "La fuente marca el 907 (especial «Romance Dawn») como relleno; aquí figura como relleno con el motivo 'especial'.",
+      "Películas: datos de memoria (pendientes de verificar); no cuentan para el progreso.",
+      "Capítulos del manga adaptados y resúmenes: no incluidos."
+    ]
+  },
+  "canonSources": [
+    {
+      "id": "model-knowledge-2026",
+      "name": "Conocimiento del modelo (sin verificar en esta sesión)",
+      "url": null,
+      "kind": "model_knowledge",
+      "accessedAt": null,
+      "notes": "Límites de arco, sinopsis y motivos detallados recordados de guías públicas. Tratar como borrador hasta verificar."
+    },
+    {
+      "id": "animefillerlist",
+      "name": "Anime Filler List — One Piece",
+      "url": "https://www.animefillerlist.com/shows/one-piece",
+      "kind": "filler_guide",
+      "accessedAt": "2026-12-19",
+      "notes": "Clasificación, títulos y fechas por episodio (1-1168). Volcado en data/imports/one-piece.animefillerlist.2026-12-19.csv."
+    },
+    {
+      "id": "onepiece-wiki-arcs",
+      "name": "One Piece Wiki — Story Arcs",
+      "url": "https://onepiece.fandom.com/wiki/Story_Arcs",
+      "kind": "wiki",
+      "accessedAt": null,
+      "notes": "Fuente recomendada para límites de arco y capítulos de manga adaptados. No consultada todavía."
+    },
+    {
+      "id": "wikipedia-episodes",
+      "name": "Wikipedia — List of One Piece episodes",
+      "url": "https://en.wikipedia.org/wiki/List_of_One_Piece_episodes",
+      "kind": "wiki",
+      "accessedAt": "2026-12-19",
+      "notes": "Consultada la tabla de temporadas: la temporada 21 (Egghead) termina el 2025-12-28 y la 22 (Elbaph) empieza el 2026-04-05."
+    }
+  ],
+  "sagas": [
+    {
+      "id": "east-blue",
+      "title": "East Blue"
+    },
+    {
+      "id": "arabasta",
+      "title": "Arabasta"
+    },
+    {
+      "id": "sky-island",
+      "title": "Isla del Cielo"
+    },
+    {
+      "id": "water-7",
+      "title": "Water 7"
+    },
+    {
+      "id": "thriller-bark",
+      "title": "Thriller Bark"
+    },
+    {
+      "id": "summit-war",
+      "title": "Guerra en la Cumbre"
+    },
+    {
+      "id": "fish-man-island",
+      "title": "Isla Gyojin"
+    },
+    {
+      "id": "dressrosa",
+      "title": "Dressrosa"
+    },
+    {
+      "id": "four-emperors",
+      "title": "Cuatro Emperadores"
+    },
+    {
+      "id": "final",
+      "title": "Saga Final"
+    }
+  ],
+  "arcs": [
+    {
+      "id": "romance-dawn",
+      "sagaId": "east-blue",
+      "title": "Romance Dawn",
+      "episodes": "1-3",
+      "type": "canon",
+      "synopsis": "Luffy se hace a la mar para convertirse en Rey de los Piratas y busca sus primeros compañeros.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "orange-town",
+      "sagaId": "east-blue",
+      "title": "Orange Town",
+      "episodes": "4-8",
+      "type": "canon",
+      "synopsis": "Un pueblo costero vive atemorizado por una banda pirata.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "syrup-village",
+      "sagaId": "east-blue",
+      "title": "Syrup Village",
+      "episodes": "9-18",
+      "type": "canon",
+      "synopsis": "En un pueblo tranquilo, la tripulación conoce a un joven con fama de mentiroso.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "baratie",
+      "sagaId": "east-blue",
+      "title": "Baratie",
+      "episodes": "19-30",
+      "type": "canon",
+      "synopsis": "Un restaurante flotante en alta mar y su cocinero con un sueño propio.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "arlong-park",
+      "sagaId": "east-blue",
+      "title": "Arlong Park",
+      "episodes": "31-44",
+      "type": "canon",
+      "synopsis": "La tripulación descubre el pasado de una compañera.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "buggy-side-story",
+      "sagaId": "east-blue",
+      "title": "Aventura de la banda de Buggy",
+      "episodes": "45-47",
+      "type": "side_story",
+      "synopsis": "Historia secundaria protagonizada por un antiguo rival.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "loguetown",
+      "sagaId": "east-blue",
+      "title": "Loguetown",
+      "episodes": "48-53",
+      "type": "canon",
+      "synopsis": "Última parada antes de la Grand Line, en la ciudad donde todo empezó.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "warship-island",
+      "sagaId": "east-blue",
+      "title": "Isla del Buque de Guerra",
+      "episodes": "54-61",
+      "type": "filler",
+      "synopsis": "Arco original del anime: una chica misteriosa y la Marina.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "reverse-mountain",
+      "sagaId": "arabasta",
+      "title": "Reverse Mountain",
+      "episodes": "62-63",
+      "type": "canon",
+      "synopsis": "La entrada a la Grand Line.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "whisky-peak",
+      "sagaId": "arabasta",
+      "title": "Whisky Peak",
+      "episodes": "64-67",
+      "type": "canon",
+      "synopsis": "Un pueblo demasiado hospitalario.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "koby-helmeppo",
+      "sagaId": "arabasta",
+      "title": "Koby y Helmeppo",
+      "episodes": "68-69",
+      "type": "side_story",
+      "synopsis": "Historia secundaria de dos reclutas de la Marina.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "little-garden",
+      "sagaId": "arabasta",
+      "title": "Little Garden",
+      "episodes": "70-77",
+      "type": "canon",
+      "synopsis": "Una isla prehistórica y dos gigantes en duelo eterno.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "drum-island",
+      "sagaId": "arabasta",
+      "title": "Isla de Drum",
+      "episodes": "78-91",
+      "type": "canon",
+      "synopsis": "Una isla invernal sin médicos y un reno muy especial.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "arabasta",
+      "sagaId": "arabasta",
+      "title": "Arabasta",
+      "episodes": "92-130",
+      "type": "canon",
+      "synopsis": "Un reino desértico al borde de la guerra civil.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "post-arabasta",
+      "sagaId": "arabasta",
+      "title": "Post-Arabasta",
+      "episodes": "131-135",
+      "type": "filler",
+      "synopsis": "Episodios originales del anime con recuerdos de la tripulación.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "goat-island",
+      "sagaId": "arabasta",
+      "title": "Isla de las Cabras",
+      "episodes": "136-138",
+      "type": "filler",
+      "synopsis": "Arco original del anime.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "ruluka-island",
+      "sagaId": "arabasta",
+      "title": "Isla Ruluka (Niebla Arcoíris)",
+      "episodes": "139-143",
+      "type": "filler",
+      "synopsis": "Arco original del anime.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "jaya",
+      "sagaId": "sky-island",
+      "title": "Jaya",
+      "episodes": "144-152",
+      "type": "canon",
+      "synopsis": "Rumores sobre una isla en el cielo.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "skypiea",
+      "sagaId": "sky-island",
+      "title": "Skypiea",
+      "episodes": "153-195",
+      "type": "canon",
+      "synopsis": "Aventura sobre las nubes y una antigua leyenda.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "g-8",
+      "sagaId": "sky-island",
+      "title": "G-8",
+      "episodes": "196-206",
+      "type": "filler",
+      "synopsis": "Arco original del anime: el barco atrapado en una base de la Marina.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "long-ring-long-land",
+      "sagaId": "water-7",
+      "title": "Long Ring Long Land",
+      "episodes": "207-219",
+      "type": "canon",
+      "synopsis": "Un extraño reto pirata en unas islas alargadas.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "oceans-dream",
+      "sagaId": "water-7",
+      "title": "Sueño del Océano",
+      "episodes": "220-224",
+      "type": "filler",
+      "synopsis": "Arco original del anime.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "foxys-return",
+      "sagaId": "water-7",
+      "title": "El regreso de Foxy",
+      "episodes": "225-226",
+      "type": "filler",
+      "synopsis": "Arco original del anime.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "water-7",
+      "sagaId": "water-7",
+      "title": "Water 7",
+      "episodes": "227-263",
+      "type": "canon",
+      "synopsis": "La ciudad de los carpinteros navales.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "enies-lobby",
+      "sagaId": "water-7",
+      "title": "Enies Lobby",
+      "episodes": "264-312",
+      "type": "canon",
+      "synopsis": "Una isla judicial del Gobierno Mundial.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "post-enies-lobby",
+      "sagaId": "water-7",
+      "title": "Post-Enies Lobby",
+      "episodes": "313-325",
+      "type": "canon",
+      "synopsis": "Consecuencias y despedidas.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "ice-hunter",
+      "sagaId": "water-7",
+      "title": "Cazadores de Hielo",
+      "episodes": "326-336",
+      "type": "filler",
+      "synopsis": "Arco original del anime.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "thriller-bark",
+      "sagaId": "thriller-bark",
+      "title": "Thriller Bark",
+      "episodes": "337-381",
+      "type": "canon",
+      "synopsis": "Un barco fantasma en un mar de niebla.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "spa-island",
+      "sagaId": "thriller-bark",
+      "title": "Isla Balneario",
+      "episodes": "382-384",
+      "type": "filler",
+      "synopsis": "Arco original del anime.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "sabaody",
+      "sagaId": "summit-war",
+      "title": "Archipiélago Sabaody",
+      "episodes": "385-407",
+      "type": "canon",
+      "synopsis": "La antesala del Nuevo Mundo.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "amazon-lily",
+      "sagaId": "summit-war",
+      "title": "Amazon Lily",
+      "episodes": "408-421",
+      "type": "canon",
+      "synopsis": "Una isla habitada solo por mujeres guerreras.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "impel-down",
+      "sagaId": "summit-war",
+      "title": "Impel Down",
+      "episodes": "422-456",
+      "type": "canon",
+      "synopsis": "La gran prisión submarina.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "marineford",
+      "sagaId": "summit-war",
+      "title": "Marineford",
+      "episodes": "457-489",
+      "type": "canon",
+      "synopsis": "Una batalla que cambia el mundo.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "post-war",
+      "sagaId": "summit-war",
+      "title": "Post-Guerra",
+      "episodes": "490-516",
+      "type": "canon",
+      "synopsis": "Tras la tormenta, un nuevo propósito.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "return-to-sabaody",
+      "sagaId": "fish-man-island",
+      "title": "Regreso a Sabaody",
+      "episodes": "517-522",
+      "type": "canon",
+      "synopsis": "El reencuentro.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "fish-man-island",
+      "sagaId": "fish-man-island",
+      "title": "Isla Gyojin",
+      "episodes": "523-574",
+      "type": "canon",
+      "synopsis": "Un reino a diez mil metros bajo el mar.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "z-ambition",
+      "sagaId": "fish-man-island",
+      "title": "La ambición de Z",
+      "episodes": "575-578",
+      "type": "filler",
+      "synopsis": "Arco original del anime vinculado a la película One Piece Film: Z.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "punk-hazard",
+      "sagaId": "dressrosa",
+      "title": "Punk Hazard",
+      "episodes": "579-625",
+      "type": "canon",
+      "synopsis": "Una isla dividida entre el fuego y el hielo.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "caesar-retrieval",
+      "sagaId": "dressrosa",
+      "title": "Recuperación de Caesar",
+      "episodes": "626-628",
+      "type": "filler",
+      "synopsis": "Arco original del anime.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "dressrosa",
+      "sagaId": "dressrosa",
+      "title": "Dressrosa",
+      "episodes": "629-746",
+      "type": "canon",
+      "synopsis": "Un reino de pasión, juguetes y un coliseo.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "silver-mine",
+      "sagaId": "dressrosa",
+      "title": "Mina de Plata",
+      "episodes": "747-750",
+      "type": "filler",
+      "synopsis": "Arco original del anime.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "zou",
+      "sagaId": "four-emperors",
+      "title": "Zou",
+      "episodes": "751-779",
+      "type": "canon",
+      "synopsis": "Una isla sobre el lomo de un ser gigantesco.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "marine-rookie",
+      "sagaId": "four-emperors",
+      "title": "Novato de la Marina",
+      "episodes": "780-782",
+      "type": "filler",
+      "synopsis": "Arco original del anime.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "whole-cake-island",
+      "sagaId": "four-emperors",
+      "title": "Whole Cake Island",
+      "episodes": "783-877",
+      "type": "canon",
+      "synopsis": "Un país de dulces y una boda muy particular.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "levely",
+      "sagaId": "four-emperors",
+      "title": "Levely (Reverie)",
+      "episodes": "878-889",
+      "type": "canon",
+      "synopsis": "Una cumbre de reyes con el mundo pendiente.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "wano",
+      "sagaId": "four-emperors",
+      "title": "País de Wano",
+      "episodes": "890-1085",
+      "type": "canon",
+      "synopsis": "Un país aislado de samuráis bajo un régimen opresivo.",
+      "verification": "pending",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ]
+    },
+    {
+      "id": "egghead",
+      "sagaId": "final",
+      "title": "Egghead",
+      "episodes": "1086-1155",
+      "type": "canon",
+      "synopsis": "Una isla futurista de ciencia avanzada.",
+      "verification": "verified",
+      "sourceIds": [
+        "wikipedia-episodes",
+        "animefillerlist"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "elbaph",
+      "sagaId": "final",
+      "title": "Elbaph",
+      "episodes": "1156-1168",
+      "type": "canon",
+      "synopsis": "La tan buscada tierra de los gigantes. (Arco en emisión en la fecha de corte: tramo parcial.)",
+      "verification": "verified",
+      "sourceIds": [
+        "wikipedia-episodes",
+        "animefillerlist"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "overrides": [
+    {
+      "episodes": "98-99",
+      "canonStatus": "filler",
+      "canonReasonCode": "anime_original_arc",
+      "canonReason": "Episodios originales de Toei insertados en el arco de Arabasta; no adaptan el manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "102",
+      "canonStatus": "filler",
+      "canonReasonCode": "anime_original_arc",
+      "canonReason": "Episodio original de Toei; no adapta el manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "279-283",
+      "canonStatus": "filler",
+      "canonReasonCode": "anime_original_arc",
+      "canonReason": "Episodios originales de Toei insertados en Enies Lobby; no adaptan el manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "291-292",
+      "canonStatus": "filler",
+      "canonReasonCode": "anime_original_arc",
+      "canonReason": "Episodios originales de Toei insertados en Enies Lobby; no adaptan el manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "303",
+      "canonStatus": "filler",
+      "canonReasonCode": "anime_original_arc",
+      "canonReason": "Episodio original de Toei insertado en Enies Lobby; no adapta el manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "317-319",
+      "canonStatus": "filler",
+      "canonReasonCode": "anime_original_arc",
+      "canonReason": "Episodios originales de Toei tras Enies Lobby; no adaptan el manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "406-407",
+      "canonStatus": "filler",
+      "canonReasonCode": "anime_original_arc",
+      "canonReason": "Episodios originales de Toei al final de Sabaody; no adaptan el manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "426-429",
+      "canonStatus": "filler",
+      "canonReasonCode": "anime_original_arc",
+      "canonReason": "Episodios originales de Toei emitidos durante Impel Down; no adaptan el manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "low"
+    },
+    {
+      "episodes": "457-458",
+      "canonStatus": "filler",
+      "canonReasonCode": "anime_original_arc",
+      "canonReason": "Episodios originales de Toei al inicio de Marineford; no adaptan el manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "492",
+      "canonStatus": "filler",
+      "canonReasonCode": "crossover",
+      "canonReason": "Episodio especial de crossover con la serie Toriko; fuera de la historia del manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "542",
+      "canonStatus": "filler",
+      "canonReasonCode": "crossover",
+      "canonReason": "Episodio especial de crossover con la serie Toriko; fuera de la historia del manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "575-578",
+      "canonStatus": "filler",
+      "canonReasonCode": "promo_tie_in",
+      "canonReason": "Arco original de Toei que sirve de enlace promocional con la película One Piece Film: Z; no adapta el manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "590",
+      "canonStatus": "filler",
+      "canonReasonCode": "crossover",
+      "canonReason": "Episodio especial de crossover con Toriko y Dragon Ball Z; fuera de la historia del manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "895-896",
+      "canonStatus": "filler",
+      "canonReasonCode": "anime_original_arc",
+      "canonReason": "Mini-arco original de Toei insertado al inicio de Wano; no adapta el manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "907",
+      "canonStatus": "filler",
+      "canonReasonCode": "special",
+      "canonReason": "Especial de aniversario que adapta el one-shot «Romance Dawn», una versión previa de la historia; no pertenece a la continuidad.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "episodes": "1029-1030",
+      "canonStatus": "filler",
+      "canonReasonCode": "promo_tie_in",
+      "canonReason": "Episodios originales de Toei vinculados a la película One Piece Film: Red (presentan a Uta); no adaptan el manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    }
+  ],
+  "imports": [
+    {
+      "file": "data/imports/one-piece.animefillerlist.2026-12-19.csv",
+      "sourceId": "animefillerlist",
+      "extendCutoff": true
+    }
+  ],
+  "extras": [
+    {
+      "code": "M10",
+      "kind": "movie",
+      "title": "One Piece Film: Strong World",
+      "airDate": "2009-12-12",
+      "canonStatus": "non_canon",
+      "canonReasonCode": "movie",
+      "canonReason": "Película con historia supervisada por Oda, pero fuera de la continuidad del manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "code": "M12",
+      "kind": "movie",
+      "title": "One Piece Film: Z",
+      "airDate": "2012-12-15",
+      "canonStatus": "non_canon",
+      "canonReasonCode": "movie",
+      "canonReason": "Película fuera de la continuidad del manga; el anime le dedicó un arco de enlace (575-578).",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "code": "M13",
+      "kind": "movie",
+      "title": "One Piece Film: Gold",
+      "airDate": "2016-07-23",
+      "canonStatus": "non_canon",
+      "canonReasonCode": "movie",
+      "canonReason": "Película fuera de la continuidad del manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "code": "M14",
+      "kind": "movie",
+      "title": "One Piece: Stampede",
+      "airDate": "2019-08-09",
+      "canonStatus": "non_canon",
+      "canonReasonCode": "movie",
+      "canonReason": "Película de aniversario fuera de la continuidad del manga.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    },
+    {
+      "code": "M15",
+      "kind": "movie",
+      "title": "One Piece Film: Red",
+      "airDate": "2022-08-06",
+      "canonStatus": "non_canon",
+      "canonReasonCode": "movie",
+      "canonReason": "Película fuera de la continuidad del manga, aunque presenta personajes y referencias del canon.",
+      "sourceIds": [
+        "model-knowledge-2026"
+      ],
+      "verification": "pending",
+      "confidence": "medium"
+    }
+  ]
+}

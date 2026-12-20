@@ -1,0 +1,289 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { Episode, ProgressMap, ShowDataset, WatchStatus } from "../domain/schema";
+import { DEFAULT_SHOW_ID, loadShow, showIndex } from "../data/catalog";
+import { LocalStorageProgressRepository, loadSettings, saveSettings, type Settings } from "../data/progressStore";
+import { applyQuickFilter, QUICK_FILTERS, statusOf, type QuickFilter } from "../logic/filters";
+import { searchEpisodes } from "../logic/search";
+import { computeStats, recommendNext, setArcStatus, setEpisodeStatus, trackable } from "../logic/progress";
+import { Dashboard } from "./components/Dashboard";
+import { ArcSection } from "./components/ArcSection";
+import { EpisodeDetail } from "./components/EpisodeDetail";
+import { CanonBadge } from "./components/Badges";
+import { PwaStatus } from "./components/PwaStatus";
+
+const repo = new LocalStorageProgressRepository();
+
+export default function App() {
+  // Siempre se abre One Piece; el usuario puede cambiar de serie desde el selector.
+  const [showId, setShowId] = useState(DEFAULT_SHOW_ID);
+  const [data, setData] = useState<ShowDataset | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState<ProgressMap>({});
+  const [settings, setSettings] = useState<Settings>(loadSettings);
+  const [filter, setFilter] = useState<QuickFilter>("all");
+  const [query, setQuery] = useState("");
+  const [openArcs, setOpenArcs] = useState<Set<string>>(new Set());
+  const [selected, setSelected] = useState<Episode | null>(null);
+  const [showNotes, setShowNotes] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    setData(null);
+    setError(null);
+    loadShow(showId)
+      .then((ds) => {
+        if (!alive) return;
+        setData(ds);
+        const p = repo.load(showId);
+        setProgress(p);
+        const rec = recommendNext(ds.episodes, p, { skipFiller: false });
+        setOpenArcs(new Set(rec.next?.arcId ? [rec.next.arcId] : []));
+      })
+      .catch((e) => alive && setError(String(e)));
+    return () => {
+      alive = false;
+    };
+  }, [showId]);
+
+  const updateProgress = useCallback(
+    (fn: (p: ProgressMap) => ProgressMap) =>
+      setProgress((p) => {
+        const next = fn(p);
+        repo.save(showId, next);
+        return next;
+      }),
+    [showId],
+  );
+  const updateSettings = (patch: Partial<Settings>) =>
+    setSettings((s) => {
+      const next = { ...s, ...patch };
+      saveSettings(next);
+      return next;
+    });
+
+  const episodes = useMemo(() => (data ? trackable(data.episodes) : []), [data]);
+  const extras = useMemo(() => (data ? data.episodes.filter((e) => e.kind !== "episode") : []), [data]);
+  const stats = useMemo(() => computeStats(episodes, progress), [episodes, progress]);
+  const rec = useMemo(
+    () => recommendNext(episodes, progress, { skipFiller: settings.skipFiller }),
+    [episodes, progress, settings.skipFiller],
+  );
+  const visible = useMemo(() => {
+    if (!data) return [];
+    return applyQuickFilter(searchEpisodes(episodes, data.arcs, query), filter, progress);
+  }, [data, episodes, query, filter, progress]);
+  const isFiltering = filter !== "all" || query.trim() !== "";
+
+  const byArc = useMemo(() => {
+    const m = new Map<string, Episode[]>();
+    for (const e of visible) if (e.arcId) m.set(e.arcId, [...(m.get(e.arcId) ?? []), e]);
+    return m;
+  }, [visible]);
+  const allByArc = useMemo(() => {
+    const m = new Map<string, Episode[]>();
+    for (const e of episodes) if (e.arcId) m.set(e.arcId, [...(m.get(e.arcId) ?? []), e]);
+    return m;
+  }, [episodes]);
+
+  const openEpisode = (e: Episode) => {
+    setSelected(e);
+    if (e.arcId) setOpenArcs((s) => new Set(s).add(e.arcId!));
+  };
+
+  const sagaTitle = (id: string | null) => data?.sagas.find((s) => s.id === id)?.title;
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 pb-24">
+      <header style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
+        className="sticky top-0 z-30 -mx-4 border-b border-slate-800 bg-slate-950/90 px-4 py-3 backdrop-blur">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="mr-auto">
+            <div className="text-[11px] uppercase tracking-[0.2em] text-slate-500">Canon Tracker</div>
+            <select
+              value={showId}
+              onChange={(e) => setShowId(e.target.value)}
+              className="-ml-1 rounded bg-transparent text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500"
+              aria-label="Serie"
+            >
+              {showIndex.map((s) => (
+                <option key={s.id} value={s.id} className="bg-slate-900 text-base">
+                  {s.title}
+                  {s.status === "placeholder" ? " (sin datos)" : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Buscar: 1015, 100-110, título o arco…"
+            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm placeholder:text-slate-500 focus:border-sky-500 focus:outline-none sm:w-80"
+          />
+          <div className="flex items-center gap-4 text-sm text-slate-300">
+            <label className="flex cursor-pointer items-center gap-2">
+              <input
+                type="checkbox"
+                checked={settings.skipFiller}
+                onChange={(e) => updateSettings({ skipFiller: e.target.checked })}
+                className="accent-sky-500"
+              />
+              Saltar relleno
+            </label>
+            <label className="flex cursor-pointer items-center gap-2">
+              <input
+                type="checkbox"
+                checked={settings.spoilerFree}
+                onChange={(e) => updateSettings({ spoilerFree: e.target.checked })}
+                className="accent-sky-500"
+              />
+              Sin spoilers
+            </label>
+            <PwaStatus />
+          </div>
+        </div>
+        <nav className="mt-3 flex flex-wrap gap-2" aria-label="Filtros rápidos">
+          {QUICK_FILTERS.map((f) => (
+            <button
+              key={f.id}
+              onClick={() => setFilter(f.id)}
+              aria-pressed={filter === f.id}
+              className={`rounded-full px-3 py-1 text-sm ring-1 ring-inset transition ${
+                filter === f.id ? "bg-slate-100 text-slate-900 ring-slate-100" : "text-slate-300 ring-slate-700 hover:bg-slate-800"
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+          {isFiltering && <span className="self-center text-xs text-slate-500">{visible.length} episodios</span>}
+        </nav>
+      </header>
+
+      {error && <p className="mt-6 rounded-lg bg-rose-500/10 p-4 text-rose-200">{error}</p>}
+      {!data && !error && <p className="mt-10 text-center text-slate-500">Cargando…</p>}
+
+      {data && (
+        <main className="mt-6 space-y-6">
+          {data.show.dataset.status !== "complete" && (
+            <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm text-amber-100">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  <strong>Dataset {data.show.dataset.status === "partial" ? "parcial" : "de ejemplo"}</strong> · corte en el
+                  episodio {data.show.dataset.cutoffEpisode} ({data.show.dataset.cutoffDate}) ·{" "}
+                  {episodes.filter((e) => e.verification === "pending").length} episodios y{" "}
+                  {data.arcs.filter((a) => a.verification === "pending").length} límites de arco pendientes de verificar
+                </span>
+                <button onClick={() => setShowNotes((v) => !v)} className="text-xs underline">
+                  {showNotes ? "Ocultar notas" : "Ver notas del dataset"}
+                </button>
+              </div>
+              {showNotes && (
+                <ul className="mt-3 list-inside list-disc space-y-1 text-amber-100/80">
+                  {data.show.dataset.notes.map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+
+          {episodes.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-slate-700 p-10 text-center text-slate-400">
+              <p className="text-lg">{data.show.title} todavía no tiene episodios.</p>
+              <p className="mt-2 text-sm">
+                Define sus arcos en <code>data/sources/{data.show.id}/source.json</code> y ejecuta{" "}
+                <code>npm run import -- {data.show.id} --csv episodios.csv --extend</code>.
+              </p>
+            </div>
+          ) : (
+            <>
+              <Dashboard stats={stats} rec={rec} arcs={data.arcs} skipFiller={settings.skipFiller} onOpen={openEpisode} />
+
+              <div className="flex items-center justify-between">
+                <h2 className="text-lg font-semibold">Arcos</h2>
+                {!isFiltering && (
+                  <div className="flex gap-2 text-xs">
+                    <button className="text-slate-400 hover:text-slate-200" onClick={() => setOpenArcs(new Set(data.arcs.map((a) => a.id)))}>
+                      Expandir todo
+                    </button>
+                    <span className="text-slate-700">·</span>
+                    <button className="text-slate-400 hover:text-slate-200" onClick={() => setOpenArcs(new Set())}>
+                      Contraer todo
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                {data.arcs
+                  .filter((a) => !isFiltering || byArc.has(a.id))
+                  .map((arc) => (
+                    <ArcSection
+                      key={arc.id}
+                      arc={arc}
+                      sagaTitle={sagaTitle(arc.sagaId)}
+                      episodes={byArc.get(arc.id) ?? []}
+                      allArcEpisodes={allByArc.get(arc.id) ?? []}
+                      progress={progress}
+                      open={isFiltering || openArcs.has(arc.id)}
+                      onToggleOpen={() =>
+                        setOpenArcs((s) => {
+                          const n = new Set(s);
+                          n.has(arc.id) ? n.delete(arc.id) : n.add(arc.id);
+                          return n;
+                        })
+                      }
+                      onOpenEpisode={openEpisode}
+                      onEpisodeStatus={(e, s) => updateProgress((p) => setEpisodeStatus(p, e.id, s))}
+                      onArcStatus={(s, onlyStory) => updateProgress((p) => setArcStatus(arc, episodes, p, s, { onlyStory }))}
+                    />
+                  ))}
+                {isFiltering && visible.length === 0 && (
+                  <p className="rounded-xl border border-slate-800 p-6 text-center text-slate-500">Sin resultados.</p>
+                )}
+              </div>
+
+              {extras.length > 0 && !isFiltering && (
+                <section>
+                  <h2 className="text-lg font-semibold">Películas y especiales</h2>
+                  <p className="text-xs text-slate-500">No cuentan para el progreso.</p>
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {extras.map((e) => (
+                      <li key={e.id}>
+                        <button
+                          onClick={() => setSelected(e)}
+                          className="flex w-full items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3 text-left hover:bg-slate-800/50"
+                        >
+                          <span className="min-w-0">
+                            <span className="block truncate text-sm">{e.title}</span>
+                            <span className="text-xs text-slate-500">{e.airDate ?? "fecha pendiente"}</span>
+                          </span>
+                          <CanonBadge status={e.canonStatus} />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </>
+          )}
+        </main>
+      )}
+
+      {selected && data && (
+        <EpisodeDetail
+          ep={selected}
+          show={data.show}
+          arc={data.arcs.find((a) => a.id === selected.arcId)}
+          saga={data.sagas.find((s) => s.id === data.arcs.find((a) => a.id === selected.arcId)?.sagaId)}
+          sources={data.canonSources}
+          status={statusOf(progress, selected.id)}
+          spoilerFree={settings.spoilerFree}
+          onToggleSpoilers={() => updateSettings({ spoilerFree: !settings.spoilerFree })}
+          onStatus={(s: WatchStatus) => updateProgress((p) => setEpisodeStatus(p, selected.id, s))}
+          onClose={() => setSelected(null)}
+        />
+      )}
+    </div>
+  );
+}
