@@ -33,16 +33,16 @@ export function ArcSection({
 
   return (
     <section className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/40">
-      <header className="flex flex-wrap items-center gap-3 px-4 py-3">
-        <button onClick={onToggleOpen} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-expanded={open}>
-          <span className={`text-slate-500 transition ${open ? "rotate-90" : ""}`}>▶</span>
-          <div className="min-w-0">
+      <header className="flex flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:gap-3">
+        <button onClick={onToggleOpen} className="flex min-w-0 flex-1 items-start gap-3 text-left" aria-expanded={open}>
+          <span className={`mt-3 text-xs text-slate-500 transition ${open ? "rotate-90" : ""}`}>▶</span>
+          <div className="min-w-0 flex-1">
             <div className="text-[11px] uppercase tracking-wide text-slate-500">
               {sagaTitle ? `${sagaTitle} · ` : ""}
               Ep. {arc.startEpisode}–{arc.endEpisode}
             </div>
-            <div className="flex items-center gap-2">
-              <span className="truncate font-medium">{arc.title}</span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="break-words font-medium leading-snug">{arc.title}</span>
               {arc.type === "filler" && <CanonBadge status="filler" />}
               {arc.type === "side_story" && <CanonBadge status="mixed" />}
               {arc.type === "canon" && filler > 0 && (
@@ -51,16 +51,16 @@ export function ArcSection({
             </div>
           </div>
         </button>
-        <div className="flex items-center gap-3">
-          <div className="hidden w-28 sm:block">
+        <div className="flex items-center gap-3 pl-6 sm:pl-0">
+          <div className="min-w-0 flex-1 sm:w-28 sm:flex-none">
             <div className="h-1.5 overflow-hidden rounded-full bg-slate-800">
               <div className="h-full bg-emerald-500" style={{ width: `${pct}%` }} />
             </div>
           </div>
-          <span className="w-16 text-right text-xs text-slate-400">
+          <span className="shrink-0 text-right text-xs tabular-nums text-slate-400 sm:w-16">
             {watched}/{total}
           </span>
-          <div className="flex gap-1">
+          <div className="flex shrink-0 gap-1">
             {complete ? (
               <button
                 onClick={() => onArcStatus("pending", false)}
@@ -98,16 +98,16 @@ export function ArcSection({
               <li
                 key={e.id}
                 onClick={() => onOpenEpisode(e)}
-                className={`flex cursor-pointer items-center gap-3 px-4 py-2 hover:bg-slate-800/50 ${
+                className={`flex cursor-pointer items-center gap-2.5 px-4 py-2 hover:bg-slate-800/50 sm:gap-3 ${
                   st === "watched" ? "opacity-60" : ""
                 }`}
               >
-                <span className={`h-8 w-1 shrink-0 rounded-full ${CANON_STYLE[e.canonStatus].bar}`} />
+                <span className={`w-1 shrink-0 self-stretch rounded-full ${CANON_STYLE[e.canonStatus].bar}`} />
                 <WatchToggle status={st} onChange={(s) => onEpisodeStatus(e, s)} />
-                <span className="w-12 shrink-0 font-mono text-sm text-slate-300">{e.number}</span>
+                <span className="w-10 shrink-0 font-mono text-sm text-slate-300 sm:w-12">{e.number}</span>
                 <span
                   title={e.title && e.titleEn ? e.titleEn : undefined}
-                  className={`min-w-0 flex-1 truncate text-sm ${displayTitle(e) ? "" : "italic text-slate-500"}`}
+                  className={`min-w-0 flex-1 text-sm leading-snug line-clamp-2 sm:line-clamp-none sm:truncate ${displayTitle(e) ? "" : "italic text-slate-500"}`}
                 >
                   {displayTitle(e) ?? "Título pendiente"}
                 </span>
@@ -124,7 +124,9 @@ export function ArcSection({
                     ?
                   </span>
                 )}
-                <CanonBadge status={e.canonStatus} />
+                <span className={e.canonStatus === "canon" ? "hidden sm:inline-flex" : "inline-flex shrink-0"}>
+                  <CanonBadge status={e.canonStatus} />
+                </span>
               </li>
             );
           })}

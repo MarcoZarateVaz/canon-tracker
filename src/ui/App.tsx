@@ -175,20 +175,23 @@ export default function App() {
         </div>
         )}
         {route === "episodios" && (
-        <nav className="mt-3 flex flex-wrap gap-2" aria-label="Filtros rápidos">
+        <nav
+          className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+          aria-label="Filtros rápidos"
+        >
           {QUICK_FILTERS.map((f) => (
             <button
               key={f.id}
               onClick={() => setFilter(f.id)}
               aria-pressed={filter === f.id}
-              className={`rounded-full px-3 py-1 text-sm ring-1 ring-inset transition ${
+              className={`shrink-0 rounded-full px-3 py-1 text-sm ring-1 ring-inset transition ${
                 filter === f.id ? "bg-slate-100 text-slate-900 ring-slate-100" : "text-slate-300 ring-slate-700 hover:bg-slate-800"
               }`}
             >
               {f.label}
             </button>
           ))}
-          {isFiltering && <span className="self-center text-xs text-slate-500">{visible.length} episodios</span>}
+          {isFiltering && <span className="shrink-0 self-center text-xs text-slate-500">{visible.length} episodios</span>}
         </nav>
         )}
       </header>
