@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { formatTime } from "../../logic/progress";
 
@@ -22,7 +22,8 @@ export function MinuteSheet({ episodeLabel, initial, limit, editing, onSave, onC
   const [min, setMin] = useState(initial === undefined ? "" : String(Math.floor(initial / 60)));
   const [sec, setSec] = useState(initial === undefined ? "" : String(initial % 60).padStart(2, "0"));
   const [closing, setClosing] = useState<null | (() => void)>(null);
-  const max = limit?.seconds ?? 999 * 60 + 59;
+  const secRef = useRef<HTMLInputElement>(null);
+  const max = limit?.seconds ?? 99 * 60 + 59;
   const total = Number(min || 0) * 60 + Number(sec || 0);
   const tooLong = total > max;
   const valid = (min !== "" || sec !== "") && Number(sec || 0) < 60 && !tooLong;
@@ -77,13 +78,19 @@ export function MinuteSheet({ episodeLabel, initial, limit, editing, onSave, onC
               autoFocus
               inputMode="numeric"
               value={min}
-              onChange={(e) => setMin(e.target.value.replace(/\D/g, "").slice(0, 3))}
+              onChange={(e) => {
+                const v = e.target.value.replace(/\D/g, "").slice(0, 2);
+                setMin(v);
+                // Con dos dígitos ya no caben más minutos (ningún episodio pasa de 99): salta a los segundos.
+                if (v.length === 2) secRef.current?.select();
+              }}
               placeholder="0"
               aria-label="Minutos"
               className={`ec-time ${tooLong ? "is-invalid" : ""}`}
             />
             <span aria-hidden className="text-3xl font-bold text-white/40">:</span>
             <input
+              ref={secRef}
               inputMode="numeric"
               value={sec}
               onChange={(e) => setSec(e.target.value.replace(/\D/g, "").slice(0, 2))}
