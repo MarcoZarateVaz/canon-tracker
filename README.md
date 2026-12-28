@@ -63,7 +63,7 @@ npm run import -- one-piece --csv ruta/episodios.csv --source <id-de-fuente> --a
 
 ### Añadir una serie
 
-1. Crea `data/sources/<id>/source.json` (copia `naruto/source.json`, que es un placeholder vacío).
+1. Crea `data/sources/<id>/source.json` (usa `one-piece/source.json` como ejemplo).
 2. Define sagas, arcos (`"episodes": "1-19"`, `type: canon|filler|side_story`), overrides y fuentes.
 3. `npm run import -- <id>` y aparece en el selector.
 

@@ -22,6 +22,10 @@ export interface BuildIssue {
 
 export interface CsvOverrideRow {
   number: number;
+  /** Identificador estable (si no, `${showId}:${number}`). Úsalo cuando la numeración puede desplazarse. */
+  id?: string;
+  /** Etiqueta propia de la fuente, p. ej. "Skypiea 04" en One Pace. */
+  code?: string;
   title?: string;
   titleEn?: string;
   airDate?: string;
@@ -76,6 +80,8 @@ export function normalizeCsvRow(r: Record<string, string>): CsvOverrideRow | nul
   const code = r.canonReasonCode?.trim() || alias?.[1];
   return {
     number: num,
+    id: r.id || undefined,
+    code: r.code || undefined,
     title: r.title || r.titleEs || undefined,
     titleEn: r.titleEn || undefined,
     airDate: r.airDate || r.airdate || undefined,
@@ -249,6 +255,8 @@ export function buildDataset(
     for (const r of layer.parsed) {
       const ep = byNumber.get(r.number);
       if (!ep) continue;
+      if (r.id) ep.id = r.id;
+      if (r.code) ep.code = r.code;
       if (r.title) ep.title = r.title;
       if (r.titleEn) ep.titleEn = r.titleEn;
       if (r.airDate) ep.airDate = r.airDate;
@@ -299,6 +307,12 @@ export function buildDataset(
       confidence: x.confidence,
       watchLinks: [],
     });
+  }
+
+  const seen = new Set<string>();
+  for (const e of episodes) {
+    if (seen.has(e.id)) issues.push({ level: "error", message: `Identificador repetido: ${e.id}` });
+    seen.add(e.id);
   }
 
   const dataset = ShowDataset.parse({

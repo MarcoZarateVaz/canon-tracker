@@ -52,7 +52,7 @@ Al abrir la app, quien ya la tenga instalada verá el aviso **"Hay una versión 
 | `npm run update -- --dry-run` | Solo mira si hay episodios nuevos; no cambia nada. |
 | `npm run update -- --all-titles` | Vuelve a descargar todos los títulos en español (más lento, ~2 min). |
 | `npm run update -- --skip-titles` | No consulta Wikipedia. |
-| `npm run update -- naruto` | Otra serie (necesita sus fuentes en `data/sources/naruto/source.json`). |
+| `npm run update -- <serie>` | Otra serie (necesita sus fuentes en `data/sources/<serie>/source.json`). |
 
 ## Cuando empieza un arco nuevo
 

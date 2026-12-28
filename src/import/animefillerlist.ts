@@ -2,6 +2,7 @@
  * Parser de la tabla de episodios de animefillerlist.com/shows/<serie>.
  * Puro (sin red) para poder testearlo; la descarga la hace scripts/update-show.ts.
  */
+import { rowsToCsv } from "./csv";
 export interface AflRow {
   number: number;
   titleEn: string;
@@ -44,6 +45,5 @@ export function validateAflRows(rows: AflRow[], previousCount: number): string[]
 }
 
 export function toCsv(rows: AflRow[]): string {
-  const esc = (v: string) => (/[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-  return ["number,titleEn,airDate,canonStatus", ...rows.map((r) => [r.number, r.titleEn, r.airDate, r.canonStatus].map(String).map(esc).join(","))].join("\n") + "\n";
+  return rowsToCsv(rows.map((r) => ({ number: String(r.number), titleEn: r.titleEn, airDate: r.airDate, canonStatus: r.canonStatus })));
 }

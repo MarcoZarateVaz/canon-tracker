@@ -18,7 +18,7 @@ import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from 
 import { join, resolve } from "node:path";
 import { parseAnimeFillerList, toCsv, validateAflRows } from "../src/import/animefillerlist";
 import { isCopyOfEnglish, parseEsWikiEpisodesDetailed, parseSeasonLinks } from "../src/import/eswiki";
-import { parseCsv } from "../src/import/csv";
+import { parseCsv, rowsToCsv } from "../src/import/csv";
 import { compactRanges } from "../src/import/ranges";
 import type { Episode, ShowDataset } from "../src/domain/schema";
 
@@ -83,9 +83,8 @@ async function fetchSpanishTitles(
     console.log(`  ${page}: ${kept} títulos en español${skippedEnglish.length ? `, ${skippedEnglish.length} sin traducir (descartados)` : ""}`);
   }
   const sorted = [...titles.entries()].filter(([, t]) => t).sort((a, b) => a[0] - b[0]);
-  const esc = (v: string) => (/[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
   if (skipped) console.log(`  ${skipped} títulos descartados por estar en inglés: se mostrará el título en inglés.`);
-  const content = ["number,title", ...sorted.map(([n, t]) => `${n},${esc(t)}`)].join("\n") + "\n";
+  const content = rowsToCsv(sorted.map(([n, t]) => ({ number: String(n), title: t })));
   return { file, content, count: sorted.length };
 }
 
@@ -137,7 +136,7 @@ const esChanged = !!esResult && esResult.content !== readIfExists(esResult.file)
 
 if (!aflChanged && !esChanged) {
   console.log("\nSin cambios en las fuentes: no se ha modificado nada.");
-  if (process.env.UPDATE_SUMMARY_FILE) writeFileSync(process.env.UPDATE_SUMMARY_FILE, "Sin cambios.\n");
+  if (process.env.UPDATE_SUMMARY_FILE) writeFileSync(process.env.UPDATE_SUMMARY_FILE, `${showId}: sin cambios.\n`);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Actualización de ${showId}\n\nSin cambios.\n`);
   process.exit(0);
 }
@@ -200,7 +199,7 @@ const md = [
   ...(sinEs ? [`- ${sinEs} sin título en español todavía`] : []),
   changed.length ? `Reclasificados:\n${changed.map((c) => `- ${c.trim()}`).join("\n")}` : "Sin reclasificaciones.",
 ].join("\n");
-if (process.env.UPDATE_SUMMARY_FILE) writeFileSync(process.env.UPDATE_SUMMARY_FILE, md + "\n");
+if (process.env.UPDATE_SUMMARY_FILE) writeFileSync(process.env.UPDATE_SUMMARY_FILE, `${showId}:\n${md}\n`);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Actualización de ${showId}\n\n${md}\n`);
 
 console.log("\nSiguiente paso: npm test && git add -A && git commit -m \"Actualizar episodios\" && git push");

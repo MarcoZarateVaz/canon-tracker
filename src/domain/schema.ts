@@ -97,12 +97,12 @@ export const WatchLink = z.object({
 export type WatchLink = z.infer<typeof WatchLink>;
 
 export const Episode = z.object({
-  id: z.string(), // `${showId}:${number}` o `${showId}:special:${code}`
+  id: z.string(), // `${showId}:${number}`, `${showId}:special:${code}` o uno estable de la fuente (`one-pace:skypiea-04`)
   showId: z.string(),
   arcId: z.string().nullable(),
   kind: EpisodeKind,
   number: z.number().int().positive().nullable(), // null para películas/especiales
-  code: z.string().optional(), // código para especiales (M1, SP3...)
+  code: z.string().optional(), // código de especial (M1, SP3...) o etiqueta de la fuente ("Skypiea 04")
   title: z.string().nullable(), // título en español; null = pendiente de importar
   titleEn: z.string().nullable().default(null), // título en inglés (respaldo y búsqueda)
   airDate: z.string().nullable(),

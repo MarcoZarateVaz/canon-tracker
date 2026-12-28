@@ -10,7 +10,8 @@
 import { execSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { buildOnePaceSource, rowsToCsv } from "../src/import/onepace";
+import { rowsToCsv } from "../src/import/csv";
+import { buildOnePaceSource } from "../src/import/onepace";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const SOURCE = join(ROOT, "data/sources/one-pace/source.json");

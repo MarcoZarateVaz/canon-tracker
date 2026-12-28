@@ -6,6 +6,7 @@ import { isStory, type ProgressStats, type Recommendation } from "../../logic/pr
 import { neighborEpisode, positionInArc, upcomingEpisodes } from "../../logic/navigation";
 import { CANON_STYLE, CanonBadge } from "./Badges";
 import { WatchButton } from "./WatchButton";
+import { epLabel } from "./Dashboard";
 
 /** Icono de medio círculo ("a medias"): el carácter ◐ se ve mal en muchas fuentes. */
 function HalfIcon({ className = "" }: { className?: string }) {
@@ -148,7 +149,7 @@ export function HomeScreen({
             </div>
 
             <button onClick={() => onDetails(current)} className="mt-4 block max-w-3xl text-left" title="Ver detalles">
-              <div className="text-sm font-medium text-white/60">Episodio {current.number}</div>
+              <div className="text-sm font-medium text-white/60">{epLabel(current)}</div>
               <h2 className="mt-1 text-2xl font-bold leading-tight text-white sm:text-4xl">
                 {displayTitle(current) ?? `Episodio ${current.number}`}
                 {!current.title && current.titleEn && (

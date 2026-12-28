@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildDataset } from "../src/import/build";
-import { buildOnePaceSource, EN_LABELS, ES_LABELS, parseOnePace, rowsToCsv, type OnePaceLabels } from "../src/import/onepace";
-import { parseCsv } from "../src/import/csv";
+import { buildOnePaceSource, EN_LABELS, ES_LABELS, parseOnePace, type OnePaceLabels } from "../src/import/onepace";
+import { parseCsv, rowsToCsv } from "../src/import/csv";
 
 // HTML mínimo con la misma estructura que onepace.net/<idioma>/watch.
 const link = (slug: string, lang: string, type: string, res: number, cut = "") =>
@@ -66,7 +66,18 @@ describe("buildOnePaceSource", () => {
     expect(issues).toEqual([]);
     expect(dataset.episodes).toHaveLength(4);
     expect(dataset.episodes[0]!.watchLinks).toHaveLength(4);
+    expect(dataset.episodes[0]).toMatchObject({ id: "one-pace:romance-dawn-01", number: 1, code: "Romance Dawn 01" });
     expect(dataset.episodes[3]!.canonStatus).toBe("canon");
+  });
+
+  it("los ids no cambian si One Pace intercala un episodio nuevo", () => {
+    const ids = rows.map((r) => r.id);
+    expect(ids).toEqual(["one-pace:romance-dawn-01", "one-pace:romance-dawn-01.5", "one-pace:romance-dawn-02", "one-pace:mini-01"]);
+    expect(rows[0]!.code).toBe("Romance Dawn 01");
+    const extra = `<h3>03</h3><span>:</span><h3>Nuevo</h3>${meta(EN_LABELS, "3", "3", desc)}${link("romance-dawn-03", "en", "sub", 1080)}`;
+    const later = buildOnePaceSource(es, en.replace("<h2>Mini", `${extra}<h2>Mini`), "2026-12-28").rows;
+    expect(later.map((r) => r.number)).toEqual(["1", "2", "3", "4", "5"]);
+    expect(later.map((r) => r.id)).toEqual([...ids.slice(0, 3), "one-pace:romance-dawn-03", ids[3]]);
   });
 
   it("falla si las dos páginas no tienen los mismos arcos", () => {

@@ -18,7 +18,8 @@ function Stat({ label, value, sub, bar }: { label: string; value: string; sub?: 
 }
 
 export function epLabel(e: Episode) {
-  return e.number !== null ? `Episodio ${e.number}` : e.code ?? e.title ?? e.id;
+  if (e.number === null) return e.code ?? e.title ?? e.id;
+  return e.code ? `Episodio ${e.number} · ${e.code}` : `Episodio ${e.number}`;
 }
 
 export function Dashboard({

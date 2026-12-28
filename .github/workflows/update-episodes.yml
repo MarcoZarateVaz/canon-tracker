@@ -42,8 +42,11 @@ jobs:
         env:
           UPDATE_SUMMARY_FILE: ${{ runner.temp }}/summary.md
 
+      # Si falla One Pace (cambia su web o no responde), One Piece se publica igual y se avisa aparte.
       - name: Descargar One Pace
-        run: npm run update:onepace 2>&1 | tee -a "$RUNNER_TEMP/update.log"
+        id: onepace
+        continue-on-error: true
+        run: npm run update:onepace 2>&1 | tee "$RUNNER_TEMP/onepace.log"
         shell: bash -o pipefail {0}
         env:
           UPDATE_SUMMARY_FILE: ${{ runner.temp }}/summary.md
@@ -75,6 +78,31 @@ jobs:
         run: gh workflow run deploy.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: Avisar si One Pace ha fallado
+        if: steps.onepace.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="La actualización de One Pace ha fallado"
+          {
+            echo "No se pudo descargar o leer https://onepace.net/es-419/watch. One Piece se ha actualizado igualmente; One Pace sigue con la lista anterior."
+            echo
+            echo "Ejecución: $RUN_URL"
+            echo
+            echo "Causa más probable: One Pace ha cambiado el formato de su web (hay que ajustar src/import/onepace.ts) o no respondía."
+            echo
+            echo '```'
+            tail -n 25 "$RUNNER_TEMP/onepace.log" 2>/dev/null || echo "(sin registro)"
+            echo '```'
+          } > "$RUNNER_TEMP/onepace-issue.md"
+          EXISTING=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number -q '.[0].number')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file "$RUNNER_TEMP/onepace-issue.md"
+          else
+            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/onepace-issue.md"
+          fi
 
       - name: Avisar del fallo con un issue
         if: failure()

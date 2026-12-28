@@ -146,8 +146,12 @@ export function buildOnePaceSource(esHtml: string, enHtml: string, today: string
       const fromNovel = !/\d/.test(enEp.chapters);
       const chapters = esEp?.chapters ?? enEp.chapters;
       const anime = esEp?.anime || enEp.anime;
+      if (!enEp.slug) throw new Error(`One Pace: «${enArc.title}» ${enEp.number} no tiene enlaces.`);
       rows.push({
         number: String(n),
+        // El slug no cambia aunque One Pace intercale episodios; el número global sí.
+        id: `one-pace:${enEp.slug}`,
+        code: `${esArc.title} ${enEp.number}`,
         title,
         titleEn,
         mangaChapters: fromNovel ? "" : chapters,
@@ -208,9 +212,3 @@ export function buildOnePaceSource(esHtml: string, enHtml: string, today: string
   return { source, rows };
 }
 
-/** CSV con las columnas de las filas (todas las filas tienen las mismas claves). */
-export function rowsToCsv(rows: Record<string, string>[]): string {
-  const cols = Object.keys(rows[0] ?? {});
-  const esc = (v: string) => (/[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-  return [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c] ?? "")).join(","))].join("\n") + "\n";
-}
