@@ -6,12 +6,15 @@ export function WatchButton({ episode, className = "" }: { episode: Episode; cla
   const best = bestWatchLink(episode.watchLinks);
   if (!best) return null;
   return (
-    <a href={best.link.url} target="_blank" rel="noopener noreferrer" className={`ec-cta ec-focus w-fit text-sm ${className}`}>
-      <span className="shrink-0 font-semibold">
-        Ver episodio <span aria-hidden className="ec-arrow">↗</span>
+    <a href={best.link.url} target="_blank" rel="noopener noreferrer" className={`ec-btn ec-watch ec-focus min-w-0 ${className}`}>
+      <span className="flex min-w-0 flex-col items-start leading-tight">
+        <span className="text-[15px]">
+          Ver episodio <span aria-hidden className="ec-arrow">↗</span>
+        </span>
+        <span className="max-w-full truncate text-[11px] font-medium text-slate-600">
+          {best.spanish ? best.label : `Sin español · ${best.label}`}
+        </span>
       </span>
-      <span className="min-w-0 truncate">{best.label}</span>
-      {!best.spanish && <span className="shrink-0 rounded bg-black/25 px-1.5 text-xs font-medium">sin español</span>}
     </a>
   );
 }

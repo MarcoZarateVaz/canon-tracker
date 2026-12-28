@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { WatchStatus } from "../../domain/schema";
 
 /** Medio círculo ("a medias"): el carácter ◐ se ve mal en muchas fuentes. */
@@ -11,14 +11,38 @@ export function HalfIcon({ className = "" }: { className?: string }) {
   );
 }
 
-const SkipIcon = ({ dir }: { dir: -1 | 1 }) => (
-  <svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5" style={{ ["--ec-nudge" as string]: `${dir * 3}px` }} fill="currentColor">
-    {dir < 0 ? <path d="M6 5h2v14H6zM20 5v14L9.5 12z" /> : <path d="M16 5h2v14h-2zM4 5v14l10.5-7z" />}
-  </svg>
-);
+const ICON = {
+  prev: <path d="M6 5h2v14H6zM20 5v14L9.5 12z" fill="currentColor" />,
+  next: <path d="M16 5h2v14h-2zM4 5v14l10.5-7z" fill="currentColor" />,
+  half: (
+    <>
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M12 11v5.5M12 7.6v.1" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+    </>
+  ),
+};
+
+function Tool({ icon, label, nudge, ...rest }: { icon: ReactNode; label: string; nudge?: string } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button {...rest} className="ec-tool ec-focus" style={nudge ? ({ "--ec-nudge": nudge, "--ec-lift": "0px" } as React.CSSProperties) : undefined}>
+      <svg viewBox="0 0 24 24" aria-hidden>
+        {icon}
+      </svg>
+      {label}
+    </button>
+  );
+}
 
 interface Props {
   status: WatchStatus;
+  /** El botón «Ver episodio» (o null si el episodio no tiene enlace). */
+  watch: ReactNode;
   prevLabel: string | null;
   nextLabel: string | null;
   onPrev: () => void;
@@ -28,51 +52,42 @@ interface Props {
   onDetails: () => void;
 }
 
-/** Anterior · Marcar visto · Siguiente, y debajo A medias · Detalles. Estilos y animaciones en index.css (.ec-*). */
-export function EpisodeControls({ status, prevLabel, nextLabel, onPrev, onNext, onToggleWatched, onToggleHalf, onDetails }: Props) {
+/** [Ver episodio][Marcar visto] y debajo una barra de iconos. Estilos y animaciones en index.css (.ec-*). */
+export function EpisodeControls({ status, watch, prevLabel, nextLabel, onPrev, onNext, onToggleWatched, onToggleHalf, onDetails }: Props) {
   const watched = status === "watched";
-  // La celebración (check dibujado, pop y pulso) solo al pasar a visto, no al abrir un episodio ya visto.
-  const prevWatched = useRef(watched);
+  // La celebración se lanza al pulsar (no al cambiar el estado): al marcar, la portada pasa al siguiente episodio.
   const [celebrate, setCelebrate] = useState(false);
-  useEffect(() => {
-    if (watched && !prevWatched.current) setCelebrate(true);
-    prevWatched.current = watched;
-  }, [watched]);
 
   return (
-    <div className="mt-7 space-y-3">
-      <div className="flex items-center gap-3">
-        <button onClick={onPrev} disabled={!prevLabel} aria-label={prevLabel ? `Anterior: ${prevLabel}` : "No hay anterior"} title="Tecla ←" className="ec-round ec-focus">
-          <SkipIcon dir={-1} />
-        </button>
+    <div className="mt-6 max-w-md">
+      <div className={`grid gap-3 ${watch ? "grid-cols-2" : "grid-cols-1"}`}>
+        {watch}
         <button
-          onClick={onToggleWatched}
+          onClick={() => {
+            if (!watched) setCelebrate(true);
+            onToggleWatched();
+          }}
           aria-pressed={watched}
           title={watched ? "Pulsa para desmarcar · tecla V" : "Tecla V"}
           onAnimationEnd={(e) => e.target === e.currentTarget && setCelebrate(false)}
-          className={`ec-mark ec-focus text-base sm:text-lg ${celebrate ? "is-celebrating" : ""}`}
+          className={`ec-btn ec-mark ec-focus text-[15px] ${watch ? "" : "ec-solo"} ${celebrate ? "is-celebrating" : ""}`}
         >
-          <svg viewBox="0 0 24 24" aria-hidden className="ec-check h-5 w-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" aria-hidden className="ec-check h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4.5 12.5l5 5 10-11" />
           </svg>
           <span className="ec-labels">
             <span className="ec-label-off">Marcar visto</span>
-            <span className="ec-label-on" aria-hidden={!watched}>Visto</span>
+            <span className="ec-label-on" aria-hidden={!watched}>
+              Visto
+            </span>
           </span>
         </button>
-        <button onClick={onNext} disabled={!nextLabel} aria-label={nextLabel ? `Siguiente: ${nextLabel}` : "No hay siguiente"} title="Tecla →" className="ec-round ec-focus">
-          <SkipIcon dir={1} />
-        </button>
       </div>
-      <div className="flex flex-wrap items-center gap-2">
-        {!watched && (
-          <button onClick={onToggleHalf} aria-pressed={status === "in_progress"} className="ec-pill ec-focus">
-            <HalfIcon className="ec-half" /> A medias
-          </button>
-        )}
-        <button onClick={onDetails} className="ec-pill ec-focus">
-          Detalles
-        </button>
+      <div className="mt-3 grid grid-cols-4 gap-1">
+        <Tool icon={ICON.prev} label="Anterior" nudge="-3px" onClick={onPrev} disabled={!prevLabel} aria-label={prevLabel ? `Anterior: ${prevLabel}` : "No hay anterior"} title="Tecla ←" />
+        <Tool icon={ICON.half} label="A medias" onClick={onToggleHalf} disabled={watched} aria-pressed={status === "in_progress"} />
+        <Tool icon={ICON.info} label="Detalles" onClick={onDetails} />
+        <Tool icon={ICON.next} label="Siguiente" nudge="3px" onClick={onNext} disabled={!nextLabel} aria-label={nextLabel ? `Siguiente: ${nextLabel}` : "No hay siguiente"} title="Tecla →" />
       </div>
     </div>
   );

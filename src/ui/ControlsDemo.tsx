@@ -24,13 +24,13 @@ export function ControlsDemo() {
           "linear-gradient(to top, #020617 25%, rgb(2 6 23 / 0.6) 60%, transparent), radial-gradient(120% 80% at 70% 10%, #6d28d9 0%, #1e3a8a 40%, #020617 80%)",
       }}
     >
-      <div className="w-full max-w-xl">
+      <div key={i} className="ec-swap w-full max-w-xl">
         <p className="text-xs uppercase tracking-[0.18em] text-white/60">Banco de pruebas · {EPISODES[i]!.label}</p>
         <h1 className="mt-1 text-3xl font-bold text-white">Controles del episodio</h1>
         <p className="mt-1 text-sm text-white/60">Estado: {status[i]} · prueba también con teclado (Tab) y con «reducir movimiento» del sistema.</p>
-        <WatchButton episode={ep} className="mt-6" />
         <EpisodeControls
           status={status[i]!}
+          watch={<WatchButton episode={ep} />}
           prevLabel={i > 0 ? EPISODES[i - 1]!.label : null}
           nextLabel={i < EPISODES.length - 1 ? EPISODES[i + 1]!.label : null}
           onPrev={() => setI((v) => Math.max(0, v - 1))}

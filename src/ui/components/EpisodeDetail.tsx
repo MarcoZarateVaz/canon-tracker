@@ -45,13 +45,13 @@ export function EpisodeDetail({
   const otherSources = sources.filter((s) => !ep.sourceIds.includes(s.id) && s.url);
 
   return (
-    <div className="fixed inset-0 z-40 flex justify-end bg-black/50" onClick={onClose}>
+    <div className="ec-backdrop fixed inset-0 z-40 flex justify-end bg-black/50" onClick={onClose}>
       <aside
         role="dialog"
         aria-modal="true"
         aria-label={epLabel(ep)}
         onClick={(e) => e.stopPropagation()}
-        className="h-full w-full max-w-lg overflow-y-auto border-l border-slate-800 bg-slate-950 p-6 shadow-2xl"
+        className="ec-sheet h-full w-full max-w-lg overflow-y-auto border-l border-slate-800 bg-slate-950 p-6 shadow-2xl"
       >
         {image && (
           <div className="relative -mx-6 -mt-6 mb-4 aspect-video">
@@ -93,7 +93,7 @@ export function EpisodeDetail({
           ))}
         </div>
 
-        <WatchButton episode={ep} className="mt-4" />
+        <WatchButton episode={ep} className="mt-4 w-full max-w-xs" />
         <Equivalence ep={ep} linked={linked} className="mt-3 text-slate-300" />
 
         <section className="mt-6 rounded-xl border border-slate-800 bg-slate-900/60 p-4">

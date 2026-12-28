@@ -8,6 +8,7 @@ import { coverageGap } from "../../logic/equivalence";
 import { compactRanges } from "../../import/ranges";
 import { CANON_STYLE, CanonBadge } from "./Badges";
 import { WatchButton } from "./WatchButton";
+import { bestWatchLink } from "../../logic/watch";
 import { Equivalence } from "./Equivalence";
 import { EpisodeControls, HalfIcon } from "./EpisodeControls";
 import { epLabel } from "./Dashboard";
@@ -97,6 +98,14 @@ export function HomeScreen({
   const nextCanon = current && !isStory(current) ? neighborEpisode(episodes, current.number!, 1, { skipFiller: true }) : null;
   const gap = current && linked ? coverageGap(current, data.episodes, linked.episodes) : null;
   const image = current ? episodeImage(current, data, linked) : null;
+  // Dirección del último cambio de episodio (para animar hacia ese lado).
+  const lastNum = useRef(current?.number ?? null);
+  const dirRef = useRef(0);
+  if (current && current.number !== lastNum.current) {
+    dirRef.current = lastNum.current === null ? 0 : current.number! > lastNum.current ? 1 : -1;
+    lastNum.current = current.number;
+  }
+  const dir = dirRef.current;
   const arcRow = useRef<HTMLUListElement>(null);
   // La fila de arcos empieza en el arco actual.
   useEffect(() => {
@@ -131,9 +140,10 @@ export function HomeScreen({
           <>
             {/* La imagen se funde con el fondo por abajo (y por la izquierda en pantallas anchas): sin cortes. */}
             <img
+              key={image}
               src={image}
               alt=""
-              className="absolute inset-x-0 top-0 h-[75%] w-full object-cover [mask-image:linear-gradient(to_bottom,black_45%,transparent)] sm:h-full sm:object-[center_30%] sm:[mask-image:none]"
+              className="ec-image absolute inset-x-0 top-0 h-[75%] w-full object-cover [mask-image:linear-gradient(to_bottom,black_45%,transparent)] sm:h-full sm:object-[center_30%] sm:[mask-image:none]"
             />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent sm:bg-gradient-to-r sm:from-slate-950 sm:via-slate-950/80 sm:to-slate-950/10" />
           </>
@@ -158,6 +168,8 @@ export function HomeScreen({
           </div>
         ) : (
           <div className={`relative px-5 pb-6 sm:px-10 sm:pb-8 sm:pt-8 ${image ? "pt-[38vw]" : "pt-6"}`}>
+          {/* Al cambiar de episodio la información entra deslizándose desde el lado al que vas. */}
+          <div key={current.id} className="ec-swap" data-dir={dir}>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-[0.18em]">
               <span className="font-semibold text-white/90">{eyebrow}</span>
               <span className="hidden text-white/40 sm:inline">·</span>
@@ -219,10 +231,11 @@ export function HomeScreen({
               </p>
             )}
 
-            <WatchButton episode={current} className="mt-6" />
+          </div>
 
             <EpisodeControls
               status={status}
+              watch={bestWatchLink(current.watchLinks) ? <WatchButton episode={current} /> : null}
               prevLabel={prev ? epLabel(prev) : null}
               nextLabel={next ? epLabel(next) : null}
               onPrev={() => prev && onBrowse(prev)}

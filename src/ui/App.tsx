@@ -226,7 +226,7 @@ export default function App() {
       {!data && !error && <p className="mt-10 text-center text-slate-500">Cargando…</p>}
 
       {data && (
-        <main className="mt-6 space-y-6">
+        <main key={`${route}:${showId}`} className="ec-page mt-6 space-y-6">
           {route === "inicio" && episodes.length > 0 && (
             <>
             {news && <News {...news} onClose={() => setNews(null)} />}

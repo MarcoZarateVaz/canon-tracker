@@ -79,7 +79,7 @@ export function PwaStatus() {
         createPortal(
         <div
           role="status"
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center gap-3 rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm shadow-2xl sm:inset-x-auto sm:right-4"
+          className="fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 sm:bottom-4 mx-auto flex max-w-md items-center gap-3 rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm shadow-2xl sm:inset-x-auto sm:right-4"
           style={{ marginBottom: "env(safe-area-inset-bottom)" }}
         >
           <span className="flex-1 text-slate-200">
