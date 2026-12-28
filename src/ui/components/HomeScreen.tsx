@@ -9,18 +9,9 @@ import { compactRanges } from "../../import/ranges";
 import { CANON_STYLE, CanonBadge } from "./Badges";
 import { WatchButton } from "./WatchButton";
 import { Equivalence } from "./Equivalence";
+import { EpisodeControls, HalfIcon } from "./EpisodeControls";
 import { epLabel } from "./Dashboard";
 import { arcImage, episodeImage } from "../../logic/images";
-
-/** Icono de medio círculo ("a medias"): el carácter ◐ se ve mal en muchas fuentes. */
-function HalfIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden className={`inline-block h-3.5 w-3.5 ${className}`}>
-      <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" />
-    </svg>
-  );
-}
 
 /** Tono estable por saga (o arco) para el fondo del "reproductor". */
 function hueFor(key: string): number {
@@ -230,68 +221,16 @@ export function HomeScreen({
 
             <WatchButton episode={current} className="mt-6" />
 
-            {/* Controles tipo reproductor */}
-            <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
-              <button
-                onClick={() => prev && onBrowse(prev)}
-                disabled={!prev}
-                aria-label={prev ? `Anterior: episodio ${prev.number}` : "No hay anterior"}
-                title={prev ? `Anterior (${prev.number}) · tecla ←` : undefined}
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-xl text-white backdrop-blur transition hover:bg-white/20 disabled:opacity-30"
-              >
-                ⏮
-              </button>
-              <button
-                onClick={markWatched}
-                title="Tecla V"
-                className={`flex h-12 items-center gap-2 rounded-full px-6 text-base font-semibold shadow-lg transition sm:h-14 sm:px-8 sm:text-lg ${
-                  status === "watched"
-                    ? "bg-white/10 text-white ring-1 ring-inset ring-white/30 hover:bg-white/20"
-                    : "bg-white text-slate-950 hover:bg-slate-200"
-                }`}
-              >
-                {status === "watched" ? "↺ Desmarcar" : "✓ Marcar visto"}
-              </button>
-              <button
-                onClick={() => next && onBrowse(next)}
-                disabled={!next}
-                aria-label={next ? `Siguiente: episodio ${next.number}` : "No hay siguiente"}
-                title={next ? `Siguiente (${next.number}) · tecla →` : undefined}
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-xl text-white backdrop-blur transition hover:bg-white/20 disabled:opacity-30"
-              >
-                ⏭
-              </button>
-
-              <div className="flex flex-wrap items-center gap-2 sm:ml-2">
-                {status !== "watched" && (
-                  <button
-                    onClick={() => onStatus(current, status === "in_progress" ? "pending" : "in_progress")}
-                    aria-pressed={status === "in_progress"}
-                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm ring-1 ring-inset transition ${
-                      status === "in_progress"
-                        ? "bg-sky-400/20 text-sky-200 ring-sky-400/50"
-                        : "text-white/80 ring-white/20 hover:bg-white/10"
-                    }`}
-                  >
-                    <HalfIcon /> A medias
-                  </button>
-                )}
-                <button
-                  onClick={() => onDetails(current)}
-                  className="rounded-full px-4 py-2 text-sm text-white/80 ring-1 ring-inset ring-white/20 transition hover:bg-white/10"
-                >
-                  Detalles
-                </button>
-                {browsing && (
-                  <button
-                    onClick={() => onBrowse(null)}
-                    className="rounded-full px-4 py-2 text-sm text-white/80 ring-1 ring-inset ring-white/20 transition hover:bg-white/10"
-                  >
-                    ↩ Volver al siguiente
-                  </button>
-                )}
-              </div>
-            </div>
+            <EpisodeControls
+              status={status}
+              prevLabel={prev ? epLabel(prev) : null}
+              nextLabel={next ? epLabel(next) : null}
+              onPrev={() => prev && onBrowse(prev)}
+              onNext={() => next && onBrowse(next)}
+              onToggleWatched={markWatched}
+              onToggleHalf={() => onStatus(current, status === "in_progress" ? "pending" : "in_progress")}
+              onDetails={() => onDetails(current)}
+            />
 
             {/* Pie: posición en el arco y ajuste de relleno */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-white/60">
