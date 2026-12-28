@@ -69,8 +69,8 @@ export function HomeScreen({
     if (!current) return;
     if (status === "watched") return onStatus(current, "pending");
     onStatus(current, "watched");
-    // Si estaba explorando, avanza al siguiente; si seguía la recomendación, la recomendación avanza sola.
-    if (browsing) onBrowse(next);
+    // Se queda en este episodio (la recomendación avanzaría sola): se pasa al siguiente con «Siguiente».
+    onBrowse(current);
   };
 
   // Atajos de teclado: ← → para moverse, V para marcar visto.
