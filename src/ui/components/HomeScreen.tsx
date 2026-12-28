@@ -15,6 +15,17 @@ import { MinuteSheet } from "./MinuteSheet";
 import { epLabel } from "./Dashboard";
 import { arcImage, episodeImage } from "../../logic/images";
 
+/** Episodios de One Piece en TV: duran como máximo 25 min (no hay duración por episodio en los datos). */
+const SHOW_MAX_MINUTES: Record<string, number> = { "one-piece": 25 };
+
+/** Tope para «a medias»: la duración del episodio si la hay (redondeada al minuto por la fuente, así que
+ *  se admite hasta el final de ese minuto) o, si no, el máximo de la serie. */
+function timeLimit(ep: Episode, showId: string): { seconds: number; hint: string } | null {
+  if (ep.durationMinutes) return { seconds: ep.durationMinutes * 60 + 59, hint: `Duración: unos ${ep.durationMinutes} min` };
+  const max = SHOW_MAX_MINUTES[showId];
+  return max ? { seconds: max * 60, hint: `Los episodios duran como máximo ${max} min` } : null;
+}
+
 /** Tono estable por saga (o arco) para el fondo del "reproductor". */
 function hueFor(key: string): number {
   let h = 0;
@@ -275,7 +286,7 @@ export function HomeScreen({
         <MinuteSheet
           episodeLabel={epLabel(current)}
           initial={resumeAt}
-          durationMinutes={current.durationMinutes}
+          limit={timeLimit(current, data.show.id)}
           editing={status === "in_progress"}
           onSave={(m) => onStatus(current, "in_progress", m)}
           onClear={() => onStatus(current, "pending")}

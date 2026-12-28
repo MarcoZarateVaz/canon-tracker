@@ -9,8 +9,8 @@ interface Props {
   episodeLabel: string;
   /** Segundo guardado, si ya estaba «a medias». */
   initial?: number;
-  /** Duración del episodio en minutos (redondeada por la fuente); sin ella no hay tope. */
-  durationMinutes: number | null;
+  /** Tope en segundos y su explicación («Duración: unos 23 min»); null = sin tope. */
+  limit: { seconds: number; hint: string } | null;
   editing: boolean;
   onSave: (seconds: number) => void;
   onClear: () => void;
@@ -18,12 +18,11 @@ interface Props {
 }
 
 /** Hoja (abajo en el móvil, centrada en pantallas anchas) para apuntar en qué minuto te quedaste. */
-export function MinuteSheet({ episodeLabel, initial, durationMinutes, editing, onSave, onClear, onClose }: Props) {
+export function MinuteSheet({ episodeLabel, initial, limit, editing, onSave, onClear, onClose }: Props) {
   const [min, setMin] = useState(initial === undefined ? "" : String(Math.floor(initial / 60)));
   const [sec, setSec] = useState(initial === undefined ? "" : String(initial % 60).padStart(2, "0"));
   const [closing, setClosing] = useState<null | (() => void)>(null);
-  // La fuente redondea la duración al minuto: se deja hasta el final de ese minuto para no rechazar un tiempo real.
-  const max = durationMinutes ? durationMinutes * 60 + 59 : 999 * 60 + 59;
+  const max = limit?.seconds ?? 999 * 60 + 59;
   const total = Number(min || 0) * 60 + Number(sec || 0);
   const tooLong = total > max;
   const valid = (min !== "" || sec !== "") && Number(sec || 0) < 60 && !tooLong;
@@ -102,10 +101,8 @@ export function MinuteSheet({ episodeLabel, initial, durationMinutes, editing, o
           {Number(sec) > 59
             ? "Los segundos van de 00 a 59."
             : tooLong
-              ? `El episodio dura unos ${durationMinutes} min: no puede pasar de ${formatTime(max)}.`
-              : durationMinutes
-                ? `Duración: unos ${durationMinutes} min`
-                : ""}
+              ? `${limit?.hint}: no puede pasar de ${formatTime(max)}.`
+              : (limit?.hint ?? "")}
         </p>
         <div className="mt-3 flex justify-center">
           <button type="button" onClick={() => set(INTRO_SECONDS)} className="ec-chip ec-focus">
