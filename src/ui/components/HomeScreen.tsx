@@ -6,6 +6,7 @@ import { isStory, type ProgressStats, type Recommendation } from "../../logic/pr
 import { neighborEpisode, positionInArc, upcomingEpisodes } from "../../logic/navigation";
 import { CANON_STYLE, CanonBadge } from "./Badges";
 import { WatchButton } from "./WatchButton";
+import { Equivalence } from "./Equivalence";
 import { epLabel } from "./Dashboard";
 
 /** Icono de medio círculo ("a medias"): el carácter ◐ se ve mal en muchas fuentes. */
@@ -27,6 +28,8 @@ function hueFor(key: string): number {
 
 interface Props {
   data: ShowDataset;
+  /** Serie equivalente (One Pace <-> One Piece) para el aviso de correspondencia. */
+  linked: ShowDataset | null;
   episodes: Episode[];
   progress: ProgressMap;
   stats: ProgressStats;
@@ -45,6 +48,7 @@ interface Props {
 
 export function HomeScreen({
   data,
+  linked,
   episodes,
   progress,
   stats,
@@ -173,6 +177,7 @@ export function HomeScreen({
               )}
             </div>
             <p className="mt-2 max-w-2xl text-sm text-white/70">{current.canonReason}</p>
+            <Equivalence ep={current} linked={linked} className="mt-2 max-w-2xl font-medium text-white/85" />
 
             {/* Aviso de relleno */}
             {!isStory(current) && (

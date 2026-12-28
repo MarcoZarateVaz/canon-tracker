@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Episode, ProgressMap, ShowDataset, WatchStatus } from "../domain/schema";
 import { DEFAULT_SHOW_ID, loadShow, showIndex } from "../data/catalog";
-import { affectedNumbers, syncEquivalent } from "../logic/sync";
 import { LocalStorageProgressRepository, loadSettings, saveSettings, type Settings } from "../data/progressStore";
 import { applyQuickFilter, QUICK_FILTERS, statusOf, type QuickFilter } from "../logic/filters";
 import { searchEpisodes } from "../logic/search";
@@ -19,19 +18,6 @@ const LAST_SHOW_KEY = "canon-tracker:last-show";
 type Route = "inicio" | "episodios";
 const readRoute = (): Route => (window.location.hash === "#/episodios" ? "episodios" : "inicio");
 
-/**
- * Lleva a la serie equivalente (One Piece) los cambios de progreso de esta (One Pace).
- * initial=true: recorre todo pero sin bajar estados (no deshace lo marcado a mano allí).
- */
-function syncTo(episodes: Episode[], before: ProgressMap, after: ProgressMap, initial: boolean) {
-  const target = episodes.find((e) => e.equivalent)?.equivalent?.showId;
-  if (!target) return;
-  const numbers = initial ? undefined : affectedNumbers(episodes, before, after);
-  if (numbers?.length === 0) return;
-  const r = syncEquivalent(episodes, after, repo.load(target), { numbers, onlyUpgrade: initial });
-  if (r) repo.save(r.showId, r.progress);
-}
-
 export default function App() {
   // Se abre One Piece la primera vez; después, la última serie elegida en el selector.
   const [showId, setShowId] = useState(() => {
@@ -39,6 +25,8 @@ export default function App() {
     return showIndex.some((s) => s.id === last) ? last! : DEFAULT_SHOW_ID;
   });
   const [data, setData] = useState<ShowDataset | null>(null);
+  /** Serie equivalente (One Pace <-> One Piece), para el aviso «Equivale a…». */
+  const [linked, setLinked] = useState<ShowDataset | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<ProgressMap>({});
   const [settings, setSettings] = useState<Settings>(loadSettings);
@@ -64,16 +52,18 @@ export default function App() {
   useEffect(() => {
     let alive = true;
     setData(null);
+    setLinked(null);
     setError(null);
-    loadShow(showId)
-      .then((ds) => {
+    const entry = showIndex.find((s) => s.id === showId);
+    const linkedId = entry?.linkedTo ?? showIndex.find((s) => s.linkedTo === showId)?.id;
+    Promise.all([loadShow(showId), linkedId ? loadShow(linkedId) : null])
+      .then(([ds, other]) => {
         if (!alive) return;
         setData(ds);
+        setLinked(other);
         setBrowseId(null);
         const p = repo.load(showId);
         setProgress(p);
-        // Sincronización inicial con la serie equivalente (p. ej. lo ya visto en One Pace -> One Piece).
-        syncTo(ds.episodes, {}, p, true);
         const rec = recommendNext(ds.episodes, p, { skipFiller: false });
         setOpenArcs(new Set(rec.next?.arcId ? [rec.next.arcId] : []));
       })
@@ -88,10 +78,9 @@ export default function App() {
       setProgress((p) => {
         const next = fn(p);
         repo.save(showId, next);
-        if (data) syncTo(data.episodes, p, next, false);
         return next;
       }),
-    [showId, data],
+    [showId],
   );
   const updateSettings = (patch: Partial<Settings>) =>
     setSettings((s) => {
@@ -228,6 +217,7 @@ export default function App() {
           {route === "inicio" && episodes.length > 0 && (
             <HomeScreen
               data={data}
+              linked={linked}
               episodes={episodes}
               progress={progress}
               stats={stats}
@@ -352,6 +342,7 @@ export default function App() {
       {selected && data && (
         <EpisodeDetail
           ep={selected}
+          linked={linked}
           show={data.show}
           arc={data.arcs.find((a) => a.id === selected.arcId)}
           saga={data.sagas.find((s) => s.id === data.arcs.find((a) => a.id === selected.arcId)?.sagaId)}

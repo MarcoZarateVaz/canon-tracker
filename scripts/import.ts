@@ -81,7 +81,9 @@ const index = readdirSync(OUT)
   .filter((f) => f.endsWith(".json") && f !== "index.json")
   .map((f) => {
     const ds = JSON.parse(readFileSync(join(OUT, f), "utf8"));
-    return { id: ds.show.id, title: ds.show.title, status: ds.show.dataset.status, episodes: ds.show.dataset.cutoffEpisode };
+    // Serie cuyo progreso se sincroniza con esta (One Pace -> one-piece), para cargarla junto a ella.
+    const linkedTo = ds.episodes.find((e: { equivalent?: { showId: string } | null }) => e.equivalent)?.equivalent.showId;
+    return { id: ds.show.id, title: ds.show.title, status: ds.show.dataset.status, episodes: ds.show.dataset.cutoffEpisode, ...(linkedTo && { linkedTo }) };
   })
   .sort((a, b) => (a.id === "one-piece" ? -1 : b.id === "one-piece" ? 1 : a.title.localeCompare(b.title)));
 writeFileSync(join(OUT, "index.json"), JSON.stringify(index, null, 2) + "\n");

@@ -10,6 +10,8 @@ export interface ShowIndexEntry {
   title: string;
   status: "complete" | "partial" | "placeholder";
   episodes: number;
+  /** Serie con la que se sincroniza el progreso (sus episodios guardan `equivalent`). */
+  linkedTo?: string;
 }
 
 export const DEFAULT_SHOW_ID = "one-piece";

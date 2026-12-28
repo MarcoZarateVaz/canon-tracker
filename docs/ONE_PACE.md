@@ -130,19 +130,33 @@ One Pace: tendrás que verlo en el anime normal.
 
 ## Cómo apuntarlo en canon-tracker
 
-Marca los episodios en **One Pace**: la app avanza sola el progreso equivalente en
-**One Piece**. Así, si un día One Pace desaparece, puedes cambiar a One Piece y seguir
-justo donde ibas.
+Marca lo que ves en **One Pace**. Cada episodio indica a qué corresponde en la otra serie:
 
-- Un episodio del anime queda **visto** cuando están vistos todos los de One Pace que lo
-  usan, y **a medias** si solo has visto alguno (pasa con los episodios del anime que One
-  Pace reparte entre dos suyos).
-- Si desmarcas un episodio en One Pace, se desmarca lo equivalente en One Piece.
-- Lo que marques a mano en One Piece no se toca, salvo los episodios que cubra lo que
-  cambies después en One Pace.
-- El relleno que One Pace se salta queda sin marcar en One Piece. La app lo cuenta como
-  «relleno omitido» y no te lo recomienda, porque continúa desde el episodio visto más
-  avanzado.
-- Algunos episodios canon del anime no tienen equivalente en One Pace: 213-214, 216
-  (Long Ring Long Land), 466, 499, 506 y 775. Son escenas propias del anime que One Pace
-  recorta. Quedan sin marcar en One Piece.
+- En One Pace: «↔ En One Piece corresponde a los episodios 159-160».
+- En One Piece: «↔ En One Pace corresponde a Skypiea 05 (episodio 90)», o «One Pace lo
+  omite (relleno)», o «No está en One Pace».
+
+La app **no marca nada sola** en la otra serie. Si un día One Pace desaparece, abre tu
+último episodio visto en One Pace, mira a qué episodios de One Piece corresponde, y en
+One Piece marca como visto hasta el último de ellos (con **Arco visto** o **Solo canon**
+en los arcos anteriores) y sigue desde ahí.
+
+Algunos episodios canon del anime no tienen equivalente en One Pace: 213-214, 216
+(Long Ring Long Land), 466, 499, 506 y 775. Son escenas propias del anime que One Pace
+recorta.
+
+
+Algunos nombres cambian entre One Pace y canon-tracker:
+
+| One Pace | canon-tracker |
+|---|---|
+| Ciudad Orange | Orange Town |
+| Villa Syrup | Syrup Village |
+| Gaimon | parte de Syrup Village (ep. 18) |
+| Las aventuras de los Piratas de Buggy | Aventura de la banda de Buggy |
+| Reverse Mountain | Isla del Buque de Guerra (54-61, mezclado con relleno) + Reverse Mountain |
+| El diario de la lucha de Koby-Meppo | Koby y Helmeppo |
+| Water Seven | Water 7 |
+| 3D2Y | Post-Guerra |
+| Levely | Levely (Reverie) |
+| País de Wa | País de Wano |

@@ -1,6 +1,7 @@
 import { WatchButton } from "./WatchButton";
+import { Equivalence } from "./Equivalence";
 import { useEffect } from "react";
-import type { Arc, CanonSource, Episode, Saga, Show, WatchStatus } from "../../domain/schema";
+import type { Arc, CanonSource, Episode, Saga, Show, ShowDataset, WatchStatus } from "../../domain/schema";
 import { REASON_CODE_LABEL, WATCH_LABEL } from "../../domain/labels";
 import { CanonBadge, VerificationBadge } from "./Badges";
 import { epLabel } from "./Dashboard";
@@ -9,6 +10,7 @@ const CONFIDENCE_LABEL = { high: "alta", medium: "media", low: "baja" } as const
 
 export function EpisodeDetail({
   ep,
+  linked,
   show,
   arc,
   saga,
@@ -20,6 +22,7 @@ export function EpisodeDetail({
   onClose,
 }: {
   ep: Episode;
+  linked: ShowDataset | null;
   show: Show;
   arc: Arc | undefined;
   saga: Saga | undefined;
@@ -83,6 +86,7 @@ export function EpisodeDetail({
         </div>
 
         <WatchButton episode={ep} className="mt-4" />
+        <Equivalence ep={ep} linked={linked} className="mt-3 text-slate-300" />
 
         <section className="mt-6 rounded-xl border border-slate-800 bg-slate-900/60 p-4">
           <div className="flex flex-wrap items-center gap-2">

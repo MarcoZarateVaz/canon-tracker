@@ -9,6 +9,7 @@
     "id": "one-pace",
     "title": "One Pace",
     "status": "partial",
-    "episodes": 478
+    "episodes": 478,
+    "linkedTo": "one-piece"
   }
 ]
