@@ -50,10 +50,12 @@ interface Props {
   onToggleWatched: () => void;
   onToggleHalf: () => void;
   onDetails: () => void;
+  /** Etiqueta del botón «a medias» (p. ej. «Min 12» cuando ya hay minuto apuntado). */
+  halfLabel?: string;
 }
 
 /** [Ver episodio][Marcar visto] y debajo una barra de iconos. Estilos y animaciones en index.css (.ec-*). */
-export function EpisodeControls({ status, watch, prevLabel, nextLabel, onPrev, onNext, onToggleWatched, onToggleHalf, onDetails }: Props) {
+export function EpisodeControls({ status, watch, prevLabel, nextLabel, onPrev, onNext, onToggleWatched, onToggleHalf, onDetails, halfLabel = "A medias" }: Props) {
   const watched = status === "watched";
   // La celebración se lanza al pulsar (no al cambiar el estado): al marcar, la portada pasa al siguiente episodio.
   const [celebrate, setCelebrate] = useState(false);
@@ -85,7 +87,7 @@ export function EpisodeControls({ status, watch, prevLabel, nextLabel, onPrev, o
       </div>
       <div className="mt-3 grid grid-cols-4 gap-1">
         <Tool icon={ICON.prev} label="Anterior" nudge="-3px" onClick={onPrev} disabled={!prevLabel} aria-label={prevLabel ? `Anterior: ${prevLabel}` : "No hay anterior"} title="Tecla ←" />
-        <Tool icon={ICON.half} label="A medias" onClick={onToggleHalf} disabled={watched} aria-pressed={status === "in_progress"} />
+        <Tool icon={ICON.half} label={halfLabel} onClick={onToggleHalf} disabled={watched} aria-pressed={status === "in_progress"} aria-label={status === "in_progress" ? `A medias, ${halfLabel.toLowerCase()}: cambiar` : "A medias"} />
         <Tool icon={ICON.info} label="Detalles" onClick={onDetails} />
         <Tool icon={ICON.next} label="Siguiente" nudge="3px" onClick={onNext} disabled={!nextLabel} aria-label={nextLabel ? `Siguiente: ${nextLabel}` : "No hay siguiente"} title="Tecla →" />
       </div>

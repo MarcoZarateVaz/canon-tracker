@@ -80,3 +80,12 @@ describe("marcar arcos y episodios", () => {
     expect(after[id(1)]).toBeUndefined();
   });
 });
+
+describe("minuto de «a medias»", () => {
+  const now = new Date("2026-12-30T10:00:00Z");
+  it("se guarda con «a medias» y se pierde al marcar visto", () => {
+    const p = setEpisodeStatus({}, "x:1", "in_progress", now, 12);
+    expect(p["x:1"]).toEqual({ episodeId: "x:1", status: "in_progress", updatedAt: now.toISOString(), minute: 12 });
+    expect(setEpisodeStatus(p, "x:1", "watched", now)["x:1"]!.minute).toBeUndefined();
+  });
+});

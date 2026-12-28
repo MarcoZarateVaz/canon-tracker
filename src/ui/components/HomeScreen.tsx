@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { displayTitle, type Episode, type ProgressMap, type ShowDataset, type WatchStatus } from "../../domain/schema";
 import { REASON_CODE_LABEL } from "../../domain/labels";
 import { statusOf } from "../../logic/filters";
@@ -11,6 +11,7 @@ import { WatchButton } from "./WatchButton";
 import { bestWatchLink } from "../../logic/watch";
 import { Equivalence } from "./Equivalence";
 import { EpisodeControls, HalfIcon } from "./EpisodeControls";
+import { MinuteSheet } from "./MinuteSheet";
 import { epLabel } from "./Dashboard";
 import { arcImage, episodeImage } from "../../logic/images";
 
@@ -35,7 +36,7 @@ interface Props {
   skipFiller: boolean;
   modalOpen: boolean;
   onBrowse: (e: Episode | null) => void;
-  onStatus: (e: Episode, s: WatchStatus) => void;
+  onStatus: (e: Episode, s: WatchStatus, minute?: number) => void;
   onDetails: (e: Episode) => void;
   onToggleSkipFiller: () => void;
   onGoEpisodes: () => void;
@@ -64,6 +65,8 @@ export function HomeScreen({
   const prev = current ? neighborEpisode(episodes, current.number!, -1, nav) : null;
   const next = current ? neighborEpisode(episodes, current.number!, 1, nav) : null;
   const status = current ? statusOf(progress, current.id) : "pending";
+  const minute = current ? progress[current.id]?.minute : undefined;
+  const [askMinute, setAskMinute] = useState(false);
 
   const markWatched = () => {
     if (!current) return;
@@ -76,7 +79,7 @@ export function HomeScreen({
   // Atajos de teclado: ← → para moverse, V para marcar visto.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (modalOpen || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (modalOpen || askMinute || e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target as HTMLElement;
       if (t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA") return;
       if (e.key === "ArrowLeft" && prev) onBrowse(prev);
@@ -199,7 +202,7 @@ export function HomeScreen({
               )}
               {status === "in_progress" && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-400/15 px-2.5 py-1 text-xs font-medium text-sky-300">
-                  <HalfIcon /> A medias
+                  <HalfIcon /> A medias{minute !== undefined ? ` · min ${minute}` : ""}
                 </span>
               )}
             </div>
@@ -241,7 +244,8 @@ export function HomeScreen({
               onPrev={() => prev && onBrowse(prev)}
               onNext={() => next && onBrowse(next)}
               onToggleWatched={markWatched}
-              onToggleHalf={() => onStatus(current, status === "in_progress" ? "pending" : "in_progress")}
+              halfLabel={minute !== undefined ? `Min ${minute}` : "A medias"}
+              onToggleHalf={() => setAskMinute(true)}
               onDetails={() => onDetails(current)}
             />
 
@@ -266,6 +270,17 @@ export function HomeScreen({
           </div>
         )}
       </section>
+
+      {askMinute && current && (
+        <MinuteSheet
+          episodeLabel={epLabel(current)}
+          initial={minute}
+          editing={status === "in_progress"}
+          onSave={(m) => onStatus(current, "in_progress", m)}
+          onClear={() => onStatus(current, "pending")}
+          onClose={() => setAskMinute(false)}
+        />
+      )}
 
       {/* ---------- A continuación ---------- */}
       {upcoming.length > 0 && (

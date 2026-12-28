@@ -129,9 +129,15 @@ export function setArcStatus(
   return next;
 }
 
-export function setEpisodeStatus(progress: ProgressMap, episodeId: string, status: WatchStatus, now = new Date()): ProgressMap {
+export function setEpisodeStatus(
+  progress: ProgressMap,
+  episodeId: string,
+  status: WatchStatus,
+  now = new Date(),
+  minute?: number,
+): ProgressMap {
   const next = { ...progress };
   if (status === "pending") delete next[episodeId];
-  else next[episodeId] = { episodeId, status, updatedAt: now.toISOString() };
+  else next[episodeId] = { episodeId, status, updatedAt: now.toISOString(), ...(status === "in_progress" && minute !== undefined ? { minute } : {}) };
   return next;
 }

@@ -145,6 +145,8 @@ export const ProgressEntry = z.object({
   episodeId: z.string(),
   status: WatchStatus,
   updatedAt: z.string(),
+  /** Minuto en el que se quedó (solo «a medias»). */
+  minute: z.number().int().min(0).max(999).optional(),
 });
 export type ProgressEntry = z.infer<typeof ProgressEntry>;
 
