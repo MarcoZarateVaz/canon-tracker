@@ -6,6 +6,7 @@ import {
   CanonReasonCode,
   CanonStatus,
   WatchLink,
+  Episode as EpisodeSchema,
   type Arc,
   type Episode,
   ShowDataset,
@@ -35,6 +36,7 @@ export interface CsvOverrideRow {
   mangaChapters?: string;
   summary?: string;
   watchLinks?: WatchLink[];
+  equivalent?: Episode["equivalent"];
 }
 
 export interface CsvLayer {
@@ -91,6 +93,7 @@ export function normalizeCsvRow(r: Record<string, string>): CsvOverrideRow | nul
     mangaChapters: r.mangaChapters || undefined,
     summary: r.summary || undefined,
     watchLinks: r.watchLinks ? z.array(WatchLink).parse(JSON.parse(r.watchLinks)) : undefined,
+    equivalent: r.equivalent ? EpisodeSchema.shape.equivalent.parse(JSON.parse(r.equivalent)) : undefined,
   };
 }
 
@@ -224,6 +227,7 @@ export function buildDataset(
       verification: hit?.def.verification ?? "pending",
       confidence: hit?.def.confidence ?? "low",
       watchLinks: [],
+      equivalent: null,
     };
     episodes.push(ep);
     byNumber.set(n, ep);
@@ -263,6 +267,7 @@ export function buildDataset(
       if (r.mangaChapters) ep.mangaChapters = r.mangaChapters;
       if (r.summary) ep.summary = r.summary;
       if (r.watchLinks) ep.watchLinks = r.watchLinks;
+      if (r.equivalent) ep.equivalent = r.equivalent;
       if (!r.canonStatus) continue;
       if (r.canonStatus !== ep.canonStatus && ep.verification === "verified") {
         issues.push({
@@ -306,6 +311,7 @@ export function buildDataset(
       verification: x.verification,
       confidence: x.confidence,
       watchLinks: [],
+      equivalent: null,
     });
   }
 

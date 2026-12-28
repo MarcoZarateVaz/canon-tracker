@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Episode, ProgressMap, ShowDataset, WatchStatus } from "../domain/schema";
 import { DEFAULT_SHOW_ID, loadShow, showIndex } from "../data/catalog";
+import { affectedNumbers, syncEquivalent } from "../logic/sync";
 import { LocalStorageProgressRepository, loadSettings, saveSettings, type Settings } from "../data/progressStore";
 import { applyQuickFilter, QUICK_FILTERS, statusOf, type QuickFilter } from "../logic/filters";
 import { searchEpisodes } from "../logic/search";
@@ -17,6 +18,19 @@ const LAST_SHOW_KEY = "canon-tracker:last-show";
 
 type Route = "inicio" | "episodios";
 const readRoute = (): Route => (window.location.hash === "#/episodios" ? "episodios" : "inicio");
+
+/**
+ * Lleva a la serie equivalente (One Piece) los cambios de progreso de esta (One Pace).
+ * initial=true: recorre todo pero sin bajar estados (no deshace lo marcado a mano allí).
+ */
+function syncTo(episodes: Episode[], before: ProgressMap, after: ProgressMap, initial: boolean) {
+  const target = episodes.find((e) => e.equivalent)?.equivalent?.showId;
+  if (!target) return;
+  const numbers = initial ? undefined : affectedNumbers(episodes, before, after);
+  if (numbers?.length === 0) return;
+  const r = syncEquivalent(episodes, after, repo.load(target), { numbers, onlyUpgrade: initial });
+  if (r) repo.save(r.showId, r.progress);
+}
 
 export default function App() {
   // Se abre One Piece la primera vez; después, la última serie elegida en el selector.
@@ -58,6 +72,8 @@ export default function App() {
         setBrowseId(null);
         const p = repo.load(showId);
         setProgress(p);
+        // Sincronización inicial con la serie equivalente (p. ej. lo ya visto en One Pace -> One Piece).
+        syncTo(ds.episodes, {}, p, true);
         const rec = recommendNext(ds.episodes, p, { skipFiller: false });
         setOpenArcs(new Set(rec.next?.arcId ? [rec.next.arcId] : []));
       })
@@ -72,9 +88,10 @@ export default function App() {
       setProgress((p) => {
         const next = fn(p);
         repo.save(showId, next);
+        if (data) syncTo(data.episodes, p, next, false);
         return next;
       }),
-    [showId],
+    [showId, data],
   );
   const updateSettings = (patch: Partial<Settings>) =>
     setSettings((s) => {

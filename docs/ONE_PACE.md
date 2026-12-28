@@ -101,7 +101,7 @@ En estos tramos One Pace todavía no tiene versión en español. Elige una opci�
 | Long Ring Long Land | el arco entero | 207-212, 215, 217-219 y 225-228 |
 | Water Seven | del 06 al 20 | 237-263 (y 320) |
 | Post-Enies Lobby | 05 y 06 | 323-325 |
-| País de Wa | del 45 al 63 | 985-1036 aprox., 1031-1083 y 1085 |
+| País de Wa | del 45 al 63 | 985-1036 |
 | Egghead | el arco entero | 1086-1132 (lo publicado) |
 
 Notas:
@@ -110,9 +110,11 @@ Notas:
   adelante» y Egghead «del 02 en adelante». Sin embargo, en la lista de episodios
   tampoco aparece versión en español en Wa 45-46 ni en Egghead 01. Esta tabla sigue
   la lista de episodios.
-- País de Wa y Egghead siguen en curso en One Pace. Para País de Wa, el rango del
-  anime viene de los episodios 45 (985-988) y 63 (1034-1036) y del total que la web
-  da para el arco. Comprueba los números en la web.
+- ⚠️ **País de Wa no está completo en One Pace.** Su último episodio publicado es el 63
+  (anime 1034-1036), aunque la web da 1031-1083 y 1085 como rango del arco. **El final de
+  Wano (anime 1037-1085) aún no existe en One Pace**: si al acabar Wa 63 pasas a Egghead,
+  te lo saltas. Míralo en el anime normal (en canon-tracker, One Piece, búsqueda `1037-1085`)
+  o espera a que One Pace lo publique.
 
 ## Enlace a cada episodio
 
@@ -122,29 +124,25 @@ doblaje latino; si no hay, japonés con subtítulos latinos; si no hay español,
 
 ## Después de One Pace
 
-One Pace va por **Egghead**: tiene publicados 23 episodios, hasta el «Ginny» (anime 1131-1132). La web da 1086-1155 como rango del arco, pero aún no ha publicado todo. Lo que falte de Egghead (1133-1155) y lo que venga después tendrás que verlo en el anime normal.
-Elbaph (anime 1156 en adelante) aún no está en One Pace.
-canon-tracker ya lo tiene: en **Inicio** marca como vistos los episodios hasta el
-último que hayas visto en One Pace y continúa desde ahí.
+One Pace va por **Egghead**: tiene publicados 23 episodios, hasta el «Ginny» (anime
+1131-1132). Lo que falte de Egghead (1133-1155) y Elbaph (1156 en adelante) aún no está en
+One Pace: tendrás que verlo en el anime normal.
 
 ## Cómo apuntarlo en canon-tracker
 
-Al terminar un arco en One Pace, ve a **Episodios** y, en el arco equivalente, pulsa
-**Solo canon**. Marca como vistos los episodios canon y mixtos y deja el relleno sin
-marcar, que es justo lo que One Pace se salta. Activa también **Saltar relleno**
-para que la app no te recomiende episodios de relleno.
+Marca los episodios en **One Pace**: la app avanza sola el progreso equivalente en
+**One Piece**. Así, si un día One Pace desaparece, puedes cambiar a One Piece y seguir
+justo donde ibas.
 
-Algunos nombres cambian entre One Pace y canon-tracker:
-
-| One Pace | canon-tracker |
-|---|---|
-| Ciudad Orange | Orange Town |
-| Villa Syrup | Syrup Village |
-| Gaimon | parte de Syrup Village (ep. 18) |
-| Las aventuras de los Piratas de Buggy | Aventura de la banda de Buggy |
-| Reverse Mountain | Isla del Buque de Guerra (54-61, mezclado con relleno) + Reverse Mountain |
-| El diario de la lucha de Koby-Meppo | Koby y Helmeppo |
-| Water Seven | Water 7 |
-| 3D2Y | Post-Guerra |
-| Levely | Levely (Reverie) |
-| País de Wa | País de Wano |
+- Un episodio del anime queda **visto** cuando están vistos todos los de One Pace que lo
+  usan, y **a medias** si solo has visto alguno (pasa con los episodios del anime que One
+  Pace reparte entre dos suyos).
+- Si desmarcas un episodio en One Pace, se desmarca lo equivalente en One Piece.
+- Lo que marques a mano en One Piece no se toca, salvo los episodios que cubra lo que
+  cambies después en One Pace.
+- El relleno que One Pace se salta queda sin marcar en One Piece. La app lo cuenta como
+  «relleno omitido» y no te lo recomienda, porque continúa desde el episodio visto más
+  avanzado.
+- Algunos episodios canon del anime no tienen equivalente en One Pace: 213-214, 216
+  (Long Ring Long Land), 466, 499, 506 y 775. Son escenas propias del anime que One Pace
+  recorta. Quedan sin marcar en One Piece.

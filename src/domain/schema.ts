@@ -115,6 +115,11 @@ export const Episode = z.object({
   verification: Verification,
   confidence: z.enum(["high", "medium", "low"]),
   watchLinks: z.array(WatchLink).default([]),
+  /** Episodios de otra serie que cubre este (p. ej. One Pace -> anime de One Piece), para sincronizar el progreso. */
+  equivalent: z
+    .object({ showId: z.string(), episodes: z.array(z.number().int().positive()) })
+    .nullable()
+    .default(null),
 });
 export type Episode = z.infer<typeof Episode>;
 

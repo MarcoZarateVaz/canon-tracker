@@ -104,6 +104,16 @@ export function parseOnePace(html: string, labels: OnePaceLabels): OnePaceArc[] 
   return arcs;
 }
 
+/** "45 y 48-49", "212, 215, 217–218" -> números; lo que no es número ("Episode of East Blue") se ignora. */
+export function animeNumbers(s: string): number[] {
+  const out = new Set<number>();
+  for (const m of s.matchAll(/(\d+)\s*[-–]\s*(\d+)|(\d+)/g)) {
+    const [a, b] = m[3] ? [Number(m[3]), Number(m[3])] : [Number(m[1]), Number(m[2])];
+    for (let n = a; n <= b; n++) out.add(n);
+  }
+  return [...out].sort((x, y) => x - y);
+}
+
 const sameChapters = (a: string, b: string) => a.replace(/\D+/g, " ").trim() === b.replace(/\D+/g, " ").trim();
 
 export interface OnePaceBuild {
@@ -162,6 +172,7 @@ export function buildOnePaceSource(esHtml: string, enHtml: string, today: string
           : `${coverStory ? "Minihistoria de portada del manga" : "Montaje de One Pace sin relleno, fiel al manga"}. Capítulos: ${chapters.replace(/\s*minihistorias/i, "")}. Episodios del anime: ${anime}.`,
         summary: esEp?.summary ?? "",
         watchLinks: JSON.stringify([...(esEp?.links ?? []), ...enEp.links]),
+        equivalent: animeNumbers(anime).length ? JSON.stringify({ showId: "one-piece", episodes: animeNumbers(anime) }) : "",
       });
     }
     arcs.push({
