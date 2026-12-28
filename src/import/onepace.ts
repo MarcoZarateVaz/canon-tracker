@@ -32,6 +32,8 @@ export interface OnePaceEntry {
   /** "01", "01.5"... */
   number: string;
   slug: string | null;
+  /** Fondo del arco o captura del episodio, enlazada desde onepace.net (no se copia). */
+  image: string | null;
   title: string;
   chapters: string;
   anime: string;
@@ -56,11 +58,18 @@ function textLines(html: string): string[] {
   const s = html
     .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, "")
     .replace(/<a [^>]*href="(\/go\/[^"]+)"[^>]*>/gi, (_, href: string) => `\nLINK ${decode(href)}\n`)
+    .replace(/<img [^>]*\ssrc="(\/_next\/image\?[^"]+)"[^>]*>/gi, (_, src: string) => `\nIMG ${decode(src)}\n`)
     .replace(/<[^>]+>/g, "\n");
   return decode(s)
     .split("\n")
     .map((l) => l.trim())
     .filter(Boolean);
+}
+
+/** Imagen servida por One Pace a 1080 px de ancho (su optimizador devuelve webp ligeros). */
+function imageUrl(src: string): string | null {
+  const inner = new URLSearchParams(src.split("?")[1]).get("url");
+  return inner ? `${BASE}/_next/image?url=${encodeURIComponent(inner)}&w=1080&q=75` : null;
 }
 
 const SLUG_NUM = /-(\d{1,2}(?:\.\d)?)$/; // -01, -01.5 (no "-2025" de slugs con fecha)
@@ -87,8 +96,16 @@ export function parseOnePace(html: string, labels: OnePaceLabels): OnePaceArc[] 
     const anime = block[2] === labels.anime ? block[3]! : "";
     const d = block.indexOf(labels.duration);
     const desc = d >= 0 ? block[d + 2] : undefined;
+    // La imagen de una entrada (fondo del arco o captura del episodio) va justo antes de ella.
+    let image: string | null = null;
+    for (let k = i - 1; k >= 0 && L[k] !== labels.manga; k--)
+      if (L[k]!.startsWith("IMG ")) {
+        image = imageUrl(L[k]!.slice(4));
+        break;
+      }
     const entry = {
       slug,
+      image,
       title: L[i - 1]!,
       chapters: block[1]!,
       anime,
@@ -172,6 +189,7 @@ export function buildOnePaceSource(esHtml: string, enHtml: string, today: string
           : `${coverStory ? "Minihistoria de portada del manga" : "Montaje de One Pace sin relleno, fiel al manga"}. Capítulos: ${chapters.replace(/\s*minihistorias/i, "")}. Episodios del anime: ${anime}.`,
         summary: esEp?.summary ?? "",
         watchLinks: JSON.stringify([...(esEp?.links ?? []), ...enEp.links]),
+        image: esEp?.image ?? enEp.image ?? "",
         equivalent: animeNumbers(anime).length ? JSON.stringify({ showId: "one-piece", episodes: animeNumbers(anime) }) : "",
       });
     }
@@ -182,6 +200,7 @@ export function buildOnePaceSource(esHtml: string, enHtml: string, today: string
       episodes: `${first}-${n}`,
       type: coverStory ? "side_story" : "canon",
       synopsis: esArc.summary,
+      image: esArc.image ?? enArc.image,
       verification: "imported",
       sourceIds: ["onepace"],
       confidence: "high",

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { displayTitle, type Episode, type ProgressMap, type ShowDataset, type WatchStatus } from "../../domain/schema";
 import { REASON_CODE_LABEL } from "../../domain/labels";
 import { statusOf } from "../../logic/filters";
@@ -10,6 +10,7 @@ import { CANON_STYLE, CanonBadge } from "./Badges";
 import { WatchButton } from "./WatchButton";
 import { Equivalence } from "./Equivalence";
 import { epLabel } from "./Dashboard";
+import { arcImage, episodeImage } from "../../logic/images";
 
 /** Icono de medio círculo ("a medias"): el carácter ◐ se ve mal en muchas fuentes. */
 function HalfIcon({ className = "" }: { className?: string }) {
@@ -46,6 +47,7 @@ interface Props {
   onDetails: (e: Episode) => void;
   onToggleSkipFiller: () => void;
   onGoEpisodes: () => void;
+  onOpenArc: (arcId: string) => void;
 }
 
 export function HomeScreen({
@@ -64,6 +66,7 @@ export function HomeScreen({
   onDetails,
   onToggleSkipFiller,
   onGoEpisodes,
+  onOpenArc,
 }: Props) {
   const nav = { skipFiller };
   const prev = current ? neighborEpisode(episodes, current.number!, -1, nav) : null;
@@ -102,6 +105,13 @@ export function HomeScreen({
   const upcoming = current ? upcomingEpisodes(episodes, progress, current.number!, 10, nav) : [];
   const nextCanon = current && !isStory(current) ? neighborEpisode(episodes, current.number!, 1, { skipFiller: true }) : null;
   const gap = current && linked ? coverageGap(current, data.episodes, linked.episodes) : null;
+  const image = current ? episodeImage(current, data, linked) : null;
+  const arcRow = useRef<HTMLUListElement>(null);
+  // La fila de arcos empieza en el arco actual.
+  useEffect(() => {
+    const el = arcRow.current?.querySelector<HTMLElement>("[data-current]");
+    if (el && arcRow.current) arcRow.current.scrollLeft = el.offsetLeft - 16;
+  }, [arc?.id]);
   const hue = hueFor(saga?.id ?? arc?.id ?? data.show.id);
 
   const eyebrow = !current
@@ -121,12 +131,18 @@ export function HomeScreen({
       {/* ---------- "Reproductor" ---------- */}
       <section
         aria-label="Seguimiento rápido"
-        className="relative overflow-hidden rounded-3xl border border-white/10 shadow-2xl"
+        className="relative -mx-4 overflow-hidden border-y border-white/10 shadow-2xl sm:mx-0 sm:rounded-3xl sm:border"
         style={{
           background: `radial-gradient(120% 90% at 15% 0%, hsla(${hue},70%,45%,0.45), transparent 60%), linear-gradient(135deg, hsl(${hue} 45% 13%), #020617 75%)`,
         }}
       >
-        {current && (
+        {image && (
+          <>
+            <img src={image} alt="" className="absolute inset-x-0 top-0 h-[70%] w-full object-cover sm:h-full sm:object-[center_30%]" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/85 to-transparent sm:bg-gradient-to-r sm:from-slate-950 sm:via-slate-950/80 sm:to-slate-950/10" />
+          </>
+        )}
+        {current && !image && (
           <span
             aria-hidden
             className="pointer-events-none absolute -bottom-10 right-2 select-none font-black leading-none text-white/[0.06] sm:right-6"
@@ -145,7 +161,7 @@ export function HomeScreen({
             </p>
           </div>
         ) : (
-          <div className="relative px-5 pb-6 pt-6 sm:px-10 sm:pb-8 sm:pt-8">
+          <div className={`relative px-5 pb-6 sm:px-10 sm:pb-8 sm:pt-8 ${image ? "pt-[38vw]" : "pt-6"}`}>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-[0.18em]">
               <span className="font-semibold text-white/90">{eyebrow}</span>
               <span className="hidden text-white/40 sm:inline">·</span>
@@ -308,6 +324,11 @@ export function HomeScreen({
                   onClick={() => onBrowse(e)}
                   className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-slate-800 bg-slate-900/60 text-left transition hover:border-slate-600 hover:bg-slate-800/60"
                 >
+                  <span className="relative block aspect-video w-full bg-slate-800">
+                    {episodeImage(e, data, linked) && (
+                      <img src={episodeImage(e, data, linked)!} alt="" loading="lazy" className="h-full w-full object-cover" />
+                    )}
+                  </span>
                   <span className={`h-1 w-full ${CANON_STYLE[e.canonStatus].bar}`} />
                   <span className="flex flex-1 flex-col gap-2 p-3">
                     <span className="flex items-center justify-between">
@@ -322,6 +343,42 @@ export function HomeScreen({
           </ul>
         </section>
       )}
+
+      {/* ---------- Arcos (carátulas) ---------- */}
+      <section aria-label="Arcos">
+        <h2 className="mb-3 text-lg font-semibold">Arcos</h2>
+        <ul ref={arcRow} className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
+          {data.arcs.map((a) => {
+            const eps = episodes.filter((e) => e.arcId === a.id);
+            if (!eps.length) return null;
+            const seen = eps.filter((e) => statusOf(progress, e.id) === "watched").length;
+            const img = arcImage(a, data, linked);
+            const isCurrent = a.id === arc?.id;
+            return (
+              <li key={a.id} data-current={isCurrent || undefined} className="w-64 shrink-0 snap-start">
+                <button
+                  onClick={() => onOpenArc(a.id)}
+                  className={`relative block aspect-video w-full overflow-hidden rounded-xl bg-slate-800 text-left ring-inset transition hover:brightness-110 ${isCurrent ? "ring-2 ring-white" : "ring-1 ring-white/10"}`}
+                  style={img ? undefined : { background: `linear-gradient(135deg, hsl(${hueFor(a.id)} 50% 25%), #020617)` }}
+                >
+                  {img && <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                  <span className="absolute inset-x-3 bottom-2.5">
+                    <span className="block truncate text-base font-bold text-white drop-shadow">{a.title}</span>
+                    <span className="mt-0.5 block text-[11px] text-white/70">
+                      {seen === eps.length ? "✓ Completado" : `${seen}/${eps.length} vistos`}
+                      {isCurrent ? " · viendo ahora" : ""}
+                    </span>
+                    <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-white/20">
+                      <span className="block h-full bg-emerald-400" style={{ width: `${(seen / eps.length) * 100}%` }} />
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       {/* ---------- Progreso compacto ---------- */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">

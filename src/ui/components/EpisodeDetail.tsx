@@ -20,6 +20,7 @@ export function EpisodeDetail({
   onToggleSpoilers,
   onStatus,
   onClose,
+  image,
 }: {
   ep: Episode;
   linked: ShowDataset | null;
@@ -32,6 +33,7 @@ export function EpisodeDetail({
   onToggleSpoilers: () => void;
   onStatus: (s: WatchStatus) => void;
   onClose: () => void;
+  image: string | null;
 }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -51,6 +53,12 @@ export function EpisodeDetail({
         onClick={(e) => e.stopPropagation()}
         className="h-full w-full max-w-lg overflow-y-auto border-l border-slate-800 bg-slate-950 p-6 shadow-2xl"
       >
+        {image && (
+          <div className="relative -mx-6 -mt-6 mb-4 aspect-video">
+            <img src={image} alt="" className="h-full w-full object-cover" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent" />
+          </div>
+        )}
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="text-sm text-slate-400">

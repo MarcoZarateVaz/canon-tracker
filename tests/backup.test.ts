@@ -41,3 +41,18 @@ describe("copia de seguridad", () => {
     expect(() => importBackup('{"hola":1}', memory())).toThrow(/No es una copia/);
   });
 });
+
+import { backupDue } from "../src/ui/components/Backup";
+describe("copia obligatoria de los miércoles", () => {
+  const at = (s: string) => new Date(s); // hora local
+  it("se pide desde el miércoles hasta que se hace", () => {
+    expect(backupDue(null, at("2026-12-30T09:00"), true)).toBe(true); // miércoles, nunca hecha
+    expect(backupDue(at("2026-12-29T22:00").toISOString(), at("2026-12-30T09:00"), true)).toBe(true); // hecha el martes
+    expect(backupDue(at("2026-12-30T08:00").toISOString(), at("2026-12-30T09:00"), true)).toBe(false); // hecha hoy
+    expect(backupDue(at("2026-12-23T10:00").toISOString(), at("2027-01-02T09:00"), true)).toBe(true); // se saltó el miércoles
+    expect(backupDue(at("2026-12-30T10:00").toISOString(), at("2027-01-05T09:00"), true)).toBe(false); // martes siguiente: aún no
+  });
+  it("no se pide sin progreso", () => {
+    expect(backupDue(null, at("2026-12-30T09:00"), false)).toBe(false);
+  });
+});

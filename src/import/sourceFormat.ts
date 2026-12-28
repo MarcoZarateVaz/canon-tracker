@@ -40,6 +40,7 @@ export const SourceFile = z.object({
       openEnded: z.boolean().default(false),
       type: ArcType,
       synopsis: z.string().nullable().default(null),
+      image: z.string().url().nullable().default(null),
       verification: Verification,
       sourceIds: z.array(z.string()).default([]),
       confidence: Confidence.default("medium"),

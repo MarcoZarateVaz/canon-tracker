@@ -4,6 +4,54 @@ import { exportBackup, importBackup } from "../../data/progressStore";
 const LAST_EXPORT_KEY = "canon-tracker:last-export";
 const daysSince = (iso: string) => Math.floor((Date.now() - Date.parse(iso)) / 86_400_000);
 
+/** Descarga la copia y apunta la fecha. Devuelve esa fecha (ISO). */
+function downloadBackup(): string {
+  const now = new Date();
+  const url = URL.createObjectURL(new Blob([exportBackup(localStorage, now)], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `canon-tracker-${now.toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  localStorage.setItem(LAST_EXPORT_KEY, now.toISOString());
+  return now.toISOString();
+}
+
+/** Copia obligatoria cada miércoles: se pide desde el miércoles (hora local) hasta que se haga. */
+export function backupDue(lastExport: string | null, now: Date, hasProgress: boolean): boolean {
+  if (!hasProgress) return false;
+  const wed = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 4) % 7)); // último miércoles 00:00
+  return !lastExport || new Date(lastExport) < wed;
+}
+
+/** Pantalla que bloquea la app hasta exportar la copia semanal. */
+export function BackupGate() {
+  const hasProgress = Object.keys(localStorage).some((k) => k.startsWith("canon-tracker:progress:") && !k.endsWith(":backup") && localStorage.getItem(k) !== "{}");
+  const [due, setDue] = useState(() => backupDue(localStorage.getItem(LAST_EXPORT_KEY), new Date(), hasProgress));
+  if (!due) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-6 backdrop-blur" role="alertdialog" aria-modal="true" aria-labelledby="gate-title">
+      <div className="max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-6 text-center shadow-2xl">
+        <div className="text-4xl">💾</div>
+        <h2 id="gate-title" className="mt-3 text-xl font-semibold">Miércoles de copia de seguridad</h2>
+        <p className="mt-2 text-sm text-slate-300">
+          Descarga la copia de tu progreso para seguir. Guárdala fuera del móvil (Drive, correo…): si pierdes el móvil o se borran los datos del navegador, la recuperas con «Importar».
+        </p>
+        <button
+          autoFocus
+          onClick={() => {
+            downloadBackup();
+            setDue(false);
+          }}
+          className="mt-5 w-full rounded-full bg-white px-5 py-3 font-semibold text-slate-950 hover:bg-slate-200"
+        >
+          Descargar copia y continuar
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /** Exportar/importar el progreso de todas las series: hoy solo vive en este navegador. */
 export function Backup({ onImported }: { onImported: () => void }) {
   const file = useRef<HTMLInputElement>(null);
@@ -11,15 +59,7 @@ export function Backup({ onImported }: { onImported: () => void }) {
   const [msg, setMsg] = useState<string | null>(null);
 
   const doExport = () => {
-    const now = new Date();
-    const url = URL.createObjectURL(new Blob([exportBackup(localStorage, now)], { type: "application/json" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `canon-tracker-${now.toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    localStorage.setItem(LAST_EXPORT_KEY, now.toISOString());
-    setLastExport(now.toISOString());
+    setLastExport(downloadBackup());
     setMsg("Copia descargada. Guárdala fuera del móvil (Drive, correo…).");
   };
 
@@ -40,6 +80,7 @@ export function Backup({ onImported }: { onImported: () => void }) {
         <div>
           <h2 className="font-semibold">Copia de seguridad</h2>
           <p className={`text-xs ${old ? "text-amber-300" : "text-slate-500"}`}>
+            Obligatoria cada miércoles.{" "}
             {lastExport
               ? `Última copia: ${daysSince(lastExport) === 0 ? "hoy" : `hace ${daysSince(lastExport)} días`}.`
               : "Nunca has hecho una copia."}{" "}

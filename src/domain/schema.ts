@@ -84,6 +84,7 @@ export const Arc = z.object({
   type: ArcType,
   synopsis: z.string().nullable(), // sin spoilers
   verification: Verification,
+  image: z.string().url().nullable().default(null), // fondo del arco (enlazado, p. ej. de onepace.net)
 });
 export type Arc = z.infer<typeof Arc>;
 
@@ -115,6 +116,7 @@ export const Episode = z.object({
   verification: Verification,
   confidence: z.enum(["high", "medium", "low"]),
   watchLinks: z.array(WatchLink).default([]),
+  image: z.string().url().nullable().default(null), // captura del episodio (enlazada, p. ej. de onepace.net)
   /** Episodios de otra serie que cubre este (p. ej. One Pace -> anime de One Piece), para sincronizar el progreso. */
   equivalent: z
     .object({ showId: z.string(), episodes: z.array(z.number().int().positive()) })

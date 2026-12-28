@@ -32,7 +32,7 @@ export function ArcSection({
   const filler = allArcEpisodes.filter((e) => e.canonStatus === "filler").length;
 
   return (
-    <section className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/40">
+    <section id={`arc-${arc.id}`} className="scroll-mt-4 overflow-hidden rounded-xl border border-slate-800 bg-slate-900/40">
       <header className="flex flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:gap-3">
         <button onClick={onToggleOpen} className="flex min-w-0 flex-1 items-start gap-3 text-left" aria-expanded={open}>
           <span className={`mt-3 text-xs text-slate-500 transition ${open ? "rotate-90" : ""}`}>▶</span>

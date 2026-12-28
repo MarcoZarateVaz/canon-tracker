@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Episode, ProgressMap, ShowDataset, WatchStatus } from "../domain/schema";
 import { DEFAULT_SHOW_ID, loadShow, showIndex } from "../data/catalog";
 import { LocalStorageProgressRepository, loadSettings, saveSettings, type Settings } from "../data/progressStore";
@@ -11,7 +11,8 @@ import { EpisodeDetail } from "./components/EpisodeDetail";
 import { CanonBadge } from "./components/Badges";
 import { PwaStatus } from "./components/PwaStatus";
 import { HomeScreen } from "./components/HomeScreen";
-import { Backup } from "./components/Backup";
+import { Backup, BackupGate } from "./components/Backup";
+import { episodeImage } from "../logic/images";
 import { News } from "./components/News";
 import { newsSince, snapshotOf, type Snapshot } from "../logic/news";
 
@@ -36,6 +37,7 @@ export default function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const [filter, setFilter] = useState<QuickFilter>("all");
   const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
   const [openArcs, setOpenArcs] = useState<Set<string>>(new Set());
   const [selected, setSelected] = useState<Episode | null>(null);
   const [showNotes, setShowNotes] = useState(false);
@@ -156,7 +158,7 @@ export default function App() {
               ))}
             </select>
           </div>
-          <nav className="flex rounded-full bg-slate-900 p-1 ring-1 ring-inset ring-slate-800" aria-label="Pantallas">
+          <nav className="hidden rounded-full bg-slate-900 p-1 ring-1 ring-inset ring-slate-800 sm:flex" aria-label="Pantallas">
             {(
               [
                 ["inicio", "Inicio"],
@@ -180,6 +182,7 @@ export default function App() {
         {route === "episodios" && (
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <input
+            ref={searchRef}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -243,6 +246,11 @@ export default function App() {
               onDetails={openEpisode}
               onToggleSkipFiller={() => updateSettings({ skipFiller: !settings.skipFiller })}
               onGoEpisodes={() => go("episodios")}
+              onOpenArc={(id) => {
+                setOpenArcs(new Set([id]));
+                go("episodios");
+                setTimeout(() => document.getElementById(`arc-${id}`)?.scrollIntoView({ behavior: "smooth" }), 50);
+              }}
             />
             <Backup onImported={() => setProgress(repo.load(showId))} />
             </>
@@ -353,6 +361,34 @@ export default function App() {
         </main>
       )}
 
+      {/* Barra inferior en el móvil, como en las apps de streaming */}
+      <nav
+        aria-label="Pantallas"
+        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-white/10 bg-slate-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden"
+      >
+        {(
+          [
+            ["inicio", "⌂", "Inicio"],
+            ["episodios", "☰", "Episodios"],
+            ["buscar", "⌕", "Buscar"],
+          ] as const
+        ).map(([r, icon, label]) => (
+          <button
+            key={r}
+            onClick={() => {
+              go(r === "buscar" ? "episodios" : r);
+              if (r === "buscar") setTimeout(() => searchRef.current?.focus(), 50);
+            }}
+            aria-current={route === r ? "page" : undefined}
+            className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] ${route === r ? "text-white" : "text-slate-500"}`}
+          >
+            <span aria-hidden className="text-xl leading-none">{icon}</span>
+            {label}
+          </button>
+        ))}
+      </nav>
+      <BackupGate />
+
       {selected && data && (
         <EpisodeDetail
           ep={selected}
@@ -366,6 +402,7 @@ export default function App() {
           onToggleSpoilers={() => updateSettings({ spoilerFree: !settings.spoilerFree })}
           onStatus={(s: WatchStatus) => updateProgress((p) => setEpisodeStatus(p, selected.id, s))}
           onClose={() => setSelected(null)}
+          image={episodeImage(selected, data, linked)}
         />
       )}
     </div>

@@ -40,6 +40,18 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: "index.html",
         cleanupOutdatedCaches: true,
+        // Imágenes de onepace.net: se guardan al verlas para que la app siga bonita sin conexión.
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/onepace\.net\/_next\/image/,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "onepace-images",
+              expiration: { maxEntries: 600, maxAgeSeconds: 60 * 24 * 3600 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
       devOptions: { enabled: false },
     }),
