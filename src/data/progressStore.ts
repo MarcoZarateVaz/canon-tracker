@@ -75,3 +75,44 @@ export function loadSettings(): Settings {
 export function saveSettings(s: Settings) {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
 }
+
+/** Copia de seguridad: todo el progreso (todas las series) y los ajustes, en un JSON. */
+const BACKUP_FORMAT = "canon-tracker-backup";
+const PROGRESS_PREFIX = "canon-tracker:progress:";
+
+export function exportBackup(storage: Pick<Storage, "getItem" | "key" | "length"> = localStorage, now = new Date()): string {
+  const repo = new LocalStorageProgressRepository(storage as Storage);
+  const progress: Record<string, ProgressMap> = {};
+  for (let i = 0; i < storage.length; i++) {
+    const k = storage.key(i);
+    if (!k?.startsWith(PROGRESS_PREFIX) || k.endsWith(":backup")) continue;
+    const showId = k.slice(PROGRESS_PREFIX.length);
+    progress[showId] = repo.load(showId);
+  }
+  return JSON.stringify({ format: BACKUP_FORMAT, version: 1, exportedAt: now.toISOString(), progress }, null, 1);
+}
+
+/**
+ * Restaura una copia sin perder nada: se mezcla con el progreso actual y, si un episodio está
+ * en los dos, gana la marca más reciente. Devuelve cuántos episodios se han añadido o cambiado.
+ */
+export function importBackup(json: string, storage: Pick<Storage, "getItem" | "setItem"> = localStorage): number {
+  const data = JSON.parse(json);
+  if (data?.format !== BACKUP_FORMAT || typeof data.progress !== "object") throw new Error("No es una copia de seguridad de Canon Tracker.");
+  const repo = new LocalStorageProgressRepository(storage);
+  let changed = 0;
+  for (const [showId, raw] of Object.entries(data.progress as Record<string, unknown>)) {
+    if (!/^[a-z0-9-]+$/.test(showId) || !raw || typeof raw !== "object") continue;
+    const current = repo.load(showId);
+    for (const v of Object.values(raw)) {
+      const e = ProgressEntry.safeParse(v);
+      if (!e.success) continue;
+      const have = current[e.data.episodeId];
+      if (have && have.updatedAt >= e.data.updatedAt) continue;
+      current[e.data.episodeId] = e.data;
+      changed++;
+    }
+    repo.save(showId, current);
+  }
+  return changed;
+}

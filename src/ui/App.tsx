@@ -11,6 +11,9 @@ import { EpisodeDetail } from "./components/EpisodeDetail";
 import { CanonBadge } from "./components/Badges";
 import { PwaStatus } from "./components/PwaStatus";
 import { HomeScreen } from "./components/HomeScreen";
+import { Backup } from "./components/Backup";
+import { News } from "./components/News";
+import { newsSince, snapshotOf, type Snapshot } from "../logic/news";
 
 const repo = new LocalStorageProgressRepository();
 const LAST_SHOW_KEY = "canon-tracker:last-show";
@@ -27,6 +30,7 @@ export default function App() {
   const [data, setData] = useState<ShowDataset | null>(null);
   /** Serie equivalente (One Pace <-> One Piece), para el aviso «Equivale a…». */
   const [linked, setLinked] = useState<ShowDataset | null>(null);
+  const [news, setNews] = useState<{ added: Episode[]; nowSpanish: Episode[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<ProgressMap>({});
   const [settings, setSettings] = useState<Settings>(loadSettings);
@@ -64,6 +68,12 @@ export default function App() {
         setBrowseId(null);
         const p = repo.load(showId);
         setProgress(p);
+        // Novedades: se compara con lo que había en la última visita y se guarda lo de ahora.
+        const eps = trackable(ds.episodes);
+        const seenKey = `canon-tracker:seen:${showId}`;
+        const seen = localStorage.getItem(seenKey);
+        setNews(seen ? newsSince(JSON.parse(seen) as Snapshot, eps) : null);
+        localStorage.setItem(seenKey, JSON.stringify(snapshotOf(eps)));
         const rec = recommendNext(ds.episodes, p, { skipFiller: false });
         setOpenArcs(new Set(rec.next?.arcId ? [rec.next.arcId] : []));
       })
@@ -215,6 +225,8 @@ export default function App() {
       {data && (
         <main className="mt-6 space-y-6">
           {route === "inicio" && episodes.length > 0 && (
+            <>
+            {news && <News {...news} onClose={() => setNews(null)} />}
             <HomeScreen
               data={data}
               linked={linked}
@@ -232,6 +244,8 @@ export default function App() {
               onToggleSkipFiller={() => updateSettings({ skipFiller: !settings.skipFiller })}
               onGoEpisodes={() => go("episodios")}
             />
+            <Backup onImported={() => setProgress(repo.load(showId))} />
+            </>
           )}
           {route === "episodios" && data.show.dataset.status !== "complete" && (
             <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm text-amber-100">

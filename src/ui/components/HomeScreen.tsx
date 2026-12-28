@@ -4,6 +4,8 @@ import { REASON_CODE_LABEL } from "../../domain/labels";
 import { statusOf } from "../../logic/filters";
 import { isStory, type ProgressStats, type Recommendation } from "../../logic/progress";
 import { neighborEpisode, positionInArc, upcomingEpisodes } from "../../logic/navigation";
+import { coverageGap } from "../../logic/equivalence";
+import { compactRanges } from "../../import/ranges";
 import { CANON_STYLE, CanonBadge } from "./Badges";
 import { WatchButton } from "./WatchButton";
 import { Equivalence } from "./Equivalence";
@@ -99,6 +101,7 @@ export function HomeScreen({
   const arcWatched = arcEps.filter((e) => statusOf(progress, e.id) === "watched").length;
   const upcoming = current ? upcomingEpisodes(episodes, progress, current.number!, 10, nav) : [];
   const nextCanon = current && !isStory(current) ? neighborEpisode(episodes, current.number!, 1, { skipFiller: true }) : null;
+  const gap = current && linked ? coverageGap(current, data.episodes, linked.episodes) : null;
   const hue = hueFor(saga?.id ?? arc?.id ?? data.show.id);
 
   const eyebrow = !current
@@ -178,6 +181,14 @@ export function HomeScreen({
             </div>
             <p className="mt-2 max-w-2xl text-sm text-white/70">{current.canonReason}</p>
             <Equivalence ep={current} linked={linked} className="mt-2 max-w-2xl font-medium text-white/85" />
+            {gap && (
+              <div className="mt-4 max-w-2xl rounded-xl bg-amber-500/15 px-4 py-2.5 text-sm text-amber-100 ring-1 ring-inset ring-amber-400/30">
+                ⚠{" "}
+                {gap.untilEnd
+                  ? `${data.show.title} no tiene más episodios después de este. La historia sigue en ${linked!.show.title} desde el episodio ${gap.missing[0]}.`
+                  : `Después de este episodio, ${data.show.title} salta los episodios ${compactRanges(gap.missing)} de ${linked!.show.title} (no están en ${data.show.title}). Míralos en ${linked!.show.title} antes de seguir.`}
+              </div>
+            )}
 
             {/* Aviso de relleno */}
             {!isStory(current) && (
@@ -263,10 +274,17 @@ export function HomeScreen({
 
             {/* Pie: posición en el arco y ajuste de relleno */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-white/60">
-              <span>
-                {arc?.title}
-                {pos ? ` · episodio ${pos.index} de ${pos.total}` : ""} · {arcWatched}/{arcEps.length} vistos del arco
-              </span>
+              <div className="min-w-0 flex-1">
+                <span>
+                  {arc?.title}
+                  {pos ? ` · episodio ${pos.index} de ${pos.total}` : ""} · {arcWatched}/{arcEps.length} vistos del arco
+                </span>
+                {arcEps.length > 0 && (
+                  <div className="mt-2 h-1.5 max-w-md overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Avance del arco" aria-valuenow={arcWatched} aria-valuemax={arcEps.length}>
+                    <div className="h-full rounded-full bg-emerald-400" style={{ width: `${(arcWatched / arcEps.length) * 100}%` }} />
+                  </div>
+                )}
+              </div>
               <label className="flex cursor-pointer items-center gap-2 text-white/80">
                 <input type="checkbox" checked={skipFiller} onChange={onToggleSkipFiller} className="accent-sky-400" />
                 Saltar relleno
@@ -293,7 +311,7 @@ export function HomeScreen({
                   <span className={`h-1 w-full ${CANON_STYLE[e.canonStatus].bar}`} />
                   <span className="flex flex-1 flex-col gap-2 p-3">
                     <span className="flex items-center justify-between">
-                      <span className="font-mono text-sm text-slate-400">#{e.number}</span>
+                      <span className="truncate font-mono text-sm text-slate-400">{e.code ?? `#${e.number}`}</span>
                       <CanonBadge status={e.canonStatus} />
                     </span>
                     <span className="line-clamp-2 text-sm text-slate-200">{displayTitle(e) ?? "Título pendiente"}</span>
