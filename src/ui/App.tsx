@@ -20,6 +20,7 @@ const repo = new LocalStorageProgressRepository();
 const LAST_SHOW_KEY = "canon-tracker:last-show";
 
 type Route = "inicio" | "episodios";
+const seenKey = (showId: string) => `canon-tracker:seen:${showId}`;
 const readRoute = (): Route => (window.location.hash === "#/episodios" ? "episodios" : "inicio");
 
 export default function App() {
@@ -70,12 +71,16 @@ export default function App() {
         setBrowseId(null);
         const p = repo.load(showId);
         setProgress(p);
-        // Novedades: se compara con lo que había en la última visita y se guarda lo de ahora.
+        // Novedades: se compara con la última visita. Si hay algo, la visita se apunta al cerrar el
+        // aviso (así no se pierde si se abre la app en «Episodios», donde el aviso no sale).
         const eps = trackable(ds.episodes);
-        const seenKey = `canon-tracker:seen:${showId}`;
-        const seen = localStorage.getItem(seenKey);
-        setNews(seen ? newsSince(JSON.parse(seen) as Snapshot, eps) : null);
-        localStorage.setItem(seenKey, JSON.stringify(snapshotOf(eps)));
+        const seen = localStorage.getItem(seenKey(showId));
+        const n = seen ? newsSince(JSON.parse(seen) as Snapshot, eps) : null;
+        if (n && (n.added.length || n.nowSpanish.length)) setNews(n);
+        else {
+          setNews(null);
+          localStorage.setItem(seenKey(showId), JSON.stringify(snapshotOf(eps)));
+        }
         const rec = recommendNext(ds.episodes, p, { skipFiller: false });
         setOpenArcs(new Set(rec.next?.arcId ? [rec.next.arcId] : []));
       })
@@ -229,7 +234,15 @@ export default function App() {
         <main key={`${route}:${showId}`} className="ec-page mt-6 space-y-6">
           {route === "inicio" && episodes.length > 0 && (
             <>
-            {news && <News {...news} onClose={() => setNews(null)} />}
+            {news && (
+              <News
+                {...news}
+                onClose={() => {
+                  localStorage.setItem(seenKey(showId), JSON.stringify(snapshotOf(episodes)));
+                  setNews(null);
+                }}
+              />
+            )}
             <HomeScreen
               data={data}
               linked={linked}

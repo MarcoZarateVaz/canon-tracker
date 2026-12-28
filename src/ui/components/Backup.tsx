@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { exportBackup, importBackup } from "../../data/progressStore";
 
 const LAST_EXPORT_KEY = "canon-tracker:last-export";
@@ -12,7 +12,8 @@ function downloadBackup(): string {
   a.href = url;
   a.download = `canon-tracker-${now.toISOString().slice(0, 10)}.json`;
   a.click();
-  URL.revokeObjectURL(url);
+  // Safari cancela la descarga si el enlace se revoca en el acto.
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
   localStorage.setItem(LAST_EXPORT_KEY, now.toISOString());
   return now.toISOString();
 }
@@ -25,9 +26,21 @@ export function backupDue(lastExport: string | null, now: Date, hasProgress: boo
 }
 
 /** Pantalla que bloquea la app hasta exportar la copia semanal. */
+const isDue = () =>
+  backupDue(
+    localStorage.getItem(LAST_EXPORT_KEY),
+    new Date(),
+    Object.keys(localStorage).some((k) => k.startsWith("canon-tracker:progress:") && !k.endsWith(":backup") && localStorage.getItem(k) !== "{}"),
+  );
+
 export function BackupGate() {
-  const hasProgress = Object.keys(localStorage).some((k) => k.startsWith("canon-tracker:progress:") && !k.endsWith(":backup") && localStorage.getItem(k) !== "{}");
-  const [due, setDue] = useState(() => backupDue(localStorage.getItem(LAST_EXPORT_KEY), new Date(), hasProgress));
+  const [due, setDue] = useState(isDue);
+  // Android deja la app abierta en segundo plano: se vuelve a mirar cada vez que pasa a primer plano.
+  useEffect(() => {
+    const check = () => document.visibilityState === "visible" && setDue(isDue());
+    document.addEventListener("visibilitychange", check);
+    return () => document.removeEventListener("visibilitychange", check);
+  }, []);
   if (!due) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-6 backdrop-blur" role="alertdialog" aria-modal="true" aria-labelledby="gate-title">

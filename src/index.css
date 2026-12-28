@@ -85,6 +85,7 @@ body { font-feature-settings: "tnum" 1; }
 .ec-tool:active:not(:disabled) > svg { transform: translate(var(--ec-nudge, 0), var(--ec-lift, 1px)) scale(0.92); transition: transform 90ms var(--ease-out-expo); }
 .ec-tool[aria-pressed="true"] { color: var(--ec-active); }
 .ec-tool[aria-pressed="true"] > svg { transform: rotate(180deg); }
+.ec-tool[aria-pressed="true"]:active:not(:disabled) > svg { transform: rotate(180deg) scale(0.92); }
 
 /* --- Transiciones de episodio y de pantalla --- */
 .ec-swap { animation: ec-swap-in var(--duration-slow) var(--ease-out-expo) both; }

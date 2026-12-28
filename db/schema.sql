@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS arcs (
   type           TEXT NOT NULL CHECK (type IN ('canon','filler','side_story')),
   synopsis       TEXT,
   verification   TEXT NOT NULL,
+  image          TEXT,
   CHECK (end_episode >= start_episode)
 );
 
@@ -56,6 +57,9 @@ CREATE TABLE IF NOT EXISTS episodes (
   source_ids         TEXT NOT NULL,      -- JSON array de canon_sources.id
   verification       TEXT NOT NULL,
   confidence         TEXT NOT NULL,
+  watch_links        TEXT NOT NULL,      -- JSON array {lang,type,res,url}
+  equivalent         TEXT,               -- JSON {showId, episodes[]} o NULL
+  image              TEXT,
   UNIQUE (show_id, kind, number)
 );
 CREATE INDEX IF NOT EXISTS idx_episodes_show_status ON episodes(show_id, canon_status);

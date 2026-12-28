@@ -10,9 +10,10 @@ const meta = (L: OnePaceLabels, ch: string, anime: string, desc: string) =>
   `<dt>${L.manga}</dt><dd>${ch}</dd><dt>${L.anime}</dt><dd>${anime}</dd><dt>${L.duration}</dt><dd>20 min</dd><p>${desc}</p>`;
 const desc = "Una descripción suficientemente larga para contar como resumen del episodio.";
 
+const img = (name: string) => `<img alt="" src="/_next/image?url=%2F_next%2Fstatic%2Fmedia%2F${name}.jpg&amp;w=3840&amp;q=75"/>`;
 const es = `<script>var x="<a href='/go/no'>"</script>
-<h2>Romance Dawn</h2>${meta(ES_LABELS, "1-7", "1-3", desc)}${link("romance-dawn", "es-419", "sub", 1080)}
-<h3>01</h3><span>:</span><h3>El amanecer</h3>${meta(ES_LABELS, "1", "1", desc)}
+${img("arc")}<h2>Romance Dawn</h2>${meta(ES_LABELS, "1-7", "1-3", desc)}${link("romance-dawn", "es-419", "sub", 1080)}
+${img("still-01")}<h3>01</h3><span>:</span><h3>El amanecer</h3>${meta(ES_LABELS, "1", "1", desc)}
 ${link("romance-dawn-01", "es-419", "sub", 720)}${link("romance-dawn-01", "es-419", "sub", 1080)}${link("romance-dawn-01", "es-419", "dub", 720)}${link("romance-dawn-01", "es-419", "dub", 720, "&amp;cut=extended")}
 <h3>Daddy el Padre</h3>${meta(ES_LABELS, "Novela", "48 y 50", desc)}${link("romance-dawn-01.5", "es-419", "sub", 1080)}
 <h3>02</h3><span>:</span><h3>Untranslated Title</h3>${meta(ES_LABELS, "2-3", "2", desc)}
@@ -37,6 +38,10 @@ describe("parseOnePace", () => {
     expect(ep1.links.map((l) => `${l.type}${l.res}`)).toEqual(["sub720", "sub1080", "dub720"]);
     expect(ep1.links[0]!.url).toBe("https://onepace.net/go/romance-dawn-01?lang=es-419&type=sub&res=720");
     expect(arcs[0]!.episodes[2]!.links).toEqual([]);
+    // Imágenes: la que va justo antes de cada entrada, servida a 1080 px; sin imagen, null.
+    expect(arcs[0]!.image).toBe("https://onepace.net/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Farc.jpg&w=1080&q=75");
+    expect(ep1.image).toBe("https://onepace.net/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fstill-01.jpg&w=1080&q=75");
+    expect(arcs[0]!.episodes[1]!.image).toBeNull();
   });
 });
 
