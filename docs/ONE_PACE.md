@@ -3,6 +3,11 @@
 > Datos sacados de https://onepace.net/es-419/watch el **28-12-2026**. One Pace va
 > publicando episodios nuevos y traducciones, así que revisa la web si algo no cuadra.
 
+> **En la app:** elige **One Pace** en el selector de serie (arriba a la izquierda). Cada
+> episodio tiene un botón **Ver episodio ↗** que abre el vídeo en la mejor calidad: doblaje
+> latino si existe; si no, japonés con subtítulos latinos; si no hay español, la versión en
+> inglés (marcada «sin español»). La lista se actualiza sola cada semana.
+
 ## Qué es One Pace
 
 One Pace es un proyecto hecho por fans que vuelve a montar el anime de One Piece

@@ -53,6 +53,8 @@ npm run update && npm test && git add -A && git commit -m "Actualizar episodios"
 
 Guía completa (arcos nuevos, opciones, errores): [`docs/ACTUALIZAR.md`](docs/ACTUALIZAR.md).
 
+**One Pace** (montaje de fans sin relleno) es otra serie de la app, generada desde https://onepace.net con `npm run update:onepace` (también cada lunes). Cada episodio guarda sus enlaces de Pixeldrain y el botón **Ver episodio** elige doblaje latino → japonés con subtítulos latinos → inglés, en la mayor resolución. Guía: [`docs/ONE_PACE.md`](docs/ONE_PACE.md).
+
 Importación manual de un CSV propio (columnas `number,title,titleEn,airDate,canonStatus,canonReasonCode,canonReason,mangaChapters,summary`):
 
 ```bash

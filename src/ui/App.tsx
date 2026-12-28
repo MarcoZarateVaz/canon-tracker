@@ -13,13 +13,17 @@ import { PwaStatus } from "./components/PwaStatus";
 import { HomeScreen } from "./components/HomeScreen";
 
 const repo = new LocalStorageProgressRepository();
+const LAST_SHOW_KEY = "canon-tracker:last-show";
 
 type Route = "inicio" | "episodios";
 const readRoute = (): Route => (window.location.hash === "#/episodios" ? "episodios" : "inicio");
 
 export default function App() {
-  // Siempre se abre One Piece; el usuario puede cambiar de serie desde el selector.
-  const [showId, setShowId] = useState(DEFAULT_SHOW_ID);
+  // Se abre One Piece la primera vez; después, la última serie elegida en el selector.
+  const [showId, setShowId] = useState(() => {
+    const last = localStorage.getItem(LAST_SHOW_KEY);
+    return showIndex.some((s) => s.id === last) ? last! : DEFAULT_SHOW_ID;
+  });
   const [data, setData] = useState<ShowDataset | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<ProgressMap>({});
@@ -121,7 +125,10 @@ export default function App() {
             <div className="text-[11px] uppercase tracking-[0.2em] text-slate-500">Canon Tracker</div>
             <select
               value={showId}
-              onChange={(e) => setShowId(e.target.value)}
+              onChange={(e) => {
+                localStorage.setItem(LAST_SHOW_KEY, e.target.value);
+                setShowId(e.target.value);
+              }}
               className="-ml-1 rounded bg-transparent text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500"
               aria-label="Serie"
             >

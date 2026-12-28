@@ -5,6 +5,7 @@ import { statusOf } from "../../logic/filters";
 import { isStory, type ProgressStats, type Recommendation } from "../../logic/progress";
 import { neighborEpisode, positionInArc, upcomingEpisodes } from "../../logic/navigation";
 import { CANON_STYLE, CanonBadge } from "./Badges";
+import { WatchButton } from "./WatchButton";
 
 /** Icono de medio círculo ("a medias"): el carácter ◐ se ve mal en muchas fuentes. */
 function HalfIcon({ className = "" }: { className?: string }) {
@@ -188,6 +189,8 @@ export function HomeScreen({
                 Saltando {rec.fillerRun} episodio{rec.fillerRun === 1 ? "" : "s"} de relleno (desde el {rec.next.number}).
               </p>
             )}
+
+            <WatchButton episode={current} className="mt-6" />
 
             {/* Controles tipo reproductor */}
             <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">

@@ -87,6 +87,15 @@ export const Arc = z.object({
 });
 export type Arc = z.infer<typeof Arc>;
 
+/** Enlace para ver un episodio (p. ej. One Pace → Pixeldrain). */
+export const WatchLink = z.object({
+  lang: z.string(), // BCP 47: "es-419", "en"...
+  type: z.enum(["sub", "dub"]), // sub = audio original con subtítulos; dub = doblaje
+  res: z.number().int().positive(), // altura en píxeles: 480, 720, 1080
+  url: z.string().url(),
+});
+export type WatchLink = z.infer<typeof WatchLink>;
+
 export const Episode = z.object({
   id: z.string(), // `${showId}:${number}` o `${showId}:special:${code}`
   showId: z.string(),
@@ -105,6 +114,7 @@ export const Episode = z.object({
   sourceIds: z.array(z.string()),
   verification: Verification,
   confidence: z.enum(["high", "medium", "low"]),
+  watchLinks: z.array(WatchLink).default([]),
 });
 export type Episode = z.infer<typeof Episode>;
 

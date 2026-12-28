@@ -1,3 +1,4 @@
+import { WatchButton } from "./WatchButton";
 import { useEffect } from "react";
 import type { Arc, CanonSource, Episode, Saga, Show, WatchStatus } from "../../domain/schema";
 import { REASON_CODE_LABEL, WATCH_LABEL } from "../../domain/labels";
@@ -80,6 +81,8 @@ export function EpisodeDetail({
             </button>
           ))}
         </div>
+
+        <WatchButton episode={ep} className="mt-4" />
 
         <section className="mt-6 rounded-xl border border-slate-800 bg-slate-900/60 p-4">
           <div className="flex flex-wrap items-center gap-2">

@@ -42,6 +42,12 @@ jobs:
         env:
           UPDATE_SUMMARY_FILE: ${{ runner.temp }}/summary.md
 
+      - name: Descargar One Pace
+        run: npm run update:onepace 2>&1 | tee -a "$RUNNER_TEMP/update.log"
+        shell: bash -o pipefail {0}
+        env:
+          UPDATE_SUMMARY_FILE: ${{ runner.temp }}/summary.md
+
       - name: Tests
         run: npm test
 
@@ -59,7 +65,7 @@ jobs:
           git commit -F - <<MSG
           Actualizar episodios (automático)
 
-          $(cat "$RUNNER_TEMP/summary.md")
+          $(cat "$RUNNER_TEMP/summary.md" 2>/dev/null)
           MSG
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"

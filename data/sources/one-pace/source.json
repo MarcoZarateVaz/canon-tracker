@@ -1,0 +1,520 @@
+{
+  "show": {
+    "id": "one-pace",
+    "title": "One Pace",
+    "originalTitle": "One Piece (montaje de fans sin relleno)",
+    "studio": "One Pace (sobre el anime de Toei Animation)",
+    "sourceMaterial": "manga de Eiichiro Oda"
+  },
+  "dataset": {
+    "cutoffDate": "2026-12-28",
+    "cutoffEpisode": 478,
+    "status": "partial",
+    "notes": [
+      "Lista de episodios de One Pace consultada el 2026-12-28. La numeración es la de esta app (1-478, en orden de visionado); en One Pace cada arco empieza en 01.",
+      "One Pace sigue publicando episodios (País de Wa y Egghead están en curso) y traducciones al español: se actualiza con `npm run update:onepace`.",
+      "El botón «Ver» abre el vídeo en Pixeldrain: doblaje latino si existe; si no, japonés con subtítulos latinos; si no hay español, la versión en inglés."
+    ]
+  },
+  "canonSources": [
+    {
+      "id": "onepace",
+      "name": "One Pace",
+      "url": "https://onepace.net/es-419/watch",
+      "kind": "filler_guide",
+      "accessedAt": "2026-12-28",
+      "notes": "Proyecto de fans que remonta el anime siguiendo el manga, sin relleno."
+    }
+  ],
+  "sagas": [],
+  "arcs": [
+    {
+      "id": "romance-dawn",
+      "sagaId": null,
+      "title": "Romance Dawn",
+      "episodes": "1-4",
+      "type": "canon",
+      "synopsis": "Monkey D. Luffy parte en su aventura para formar su tripulación, encontrar el legendario One Piece, y así, ser el Rey de los Piratas.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "orange-town",
+      "sagaId": null,
+      "title": "Ciudad Orange",
+      "episodes": "5-7",
+      "type": "canon",
+      "synopsis": "Luffy y Zoro se enfrentan a una colorida tripulación pirata liderada por el capitán Buggy, el Payaso. Se les une una muchacha llamada Nami, quien les ayuda a navegar en este predicamento.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "syrup-village",
+      "sagaId": null,
+      "title": "Villa Syrup",
+      "episodes": "8-14",
+      "type": "canon",
+      "synopsis": "La novata tripulación pirata de Luffy llega a las laderas de la Villa Syrup. Allí se encuentran con un mentiroso y una conspiración para robar la fortuna de una jovencita.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "gaimon",
+      "sagaId": null,
+      "title": "Gaimon",
+      "episodes": "15-15",
+      "type": "canon",
+      "synopsis": "Con Usopp ahora en la tripulación y un nuevo barco, el Going Merry, a su disposición, los Sombrero de Paja avanzan a la siguiente isla que dicen que tiene un fabuloso tesoro. Allí se encontrarán a un extraño sujeto atascado en una caja, que ha estado buscando el mismo tesoro.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "baratie",
+      "sagaId": null,
+      "title": "Baratie",
+      "episodes": "16-23",
+      "type": "canon",
+      "synopsis": "Los Sombrero de Paja parten hacia el restaurante marítimo, Baratie, con la esperanza de reclutar a uno de sus cocineros. Mientras, una hambrienta, pero poderosa fuerza asedia al restaurante cuando un amenazante espadachín del Grand Line se aproxima.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "arlong-park",
+      "sagaId": null,
+      "title": "Arlong Park",
+      "episodes": "24-33",
+      "type": "canon",
+      "synopsis": "La ciudad natal de Nami ha sido controlada desde hace tiempo por Arlong y su banda de Gyojin (hombres-pez) provenientes del Grand Line. Cuando los Sombrero de Paja llegan, se encuentran que su futura navegante ha dejado atrás unos cuantos detalles clave de sí misma.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "the-adventures-of-buggys-crew",
+      "sagaId": null,
+      "title": "Las aventuras de los Piratas de Buggy",
+      "episodes": "34-34",
+      "type": "side_story",
+      "synopsis": "Buggy, luego de ser derrotado por Luffy, Zoro y Nami, empieza su contienda por recuperar sus partes del cuerpo y su tripulación, para poder tener su vistoza venganza contra Luffy.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "loguetown",
+      "sagaId": null,
+      "title": "Loguetown",
+      "episodes": "35-38",
+      "type": "canon",
+      "synopsis": "La última isla antes de entrar al Grand Line: Loguetown. Luffy y su tripulación tiran anclas para abastecerse, turistear, y rendir honores al lugar donde Gold Roger dejó su último aliento.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "reverse-mountain",
+      "sagaId": null,
+      "title": "Reverse Mountain",
+      "episodes": "39-40",
+      "type": "canon",
+      "synopsis": "La Reverse Mountain es la entrada al Grand Line. Lo que le espera a los Sombrero de Paja son corrientes de agua imposibles, una ballena gigante, y dudosa gente con nombres clave.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "whisky-peak",
+      "sagaId": null,
+      "title": "Whiskey Peak",
+      "episodes": "41-42",
+      "type": "canon",
+      "synopsis": "La primera isla en el Grand Line es sorprendentemente acogedora para piratas. Pero cuando la noche cae, un complot mortal se desmaraña.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "the-trials-of-koby-meppo",
+      "sagaId": null,
+      "title": "El diario de la lucha de Koby-Meppo",
+      "episodes": "43-43",
+      "type": "side_story",
+      "synopsis": "Koby y Helmeppo son nuevos en la Marina, pero pronto estarán envueltos en el intento de escape de Morgan. ¿Su valentía podría ganar el respeto de sus superiores -Así como del vicealmirante Garp- o los llevará a su perdición?",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "little-garden",
+      "sagaId": null,
+      "title": "Little Garden",
+      "episodes": "44-48",
+      "type": "canon",
+      "synopsis": "Los Sombrero de Paja juran llevar a la princesa Vivi a Arabasta y su viaje los lleva a Little Garden, una isla prehistórica que alberga a criaturas y personas gigantescas.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "drum-island",
+      "sagaId": null,
+      "title": "Isla de Drum",
+      "episodes": "49-56",
+      "type": "canon",
+      "synopsis": "Cuando Nami cae enferma, la tripulación hace un desvío de Arabasta para buscar ayuda médica. Terminando en una isla de invierno habitada por una población desconfiada y una sola doctora con un misterioso reno de compañero.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "alabasta",
+      "sagaId": null,
+      "title": "Arabasta",
+      "episodes": "57-77",
+      "type": "canon",
+      "synopsis": "Arabasta está al borde de una guerra civil, y depende de la princesa Vivi y los Sombrero de Paja apaciguar la rebelión, revelar el complot de Baroque Works, y derrotar al Shichibukai Crocodile.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "jaya",
+      "sagaId": null,
+      "title": "Jaya",
+      "episodes": "78-85",
+      "type": "canon",
+      "synopsis": "Los Sombrero de Paja buscan la fantástica isla en el cielo, Skypiea, y se dirigen a Jaya para buscar información de dónde se encuentra. Sus convicciones son puestas a prueba por los piratas de Mock Town, pero no todos en la isla son tan escépticos.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "skypiea",
+      "sagaId": null,
+      "title": "Skypiea",
+      "episodes": "86-110",
+      "type": "canon",
+      "synopsis": "Llegando a Skypiea, los Sombrero de Paja inmediatamente se encuentran con vistas, objetos e incluso una aduana muy poco familiar. Lo que es más, el Dios de la Isla del Cielo considera que los visitantes del mar azul están haciendo un allanamiento y se desata un juicio sobre ellos.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "long-ring-long-land",
+      "sagaId": null,
+      "title": "Long Ring Long Land",
+      "episodes": "111-117",
+      "type": "canon",
+      "synopsis": "En Long Ring Long Land, los Sombrero de Paja son desafiados a un Davy Back Fight. Por lo que tendrán que pasar una serie de juegos con preocupantes resultados, mientras, lo mejor de la Marina ha empezado a prestar atención a ciertos tripulantes de los Sombrero de Paja.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "water-seven",
+      "sagaId": null,
+      "title": "Water Seven",
+      "episodes": "118-137",
+      "type": "canon",
+      "synopsis": "Los Sombrero de Paja caen en la gloriosa ciudad de Water Seven, conocida mundialmente por sus astilleros sin precedentes. Los piratas van a preguntar sobre las reparaciones de su barco, pero la ciudad amenaza con quedarse con su dinero, barco y tripulantes.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "enies-lobby",
+      "sagaId": null,
+      "title": "Enies Lobby",
+      "episodes": "138-162",
+      "type": "canon",
+      "synopsis": "Para poder liberar a Nico Robin de las garras del Gobierno Mundial, los Sombrero de Paja y sus aliados deben invadir la Isla Judicial, Enies Lobby, y derrotar a la prestigiosa unidad clandestina del gobierno: CP9.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "post-enies-lobby",
+      "sagaId": null,
+      "title": "Post-Enies Lobby",
+      "episodes": "163-168",
+      "type": "canon",
+      "synopsis": "Los Sombrero de Paja regresan a Water Seven luego del calvario vivido en Enies Lobby. Estando allí y esperando noticias sobre su nuevo barco, se reúnen con un familiar Vicealmirante.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "thriller-bark",
+      "sagaId": null,
+      "title": "Thriller Bark",
+      "episodes": "169-190",
+      "type": "canon",
+      "synopsis": "El próximo destino de los Sombrero de Paja es la Isla Gyojin, pero primero deben atravesar el temido Florian Triangle que es conocido por las terribles y misteriosas cosas que suceden allí, como la desaparición de tripulaciones, esqueletos que hablan, y una isla flotante llena de zombis y más horrores.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "sabaody-archipelago",
+      "sagaId": null,
+      "title": "Archipiélago Sabaody",
+      "episodes": "191-201",
+      "type": "canon",
+      "synopsis": "La segunda mitad del Grand Line yace justo al frente, por lo que los Sombrero de Paja se detienen en el Archipiélago Sabaody para planificar cómo avanzar. Pero al estar tan cerca de la Tierra Santa y los cuarteles de la Marina, la tripulación de Luffy se debe enfrentar cara a cara con las fuerzas más oscuras del Gobierno Mundial.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "amazon-lily",
+      "sagaId": null,
+      "title": "Amazon Lily",
+      "episodes": "202-206",
+      "type": "canon",
+      "synopsis": "Luffy es separado de su tripulación, y se encuentra en una extraña isla en la mitad del Calm Belt... Una isla habitada sólamente por mujeres, donde los hombres tienen totalmente prohibido acceder.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "impel-down",
+      "sagaId": null,
+      "title": "Impel Down",
+      "episodes": "207-216",
+      "type": "canon",
+      "synopsis": "Luffy se lanza a una atrevida misión de rescate para liberar a su hermano mayor Ace de la prisión del gobierno, Impel Down. Es una carrera hacia los niveles más bajos de la prisión. Será un viaje a través del infierno.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "if-you-could-go-anywhere-the-adventures-of-the-straw-hats",
+      "sagaId": null,
+      "title": "Si fueras a salir de viaje... Las aventuras de los Sombrero de Paja",
+      "episodes": "217-217",
+      "type": "side_story",
+      "synopsis": "En algún lugar del mundo... Sanji se resiste, Robin se encuentra con personas terribles, Franky no es el mismo, Usopp aprende a sobrevivir, Chopper evita convertirse en comida, y Nami informa sobre el clima. A Brook le pagan en bragas, y Zoro... está perdido y molesto.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "marineford",
+      "sagaId": null,
+      "title": "Marineford",
+      "episodes": "218-234",
+      "type": "canon",
+      "synopsis": "El pirata Barbablanca y sus aliados por un lado; la Marina y los Shichibukai del otro. Y en el centro de todo, Portgas D. Ace y su pasado oculto y herencia. Luffy corre hacia la tarima de ejecución de Ace en una batalla entre las personas más poderosas del mundo.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "post-war",
+      "sagaId": null,
+      "title": "3D2Y",
+      "episodes": "235-242",
+      "type": "canon",
+      "synopsis": "La guerra ha marcado al mundo entero, y Luffy recuerda sus días de niñez cuando conoció a Ace y se volvió su hermano. Para volverse lo suficientemente poderoso para encarar el Nuevo Mundo, Luffy debe tomar una crítica decisión para sí mismo y su tripulación.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "return-to-sabaody",
+      "sagaId": null,
+      "title": "Regreso a Sabaody",
+      "episodes": "243-245",
+      "type": "canon",
+      "synopsis": "Dos años han pasado desde que los Sombrero de Paja fueron forzosamente separados, y se han vuelto a juntar en Sabaody más fuertes y aún más comprometidos en la continuación de su viaje.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fishman-island",
+      "sagaId": null,
+      "title": "Isla Gyojin",
+      "episodes": "246-269",
+      "type": "canon",
+      "synopsis": "El camino al Nuevo Mundo lleva a los Sombrero de Paja a cientos de leguas bajo el mar, a la isla submarina de los gyojin. Sin embargo, el oscuro pasado de la isla está llegando a un punto de quiebre, y Luffy así como su tripulación están atrapados en el medio del conflicto.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "punk-hazard",
+      "sagaId": null,
+      "title": "Punk Hazard",
+      "episodes": "270-291",
+      "type": "canon",
+      "synopsis": "La primera isla del Nuevo Mundo es un extraño lugar cubierto de llamas en una mitad, y temperaturas congelantes en la otra. En lo que parece ser un lugar inhabitable a primera vista, pronto revelará un laboratorio, un científico maniático, y cierto Shichibukai.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "dressrosa",
+      "sagaId": null,
+      "title": "Dressrosa",
+      "episodes": "292-339",
+      "type": "canon",
+      "synopsis": "La alianza con Law los lleva a Dressrosa para derrocar el exitoso negocio de Doflamingo. Pero el lunático Shichibukai y autoproclamado gobernante de Dressrosa tiene el control sobre todos y todo.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "zou",
+      "sagaId": null,
+      "title": "Zou",
+      "episodes": "340-349",
+      "type": "canon",
+      "synopsis": "A Zou no se puede llegar por métodos convencionales, y tampoco es fácil entrar una vez lo encuentras. Dentro de sus calladas murallas vive la Tribu Mink, y los Sombrero de Paja pronto descubrirán que la gente de Zou tiene una pieza clave del puzzle que revela los misterios del mundo.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "whole-cake-island",
+      "sagaId": null,
+      "title": "Whole Cake Island",
+      "episodes": "350-388",
+      "type": "canon",
+      "synopsis": "Luffy no se irá al mar sin su cocinero, así que testarudamente va tras Sanji hacia Whole Cake Island. Sin embargo, golpear la puerta de un Yonkou es algo más fácil de decir que hacer.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "reverie",
+      "sagaId": null,
+      "title": "Levely",
+      "episodes": "389-391",
+      "type": "canon",
+      "synopsis": "Cada cuatro años, los líderes del mundo se reúnen en Mary Geoise para discutir en mutuo acuerdo el camino a seguir del gobierno. Pero en este Levely en particular, muchos grupos tienen sus propias intenciones... y otros no están invitados.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "wano",
+      "sagaId": null,
+      "title": "País de Wa",
+      "episodes": "392-454",
+      "type": "canon",
+      "synopsis": "Los Sombrero de Paja finalmente se reagrupan en el País de Wa para llevar acabo el objetivo final de ellos y sus aliados: ver la caída del Yonkou Kaidou y restaurar el legítimo poder de la familia Kouzuki.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "egghead",
+      "sagaId": null,
+      "title": "Egghead",
+      "episodes": "455-477",
+      "type": "canon",
+      "synopsis": "Futuristic tech, giant alien monsters, battle robots, superhuman clones... Who are all these people calling themselves Dr. Vegapunk, and why is the government after one of their own?",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "one-piece-fan-letter",
+      "sagaId": null,
+      "title": "One Piece Fan Letter",
+      "episodes": "478-478",
+      "type": "canon",
+      "synopsis": "Mientras los sombrero de paja se reunien en el archipiélago Sabaody, varios ciudadanos coinciden como piezas de un puzzle por su amor a ciertos miembros de la tripulación que los llevarán a diferentes acciones y emociones.",
+      "verification": "imported",
+      "sourceIds": [
+        "onepace"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "imports": [
+    {
+      "file": "data/imports/one-pace.onepace.csv",
+      "sourceId": "onepace",
+      "extendCutoff": false
+    }
+  ]
+}

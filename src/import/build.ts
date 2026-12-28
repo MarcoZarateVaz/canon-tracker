@@ -5,11 +5,13 @@
 import {
   CanonReasonCode,
   CanonStatus,
+  WatchLink,
   type Arc,
   type Episode,
   ShowDataset,
   Verification,
 } from "../domain/schema";
+import { z } from "zod";
 import { SourceFile, type SourceFileInput } from "./sourceFormat";
 import { expandRanges } from "./ranges";
 
@@ -28,6 +30,7 @@ export interface CsvOverrideRow {
   canonReasonCode?: CanonReasonCode;
   mangaChapters?: string;
   summary?: string;
+  watchLinks?: WatchLink[];
 }
 
 export interface CsvLayer {
@@ -81,6 +84,7 @@ export function normalizeCsvRow(r: Record<string, string>): CsvOverrideRow | nul
     canonReasonCode: code ? CanonReasonCode.parse(code) : undefined,
     mangaChapters: r.mangaChapters || undefined,
     summary: r.summary || undefined,
+    watchLinks: r.watchLinks ? z.array(WatchLink).parse(JSON.parse(r.watchLinks)) : undefined,
   };
 }
 
@@ -213,6 +217,7 @@ export function buildDataset(
       sourceIds: hit?.def.sourceIds ?? [],
       verification: hit?.def.verification ?? "pending",
       confidence: hit?.def.confidence ?? "low",
+      watchLinks: [],
     };
     episodes.push(ep);
     byNumber.set(n, ep);
@@ -249,6 +254,7 @@ export function buildDataset(
       if (r.airDate) ep.airDate = r.airDate;
       if (r.mangaChapters) ep.mangaChapters = r.mangaChapters;
       if (r.summary) ep.summary = r.summary;
+      if (r.watchLinks) ep.watchLinks = r.watchLinks;
       if (!r.canonStatus) continue;
       if (r.canonStatus !== ep.canonStatus && ep.verification === "verified") {
         issues.push({
@@ -291,6 +297,7 @@ export function buildDataset(
       sourceIds: x.sourceIds,
       verification: x.verification,
       confidence: x.confidence,
+      watchLinks: [],
     });
   }
 
