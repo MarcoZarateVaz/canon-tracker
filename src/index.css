@@ -121,12 +121,30 @@ body { font-feature-settings: "tnum" 1; }
 }
 .ec-step:hover { background: var(--ec-glass-hover); }
 .ec-step:active { transform: scale(0.9); }
+.ec-time {
+  width: 5.25rem; padding: 0.6rem 0; border-radius: 1rem; text-align: center;
+  font-size: 2.25rem; font-weight: 700; font-variant-numeric: tabular-nums; color: #fff;
+  background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.15);
+  transition: border-color var(--duration-base) var(--ease-out-expo), background-color var(--duration-base);
+}
+.ec-time::placeholder { color: rgb(255 255 255 / 0.2); }
+.ec-time:focus { outline: none; border-color: var(--ec-active); background: rgb(125 211 252 / 0.08); }
+.ec-time.is-invalid { border-color: rgb(251 113 133 / 0.8); animation: ec-shake 320ms var(--ease-out-expo); }
+@keyframes ec-shake { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+.ec-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0 1rem; border-radius: 9999px;
+  background: var(--ec-glass); border: 1px solid var(--ec-glass-border); color: #fff; font-size: 0.875rem;
+  transition: transform var(--duration-fast) var(--ease-out-expo), background-color var(--duration-base);
+}
+.ec-chip:hover { background: var(--ec-glass-hover); }
+.ec-chip:active { transform: scale(0.96); }
 
 @media (prefers-reduced-motion: reduce) {
   .ec-pop-sheet { animation: ec-fade 160ms linear both !important; }
   .ec-pop-sheet.is-closing { animation: ec-fade-out 160ms linear both !important; }
   .ec-backdrop.is-closing { animation: ec-fade-out 160ms linear both; }
-  .ec-step:active { transform: none; }
+  .ec-step:active, .ec-chip:active { transform: none; }
+  .ec-time.is-invalid { animation: none; }
   .ec-sheet { animation: ec-fade 160ms linear both; }
   .ec-btn, .ec-labels > *, .ec-tool, .ec-tool > svg, .ec-arrow { transition: none !important; }
   .ec-watch::after, .ec-mark.is-celebrating::after { display: none; }

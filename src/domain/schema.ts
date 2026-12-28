@@ -117,6 +117,7 @@ export const Episode = z.object({
   confidence: z.enum(["high", "medium", "low"]),
   watchLinks: z.array(WatchLink).default([]),
   image: z.string().url().nullable().default(null), // captura del episodio (enlazada, p. ej. de onepace.net)
+  durationMinutes: z.number().int().positive().nullable().default(null), // redondeada por la fuente
   /** Episodios de otra serie que cubre este (p. ej. One Pace -> anime de One Piece), para sincronizar el progreso. */
   equivalent: z
     .object({ showId: z.string(), episodes: z.array(z.number().int().positive()) })
@@ -145,7 +146,9 @@ export const ProgressEntry = z.object({
   episodeId: z.string(),
   status: WatchStatus,
   updatedAt: z.string(),
-  /** Minuto en el que se quedó (solo «a medias»). */
+  /** Segundo en el que se quedó (solo «a medias»). */
+  seconds: z.number().int().min(0).max(36_000).optional(),
+  /** Versión anterior: minuto entero. Se lee como seconds = minute * 60. */
   minute: z.number().int().min(0).max(999).optional(),
 });
 export type ProgressEntry = z.infer<typeof ProgressEntry>;

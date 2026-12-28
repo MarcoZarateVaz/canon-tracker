@@ -1,4 +1,4 @@
-import { arcProgress, computeStats, recommendNext, setArcStatus, setEpisodeStatus } from "../src/logic/progress";
+import { arcProgress, computeStats, formatTime, recommendNext, resumeSeconds, setArcStatus, setEpisodeStatus } from "../src/logic/progress";
 import { sample, watched, id } from "./fixtures";
 
 const arc = (aid: string) => sample.arcs.find((a) => a.id === `test-show:${aid}`)!;
@@ -84,8 +84,13 @@ describe("marcar arcos y episodios", () => {
 describe("minuto de «a medias»", () => {
   const now = new Date("2026-12-30T10:00:00Z");
   it("se guarda con «a medias» y se pierde al marcar visto", () => {
-    const p = setEpisodeStatus({}, "x:1", "in_progress", now, 12);
-    expect(p["x:1"]).toEqual({ episodeId: "x:1", status: "in_progress", updatedAt: now.toISOString(), minute: 12 });
-    expect(setEpisodeStatus(p, "x:1", "watched", now)["x:1"]!.minute).toBeUndefined();
+    const p = setEpisodeStatus({}, "x:1", "in_progress", now, 750);
+    expect(p["x:1"]).toEqual({ episodeId: "x:1", status: "in_progress", updatedAt: now.toISOString(), seconds: 750 });
+    expect(resumeSeconds(setEpisodeStatus(p, "x:1", "watched", now)["x:1"])).toBeUndefined();
+    expect(formatTime(750)).toBe("12:30");
+    expect(formatTime(105)).toBe("1:45");
+  });
+  it("lee el minuto entero guardado por la versión anterior", () => {
+    expect(resumeSeconds({ episodeId: "x:1", status: "in_progress", updatedAt: "", minute: 13 })).toBe(780);
   });
 });

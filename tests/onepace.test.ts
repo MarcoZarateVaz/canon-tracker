@@ -89,3 +89,14 @@ describe("buildOnePaceSource", () => {
     expect(() => buildOnePaceSource(es, en.replace("35–75 cover stories", "99"), "2026-12-28")).toThrow(/no coincide/);
   });
 });
+
+import { durationMinutes } from "../src/import/onepace";
+describe("durationMinutes", () => {
+  it("entiende el formato de las dos páginas", () => {
+    expect(durationMinutes("20 min")).toBe(20);
+    expect(durationMinutes("1 h y 25 min")).toBe(85);
+    expect(durationMinutes("1 hr, 25 min")).toBe(85);
+    expect(durationMinutes("1 h")).toBe(60);
+    expect(durationMinutes("pronto")).toBeNull();
+  });
+});

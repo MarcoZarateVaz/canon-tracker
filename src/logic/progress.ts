@@ -1,4 +1,4 @@
-import type { Arc, CanonStatus, Episode, ProgressMap, WatchStatus } from "../domain/schema";
+import type { Arc, CanonStatus, Episode, ProgressEntry, ProgressMap, WatchStatus } from "../domain/schema";
 import { statusOf } from "./filters";
 
 /** Episodios que cuentan para el progreso (los extras/películas no). */
@@ -134,10 +134,18 @@ export function setEpisodeStatus(
   episodeId: string,
   status: WatchStatus,
   now = new Date(),
-  minute?: number,
+  seconds?: number,
 ): ProgressMap {
   const next = { ...progress };
   if (status === "pending") delete next[episodeId];
-  else next[episodeId] = { episodeId, status, updatedAt: now.toISOString(), ...(status === "in_progress" && minute !== undefined ? { minute } : {}) };
+  else next[episodeId] = { episodeId, status, updatedAt: now.toISOString(), ...(status === "in_progress" && seconds !== undefined ? { seconds } : {}) };
   return next;
 }
+
+/** Segundo en el que te quedaste («a medias»); lee también el minuto entero de la versión anterior. */
+export function resumeSeconds(entry: ProgressEntry | undefined): number | undefined {
+  return entry?.seconds ?? (entry?.minute !== undefined ? entry.minute * 60 : undefined);
+}
+
+/** 105 -> "1:45". */
+export const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;

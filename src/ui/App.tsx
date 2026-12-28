@@ -255,7 +255,7 @@ export default function App() {
               skipFiller={settings.skipFiller}
               modalOpen={selected !== null}
               onBrowse={(e) => setBrowseId(e ? e.id : null)}
-              onStatus={(e, st, minute) => updateProgress((p) => setEpisodeStatus(p, e.id, st, new Date(), minute))}
+              onStatus={(e, st, seconds) => updateProgress((p) => setEpisodeStatus(p, e.id, st, new Date(), seconds))}
               onDetails={openEpisode}
               onToggleSkipFiller={() => updateSettings({ skipFiller: !settings.skipFiller })}
               onGoEpisodes={() => go("episodios")}

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { displayTitle, type Episode, type ProgressMap, type ShowDataset, type WatchStatus } from "../../domain/schema";
 import { REASON_CODE_LABEL } from "../../domain/labels";
 import { statusOf } from "../../logic/filters";
-import { isStory, type ProgressStats, type Recommendation } from "../../logic/progress";
+import { formatTime, isStory, resumeSeconds, type ProgressStats, type Recommendation } from "../../logic/progress";
 import { neighborEpisode, positionInArc, upcomingEpisodes } from "../../logic/navigation";
 import { coverageGap } from "../../logic/equivalence";
 import { compactRanges } from "../../import/ranges";
@@ -36,7 +36,7 @@ interface Props {
   skipFiller: boolean;
   modalOpen: boolean;
   onBrowse: (e: Episode | null) => void;
-  onStatus: (e: Episode, s: WatchStatus, minute?: number) => void;
+  onStatus: (e: Episode, s: WatchStatus, seconds?: number) => void;
   onDetails: (e: Episode) => void;
   onToggleSkipFiller: () => void;
   onGoEpisodes: () => void;
@@ -65,7 +65,7 @@ export function HomeScreen({
   const prev = current ? neighborEpisode(episodes, current.number!, -1, nav) : null;
   const next = current ? neighborEpisode(episodes, current.number!, 1, nav) : null;
   const status = current ? statusOf(progress, current.id) : "pending";
-  const minute = current ? progress[current.id]?.minute : undefined;
+  const resumeAt = current ? resumeSeconds(progress[current.id]) : undefined;
   const [askMinute, setAskMinute] = useState(false);
 
   const markWatched = () => {
@@ -202,7 +202,7 @@ export function HomeScreen({
               )}
               {status === "in_progress" && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-400/15 px-2.5 py-1 text-xs font-medium text-sky-300">
-                  <HalfIcon /> A medias{minute !== undefined ? ` · min ${minute}` : ""}
+                  <HalfIcon /> A medias{resumeAt !== undefined ? ` · ${formatTime(resumeAt)}` : ""}
                 </span>
               )}
             </div>
@@ -244,7 +244,7 @@ export function HomeScreen({
               onPrev={() => prev && onBrowse(prev)}
               onNext={() => next && onBrowse(next)}
               onToggleWatched={markWatched}
-              halfLabel={minute !== undefined ? `Min ${minute}` : "A medias"}
+              halfLabel={resumeAt !== undefined ? formatTime(resumeAt) : "A medias"}
               onToggleHalf={() => setAskMinute(true)}
               onDetails={() => onDetails(current)}
             />
@@ -274,7 +274,8 @@ export function HomeScreen({
       {askMinute && current && (
         <MinuteSheet
           episodeLabel={epLabel(current)}
-          initial={minute}
+          initial={resumeAt}
+          durationMinutes={current.durationMinutes}
           editing={status === "in_progress"}
           onSave={(m) => onStatus(current, "in_progress", m)}
           onClear={() => onStatus(current, "pending")}

@@ -34,6 +34,8 @@ export interface OnePaceEntry {
   slug: string | null;
   /** Fondo del arco o captura del episodio, enlazada desde onepace.net (no se copia). */
   image: string | null;
+  /** Duración en minutos, redondeada por One Pace («20 min», «1 h y 25 min» / «1 hr, 25 min»). */
+  minutes: number | null;
   title: string;
   chapters: string;
   anime: string;
@@ -72,6 +74,13 @@ function imageUrl(src: string): string | null {
   return inner ? `${BASE}/_next/image?url=${encodeURIComponent(inner)}&w=1080&q=75` : null;
 }
 
+/** «20 min», «1 h y 25 min», «1 hr, 25 min» -> minutos; null si no se entiende. */
+export function durationMinutes(s: string): number | null {
+  const m = /^(?:(\d+)\s*hr?s?\b)?(?:\s*(?:y|,))?\s*(?:(\d+)\s*min)?/.exec(s.trim());
+  const total = Number(m?.[1] ?? 0) * 60 + Number(m?.[2] ?? 0);
+  return total > 0 ? total : null;
+}
+
 const SLUG_NUM = /-(\d{1,2}(?:\.\d)?)$/; // -01, -01.5 (no "-2025" de slugs con fecha)
 
 export function parseOnePace(html: string, labels: OnePaceLabels): OnePaceArc[] {
@@ -96,6 +105,7 @@ export function parseOnePace(html: string, labels: OnePaceLabels): OnePaceArc[] 
     const anime = block[2] === labels.anime ? block[3]! : "";
     const d = block.indexOf(labels.duration);
     const desc = d >= 0 ? block[d + 2] : undefined;
+    const minutes = d >= 0 ? durationMinutes(block[d + 1] ?? "") : null;
     // La imagen de una entrada (fondo del arco o captura del episodio) va justo antes de ella.
     let image: string | null = null;
     for (let k = i - 1; k >= 0 && L[k] !== labels.manga; k--)
@@ -106,6 +116,7 @@ export function parseOnePace(html: string, labels: OnePaceLabels): OnePaceArc[] 
     const entry = {
       slug,
       image,
+      minutes,
       title: L[i - 1]!,
       chapters: block[1]!,
       anime,
@@ -190,6 +201,7 @@ export function buildOnePaceSource(esHtml: string, enHtml: string, today: string
         summary: esEp?.summary ?? "",
         watchLinks: JSON.stringify([...(esEp?.links ?? []), ...enEp.links]),
         image: esEp?.image ?? enEp.image ?? "",
+        durationMinutes: String(enEp.minutes ?? esEp?.minutes ?? ""),
         equivalent: animeNumbers(anime).length ? JSON.stringify({ showId: "one-piece", episodes: animeNumbers(anime) }) : "",
       });
     }

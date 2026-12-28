@@ -38,6 +38,7 @@ export interface CsvOverrideRow {
   watchLinks?: WatchLink[];
   equivalent?: Episode["equivalent"];
   image?: string;
+  durationMinutes?: number;
 }
 
 export interface CsvLayer {
@@ -95,6 +96,7 @@ export function normalizeCsvRow(r: Record<string, string>): CsvOverrideRow | nul
     summary: r.summary || undefined,
     watchLinks: r.watchLinks ? z.array(WatchLink).parse(JSON.parse(r.watchLinks)) : undefined,
     image: r.image || undefined,
+    durationMinutes: r.durationMinutes ? Number(r.durationMinutes) : undefined,
     equivalent: r.equivalent ? EpisodeSchema.shape.equivalent.parse(JSON.parse(r.equivalent)) : undefined,
   };
 }
@@ -232,6 +234,7 @@ export function buildDataset(
       watchLinks: [],
       equivalent: null,
       image: null,
+      durationMinutes: null,
     };
     episodes.push(ep);
     byNumber.set(n, ep);
@@ -273,6 +276,7 @@ export function buildDataset(
       if (r.watchLinks) ep.watchLinks = r.watchLinks;
       if (r.equivalent) ep.equivalent = r.equivalent;
       if (r.image) ep.image = z.string().url().parse(r.image);
+      if (r.durationMinutes) ep.durationMinutes = z.number().int().positive().parse(r.durationMinutes);
       if (!r.canonStatus) continue;
       if (r.canonStatus !== ep.canonStatus && ep.verification === "verified") {
         issues.push({
@@ -318,6 +322,7 @@ export function buildDataset(
       watchLinks: [],
       equivalent: null,
       image: null,
+      durationMinutes: null,
     });
   }
 
