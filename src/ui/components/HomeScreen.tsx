@@ -131,15 +131,20 @@ export function HomeScreen({
       {/* ---------- "Reproductor" ---------- */}
       <section
         aria-label="Seguimiento rápido"
-        className="relative -mx-4 overflow-hidden border-y border-white/10 shadow-2xl sm:mx-0 sm:rounded-3xl sm:border"
+        className="relative -mx-4 overflow-hidden border-white/10 shadow-2xl sm:mx-0 sm:rounded-3xl sm:border"
         style={{
-          background: `radial-gradient(120% 90% at 15% 0%, hsla(${hue},70%,45%,0.45), transparent 60%), linear-gradient(135deg, hsl(${hue} 45% 13%), #020617 75%)`,
+          background: image ? "#020617" : `radial-gradient(120% 90% at 15% 0%, hsla(${hue},70%,45%,0.45), transparent 60%), linear-gradient(135deg, hsl(${hue} 45% 13%), #020617 75%)`,
         }}
       >
         {image && (
           <>
-            <img src={image} alt="" className="absolute inset-x-0 top-0 h-[70%] w-full object-cover sm:h-full sm:object-[center_30%]" />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/85 to-transparent sm:bg-gradient-to-r sm:from-slate-950 sm:via-slate-950/80 sm:to-slate-950/10" />
+            {/* La imagen se funde con el fondo por abajo (y por la izquierda en pantallas anchas): sin cortes. */}
+            <img
+              src={image}
+              alt=""
+              className="absolute inset-x-0 top-0 h-[75%] w-full object-cover [mask-image:linear-gradient(to_bottom,black_45%,transparent)] sm:h-full sm:object-[center_30%] sm:[mask-image:none]"
+            />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent sm:bg-gradient-to-r sm:from-slate-950 sm:via-slate-950/80 sm:to-slate-950/10" />
           </>
         )}
         {current && !image && (

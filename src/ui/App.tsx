@@ -137,7 +137,7 @@ export default function App() {
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24">
       <header style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
-        className="sticky top-0 z-30 -mx-4 border-b border-slate-800 bg-slate-950/90 px-4 py-3 backdrop-blur">
+        className="sticky top-0 z-30 -mx-4 border-slate-800 bg-slate-950/90 sm:border-b px-4 py-3 backdrop-blur">
         <div className="flex flex-wrap items-center gap-3">
           <div className="mr-auto">
             <div className="text-[11px] uppercase tracking-[0.2em] text-slate-500">Canon Tracker</div>
